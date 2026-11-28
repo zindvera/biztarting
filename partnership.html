@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Program (50% Revenue Share) — Biztarting</title>
+
+  <!-- Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/media/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/media/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/media/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#f8fbff">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: {
+              950: '#0a111f',
+              900: '#111827',
+              800: '#1f2937',
+              700: '#374151',
+              600: '#4b5563',
+              500: '#6b7280',
+              400: '#9ca3af',
+              300: '#d1d5db',
+              200: '#e2e8f0',
+              100: '#f1f5f9',
+              50: '#f8fafc'
+            },
+            azure: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fbff;
+      background-image:
+        radial-gradient(circle at 0% 0%, #eefbf4 0%, rgba(238, 251, 244, 0) 36%),
+        radial-gradient(circle at 100% 100%, #eefbf4 0%, rgba(238, 251, 244, 0) 38%);
+      background-attachment: fixed;
+      color: #0a111f;
+    }
+
+    ::selection {
+      background-color: #dbeafe;
+      color: #047857;
+    }
+
+    .biz-gradient-text {
+      background: linear-gradient(95deg, #2563eb 0%, #1d70b8 38%, #0d9488 68%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .biz-gradient-btn {
+      background: linear-gradient(100deg, #2563eb 0%, #0d9488 55%, #059669 100%);
+    }
+
+    .biz-gradient-btn:hover {
+      background: linear-gradient(100deg, #1d4ed8 0%, #0f766e 55%, #047857 100%);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased flex flex-col justify-between">
+
+  <!-- Sticky Header -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-30 border-b border-ink-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center hover:opacity-85 transition select-none" title="Biztarting">
+        <span class="font-display text-2xl font-extrabold tracking-tight biz-gradient-text">
+          Biztarting
+        </span>
+      </a>
+
+      <a href="index.html"
+        class="text-xs sm:text-sm font-semibold text-ink-700 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3.5 py-2 rounded-xl transition shadow-2xs">
+        ← Back to Name Finder
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-grow w-full space-y-12">
+
+    <!-- Hero Header -->
+    <div class="text-center max-w-2xl mx-auto space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-50 border border-mint-200/80 text-xs font-bold text-mint-800 uppercase tracking-wider">
+        <span>50% Automated Commission</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink-950 leading-[1.15]">
+        Embed <span class="biz-gradient-text">Biztarting</span> on Your Blog & Earn 50%
+      </h1>
+
+      <p class="text-base sm:text-lg text-ink-700 leading-relaxed max-w-xl mx-auto">
+        Turn your startup, SaaS, or domain blog traffic into passive revenue. Embed our live untaken name finder directly inside your articles—powered automatically by Gumroad affiliate payouts.
+      </p>
+    </div>
+
+    <!-- How It Works (3 Clean Steps) -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white border border-ink-200/90 rounded-2xl p-5 shadow-2xs space-y-2">
+        <div class="text-xs font-mono font-bold text-azure-600 uppercase tracking-wider">Step 01</div>
+        <h3 class="font-display text-base font-bold text-ink-950">Get Your Gumroad Link</h3>
+        <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
+          Join our Gumroad Affiliate program in one click to receive your personal 50% commission referral URL.
+        </p>
+      </div>
+
+      <div class="bg-white border border-ink-200/90 rounded-2xl p-5 shadow-2xs space-y-2">
+        <div class="text-xs font-mono font-bold text-azure-600 uppercase tracking-wider">Step 02</div>
+        <h3 class="font-display text-base font-bold text-ink-950">Embed the Live Widget</h3>
+        <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
+          Paste your affiliate link below to copy your custom iframe snippet and place it in any blog post or resource page.
+        </p>
+      </div>
+
+      <div class="bg-white border border-ink-200/90 rounded-2xl p-5 shadow-2xs space-y-2">
+        <div class="text-xs font-mono font-bold text-mint-600 uppercase tracking-wider">Step 03</div>
+        <h3 class="font-display text-base font-bold text-ink-950">Earn $4.50 Per Pass</h3>
+        <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
+          Readers test 3 untaken names in your widget, click <strong>"View More"</strong>, and Gumroad credits 50% to you on every $9 1-Day Pass.
+        </p>
+      </div>
+    </section>
+
+    <!-- Embed Snippet Builder Card -->
+    <section class="bg-white border border-ink-200/90 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-ink-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink-950 tracking-tight">
+            Widget Embed Builder
+          </h2>
+          <p class="text-xs sm:text-sm text-ink-600 mt-1">
+            Paste your Gumroad affiliate link below to get your tracked iframe code.
+          </p>
+        </div>
+
+        <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-azure-700 hover:text-mint-700 bg-azure-50 hover:bg-mint-50 border border-azure-200/80 px-3.5 py-2 rounded-xl transition shrink-0">
+          <span>Join Gumroad Affiliates</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- Affiliate Link Input -->
+      <div class="space-y-2">
+        <label for="affInput" class="block text-xs font-semibold uppercase tracking-wider text-ink-900">
+          Your Gumroad Affiliate URL
+        </label>
+        <input type="url" id="affInput"
+          placeholder="https://gumroad.com/a/123456789/biztarting-1-day-plan"
+          class="w-full bg-ink-50/70 border border-ink-200 rounded-xl px-4 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition font-mono">
+        <p id="affStatusHint" class="text-xs text-ink-500">
+          Example: <code class="font-mono text-ink-700 bg-ink-100 px-1.5 py-0.5 rounded">https://gumroad.com/a/YOUR_ID/biztarting-1-day-plan</code>
+        </p>
+      </div>
+
+      <!-- Generated HTML Embed Code -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label for="embedCodeOutput" class="block text-xs font-semibold uppercase tracking-wider text-ink-900">
+            Ready-to-Paste HTML Snippet
+          </label>
+          <button type="button" onclick="copyEmbedCode()"
+            class="px-4 py-1.5 rounded-lg biz-gradient-btn text-white text-xs font-bold transition shadow-2xs active:scale-95">
+            Copy Embed Code
+          </button>
+        </div>
+
+        <textarea id="embedCodeOutput" rows="5" readonly
+          class="w-full bg-ink-950 text-mint-200 border border-ink-800 rounded-xl p-4 text-xs font-mono leading-relaxed focus:outline-none resize-none"></textarea>
+      </div>
+
+      <!-- Key Benefits Strip -->
+      <div class="pt-4 border-t border-ink-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-ink-700">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Preserves visitor's typed idea & 3 results on redirect</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>30-day Gumroad affiliate cookie attribution</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Zero API keys or setup needed from your readers</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Auto-resizing responsive iframe for mobile & desktop</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Widget Preview Section -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-ink-900">
+          Live Widget Preview
+        </h3>
+        <span class="text-xs text-ink-500">Exact view your blog readers will see</span>
+      </div>
+
+      <div class="rounded-2xl border border-ink-200/90 overflow-hidden bg-white shadow-xs">
+        <iframe id="previewIframe" src="embed.html" title="Biztarting Embed Preview"
+          style="width:100%; min-height:360px; border:0; display:block;" loading="lazy"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-ink-200/80 bg-white/90 py-6 mt-12 sm:mt-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-500">
+      <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+        <a href="terms.html" class="hover:text-ink-900 transition">Terms</a>
+        <a href="privacy.html" class="hover:text-ink-900 transition">Privacy</a>
+        <a href="cookies.html" class="hover:text-ink-900 transition">Cookies</a>
+        <a href="contact.html" class="hover:text-ink-900 transition">Contact</a>
+        <a href="partnership.html" class="font-bold biz-gradient-text hover:opacity-80 transition">Partners (50%)</a>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-end">
+        <span>Biztarting © 2026. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-ink-950 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 border border-ink-800">
+    <span class="w-2 h-2 rounded-full bg-mint-500"></span>
+    <span id="toastMessage">Embed code copied</span>
+  </div>
+
+  <script>
+    const EMBED_BASE_URL = "https://biztarting.com/embed.html";
+    const affInput = document.getElementById("affInput");
+    const affStatusHint = document.getElementById("affStatusHint");
+    const embedCodeOutput = document.getElementById("embedCodeOutput");
+    const previewIframe = document.getElementById("previewIframe");
+
+    function isValidGumroadUrl(raw) {
+      if (!raw) return false;
+      try {
+        const parsed = new URL(raw.trim());
+        const host = parsed.hostname.toLowerCase();
+        return (
+          parsed.protocol === "https:" &&
+          (host === "gumroad.com" || host.endsWith(".gumroad.com"))
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function buildSnippet(affUrl) {
+      const srcUrl = affUrl
+        ? `${EMBED_BASE_URL}?aff=${encodeURIComponent(affUrl)}`
+        : EMBED_BASE_URL;
+
+      return `<iframe id="biztarting-widget" src="${srcUrl}" title="Biztarting Brand & Product Name AI" style="width:100%;max-width:720px;min-height:360px;border:0;border-radius:16px;overflow:hidden;" loading="lazy"></iframe>
+<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="biztarting-embed-resize"&&e.data.height){var f=document.getElementById("biztarting-widget");if(f)f.style.height=e.data.height+"px";}});<\/script>`;
+    }
+
+    function updateGenerator() {
+      const raw = affInput.value.trim();
+
+      if (!raw) {
+        affStatusHint.innerHTML = `Example: <code class="font-mono text-ink-700 bg-ink-100 px-1.5 py-0.5 rounded">https://gumroad.com/a/YOUR_ID/biztarting-1-day-plan</code>`;
+        affStatusHint.className = "text-xs text-ink-500";
+        embedCodeOutput.value = buildSnippet("");
+        return;
+      }
+
+      if (isValidGumroadUrl(raw)) {
+        affStatusHint.textContent = "✓ Valid Gumroad affiliate link attached to your embed snippet.";
+        affStatusHint.className = "text-xs text-mint-700 font-semibold";
+        embedCodeOutput.value = buildSnippet(raw);
+      } else {
+        affStatusHint.textContent = "Please enter a valid https://gumroad.com/... affiliate URL.";
+        affStatusHint.className = "text-xs text-rose-600 font-semibold";
+        embedCodeOutput.value = buildSnippet("");
+      }
+    }
+
+    window.copyEmbedCode = function () {
+      embedCodeOutput.select();
+      try {
+        document.execCommand("copy");
+        const toast = document.getElementById("toast");
+        document.getElementById("toastMessage").textContent = "Embed snippet copied to clipboard";
+        toast.classList.remove("translate-y-20", "opacity-0");
+        toast.classList.add("translate-y-0", "opacity-100");
+        setTimeout(() => {
+          toast.classList.remove("translate-y-0", "opacity-100");
+          toast.classList.add("translate-y-20", "opacity-0");
+        }, 2200);
+      } catch (e) {}
+    };
+
+    window.addEventListener("message", function (e) {
+      if (e.data && e.data.type === "biztarting-embed-resize" && e.data.height && previewIframe) {
+        previewIframe.style.height = e.data.height + "px";
+      }
+    });
+
+    affInput.addEventListener("input", updateGenerator);
+    updateGenerator();
+  </script>
+</body>
+
+</html>

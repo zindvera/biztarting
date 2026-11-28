@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Biztarting — Instant Brand & Product Name Finder</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: {
+              950: '#0a111f',
+              900: '#111827',
+              800: '#1f2937',
+              700: '#374151',
+              600: '#4b5563',
+              500: '#6b7280',
+              400: '#9ca3af',
+              300: '#d1d5db',
+              200: '#e2e8f0',
+              100: '#f1f5f9',
+              50: '#f8fafc'
+            },
+            azure: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: transparent;
+      color: #0a111f;
+    }
+
+    ::selection {
+      background-color: #dbeafe;
+      color: #047857;
+    }
+
+    .biz-gradient-text {
+      background: linear-gradient(95deg, #2563eb 0%, #1d70b8 38%, #0d9488 68%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .biz-gradient-btn {
+      background: linear-gradient(100deg, #2563eb 0%, #0d9488 55%, #059669 100%);
+    }
+
+    .biz-gradient-btn:hover {
+      background: linear-gradient(100deg, #1d4ed8 0%, #0f766e 55%, #047857 100%);
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased p-0 sm:p-4">
+
+  <div id="widgetRoot" class="max-w-2xl mx-auto bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden">
+
+    <!-- Compact Widget Header -->
+    <div class="px-4 sm:px-6 py-3.5 border-b border-ink-100 flex items-center justify-between gap-3 bg-white">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight biz-gradient-text select-none">
+          Biztarting
+        </span>
+        <span class="hidden sm:inline-block text-xs text-ink-400">·</span>
+        <span class="hidden sm:inline-block text-xs font-medium text-ink-500">
+          Unique Untaken Brand & Product Name AI
+        </span>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="flex items-center gap-3.5 sm:gap-4 shrink-0">
+        <button type="button" id="tabBrand" onclick="switchMode('brand')"
+          class="pb-0.5 text-xs sm:text-sm font-bold border-b-2 border-azure-600 text-azure-700 transition-colors">
+          Brand Name
+        </button>
+        <button type="button" id="tabProduct" onclick="switchMode('product')"
+          class="pb-0.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-ink-500 hover:text-ink-950 transition-colors">
+          Product Name
+        </button>
+      </div>
+    </div>
+
+    <!-- Input Form Section -->
+    <div class="p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <label id="inputLabel" for="ideaInput"
+          class="text-xs font-semibold uppercase tracking-wider text-ink-800">
+          Describe what the business does
+        </label>
+        <button type="button" id="sampleBtn" onclick="fillSample()"
+          class="text-xs text-azure-600 hover:text-mint-700 hover:underline font-semibold transition shrink-0">
+          Try an example
+        </button>
+      </div>
+
+      <form id="embedForm" onsubmit="handleEmbedSubmit(event)" class="space-y-3.5">
+        <div>
+          <textarea id="ideaInput" rows="3" required
+            placeholder="e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy."
+            class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3.5 text-base sm:text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition resize-none leading-relaxed"></textarea>
+
+          <div class="mt-1.5 flex items-center justify-between text-xs">
+            <span id="wordCountLabel" class="text-ink-500 font-medium">0 words (minimum 8 required)</span>
+          </div>
+        </div>
+
+        <!-- Inline Error Message -->
+        <div id="embedErrorBox"
+          class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700">
+        </div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full py-3.5 px-5 rounded-xl biz-gradient-btn text-white text-sm sm:text-base font-semibold tracking-wide transition shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]">
+          <span id="btnIcon" class="text-white/90 font-bold">→</span>
+          <span id="btnText">Suggest Unique Names</span>
+        </button>
+      </form>
+
+      <!-- Live Progress Indicator -->
+      <div id="statusBox"
+        class="hidden pt-3 border-t border-ink-100 text-xs sm:text-sm text-ink-700 flex items-center gap-2.5">
+        <svg class="animate-spin h-4 w-4 text-azure-600 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+        <span id="statusMessage" class="font-medium text-ink-800">Brainstorming unique coined candidates...</span>
+      </div>
+
+      <!-- 3 Unblurred Results + View More Redirect CTA -->
+      <div id="resultsSection" class="hidden pt-3 border-t border-ink-200/80 space-y-3.5">
+        <div class="pb-2 border-b border-ink-100">
+          <h3 id="resultsHeader" class="text-xs font-semibold uppercase tracking-wider text-ink-900">
+            Available Brand Names
+          </h3>
+        </div>
+
+        <div id="resultsList" class="space-y-3"></div>
+
+        <!-- Replenish Box -->
+        <div id="replenishBox"
+          class="hidden p-3.5 bg-mint-50/60 border border-dashed border-mint-300 rounded-xl flex items-center gap-2.5 text-xs text-mint-800">
+          <svg class="animate-spin h-4 w-4 text-mint-600 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+            viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span id="replenishText">Creating unique names & checking domain extensions...</span>
+        </div>
+
+        <!-- View More CTA -> go.html -> Gumroad Affiliate -> biztarting.com -->
+        <div id="viewMoreBox" class="hidden pt-2">
+          <button type="button" id="viewMoreBtn" onclick="redirectToFullList()"
+            class="w-full py-3.5 px-5 rounded-xl bg-ink-950 hover:bg-black text-white text-sm sm:text-base font-bold transition shadow-sm flex items-center justify-center gap-2 active:scale-[0.99]">
+            <span>View More Unique Names</span>
+            <span class="text-mint-400">→</span>
+          </button>
+          <p class="text-center text-[11px] text-ink-500 mt-2">
+            Opens full list with domain & Google checks on Biztarting
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-3 right-3 z-50 transform translate-y-16 opacity-0 transition-all duration-200 bg-ink-950 text-white px-3.5 py-2 rounded-lg shadow-md text-xs font-medium flex items-center gap-2">
+    <span class="w-1.5 h-1.5 rounded-full bg-mint-400"></span>
+    <span id="toastMessage">Copied</span>
+  </div>
+
+  <script>
+    const BACKEND_URL = "https://biztarting-ai.biztarting.workers.dev";
+    const MAIN_SITE_ORIGIN = "https://biztarting.com";
+
+    const ALL_EXTENSIONS = [
+      'com', 'net', 'org', 'io', 'co', 'ai',
+      'app', 'dev', 'xyz', 'biz', 'info',
+      'online', 'site', 'tech'
+    ];
+
+    const EMBED_TARGET_COUNT = 3;
+    const MIN_WORD_COUNT = 8;
+
+    let currentMode = "brand";
+    let isProcessing = false;
+    let verifiedResults = [];
+    let evaluatedNames = new Set();
+    let cachedDeviceId = null;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const partnerAffUrl = (urlParams.get("aff") || "").trim();
+
+    const ideaInput = document.getElementById("ideaInput");
+    const wordCountLabel = document.getElementById("wordCountLabel");
+    const embedErrorBox = document.getElementById("embedErrorBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnIcon = document.getElementById("btnIcon");
+    const btnText = document.getElementById("btnText");
+    const statusBox = document.getElementById("statusBox");
+    const statusMessage = document.getElementById("statusMessage");
+    const resultsSection = document.getElementById("resultsSection");
+    const resultsHeader = document.getElementById("resultsHeader");
+    const resultsList = document.getElementById("resultsList");
+    const replenishBox = document.getElementById("replenishBox");
+    const replenishText = document.getElementById("replenishText");
+    const viewMoreBox = document.getElementById("viewMoreBox");
+
+    function notifyParentHeight() {
+      try {
+        if (window.parent && window.parent !== window) {
+          const height = document.documentElement.scrollHeight;
+          window.parent.postMessage({ type: "biztarting-embed-resize", height }, "*");
+        }
+      } catch (e) {}
+    }
+
+    function countWords(str) {
+      if (!str) return 0;
+      const matches = str.trim().match(/\b\S+\b/g);
+      return matches ? matches.length : 0;
+    }
+
+    ideaInput.addEventListener("input", () => {
+      const words = countWords(ideaInput.value);
+      if (words === 0) {
+        wordCountLabel.textContent = `0 words (minimum ${MIN_WORD_COUNT} required)`;
+        wordCountLabel.className = "text-ink-500 font-medium";
+      } else if (words < MIN_WORD_COUNT) {
+        wordCountLabel.textContent = `${words}/${MIN_WORD_COUNT} words (add ${MIN_WORD_COUNT - words} more)`;
+        wordCountLabel.className = "text-amber-600 font-semibold";
+      } else {
+        wordCountLabel.textContent = `${words} words (ready)`;
+        wordCountLabel.className = "text-mint-700 font-semibold";
+      }
+      notifyParentHeight();
+    });
+
+    window.switchMode = function (mode) {
+      currentMode = mode;
+      const tabBrand = document.getElementById("tabBrand");
+      const tabProduct = document.getElementById("tabProduct");
+      const inputLabel = document.getElementById("inputLabel");
+
+      const activeClass = "pb-0.5 text-xs sm:text-sm font-bold border-b-2 border-azure-600 text-azure-700 transition-colors";
+      const inactiveClass = "pb-0.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-ink-500 hover:text-ink-950 transition-colors";
+
+      if (mode === "brand") {
+        tabBrand.className = activeClass;
+        tabProduct.className = inactiveClass;
+        inputLabel.textContent = "Describe what the business does";
+        ideaInput.placeholder = "e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.";
+        resultsHeader.textContent = "Available Brand Names";
+      } else {
+        tabProduct.className = activeClass;
+        tabBrand.className = inactiveClass;
+        inputLabel.textContent = "Describe what the product does";
+        ideaInput.placeholder = "e.g. A software that tracks daily income and expenses of a business unit in one place.";
+        resultsHeader.textContent = "Available Product Names";
+      }
+    };
+
+    window.fillSample = function () {
+      if (currentMode === "brand") {
+        ideaInput.value = "An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.";
+      } else {
+        ideaInput.value = "A software that tracks daily income and expenses of a business unit in one place.";
+      }
+      ideaInput.dispatchEvent(new Event("input"));
+    };
+
+    function showError(msg) {
+      embedErrorBox.textContent = msg;
+      embedErrorBox.classList.remove("hidden");
+      notifyParentHeight();
+    }
+
+    function hideError() {
+      embedErrorBox.classList.add("hidden");
+      embedErrorBox.textContent = "";
+    }
+
+    async function getEmbedDeviceId() {
+      if (cachedDeviceId) return cachedDeviceId;
+      const raw = [
+        navigator.hardwareConcurrency || "0",
+        navigator.platform || "unknown",
+        `${screen.width}x${screen.height}`,
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "utc"
+      ].join("||");
+
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+          cachedDeviceId = "emb_" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+          return cachedDeviceId;
+        }
+      } catch (e) {}
+      cachedDeviceId = "emb_" + Math.random().toString(36).slice(2, 14);
+      return cachedDeviceId;
+    }
+
+    async function checkDomainAvailability(domain) {
+      try {
+        const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=A`, {
+          headers: { "Accept": "application/dns-json" }
+        });
+        if (!res.ok) return true;
+        const data = await res.json();
+        return !(Array.isArray(data.Answer) && data.Answer.length > 0);
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function renderEmbedCard(item) {
+      const card = document.createElement("div");
+      card.className = "bg-ink-50/65 border border-ink-200/90 rounded-xl p-4 space-y-2.5 transition hover:border-azure-300";
+
+      const cleanDesc = (item.meaning || item.rationale || "Artisanal coined name crafted for memorable acoustic rhythm and category recall.")
+        .replace(/^(Concept:\s*|Description:\s*)/i, "");
+
+      card.innerHTML = `
+        <div class="flex items-center gap-2">
+          <h4 class="font-display text-xl font-extrabold text-ink-950 tracking-tight">${item.name}</h4>
+          <button type="button" onclick="copyName('${item.name}')"
+            class="text-[11px] font-semibold text-ink-700 hover:text-ink-950 bg-white border border-ink-200 hover:bg-ink-100 px-2 py-0.5 rounded-md transition">
+            Copy
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">${cleanDesc}</p>
+        <div class="pt-2.5 border-t border-ink-200/70 flex items-center gap-1.5 text-xs text-mint-800 font-semibold">
+          <svg class="w-3.5 h-3.5 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Untaken across all domain extensions</span>
+        </div>
+      `;
+
+      resultsList.appendChild(card);
+      notifyParentHeight();
+    }
+
+    window.handleEmbedSubmit = async function (e) {
+      e.preventDefault();
+      if (isProcessing) return;
+
+      hideError();
+      const idea = ideaInput.value.trim();
+      if (!idea) return;
+
+      if (countWords(idea) < MIN_WORD_COUNT) {
+        showError(`Please write at least ${MIN_WORD_COUNT} words.`);
+        ideaInput.focus();
+        return;
+      }
+
+      isProcessing = true;
+      verifiedResults = [];
+      evaluatedNames.clear();
+      resultsList.innerHTML = "";
+      viewMoreBox.classList.add("hidden");
+      resultsSection.classList.remove("hidden");
+
+      submitBtn.disabled = true;
+      btnIcon.textContent = "·";
+      btnText.textContent = "Generating...";
+      statusBox.classList.remove("hidden");
+      statusMessage.textContent = "Finding untaken names...";
+      replenishBox.classList.add("hidden");
+      notifyParentHeight();
+
+      let round = 1;
+      const MAX_ROUNDS = 4;
+
+      try {
+        const deviceId = await getEmbedDeviceId();
+        const route = currentMode === "brand" ? "brand-name" : "product-name";
+        const endpoint = `${BACKEND_URL}/api/process/${route}`;
+
+        while (verifiedResults.length < EMBED_TARGET_COUNT && round <= MAX_ROUNDS) {
+          replenishBox.classList.remove("hidden");
+          replenishText.textContent = "Creating unique names & checking domain extensions...";
+          statusMessage.textContent = "Finding untaken names...";
+          notifyParentHeight();
+
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-device-id": deviceId
+            },
+            body: JSON.stringify({
+              idea,
+              excludeList: Array.from(evaluatedNames),
+              count: 8,
+              isEmbed: true,
+              deviceId
+            })
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || errData.message || `Server error ${res.status}`);
+          }
+
+          const data = await res.json();
+          const candidates = Array.isArray(data) ? data : (data.names || []);
+
+          for (const item of candidates) {
+            if (verifiedResults.length >= EMBED_TARGET_COUNT) break;
+            const cleanName = (item.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+            if (!cleanName || evaluatedNames.has(cleanName)) continue;
+            evaluatedNames.add(cleanName);
+
+            statusMessage.textContent = `Checking ${cleanName} across all domain extensions...`;
+
+            const checks = await Promise.all(
+              ALL_EXTENSIONS.map(ext => checkDomainAvailability(`${cleanName}.${ext}`))
+            );
+
+            if (checks.every(Boolean)) {
+              const entry = {
+                name: item.name,
+                meaning: item.meaning || item.rationale || ""
+              };
+              verifiedResults.push(entry);
+              renderEmbedCard(entry);
+            }
+          }
+
+          round++;
+        }
+
+        replenishBox.classList.add("hidden");
+
+        if (verifiedResults.length === 0) {
+          resultsList.innerHTML = `<div class="p-4 text-center text-xs text-ink-500 bg-ink-50 rounded-xl border border-dashed border-ink-200">No untaken names found in this batch. Please refine your brief or retry.</div>`;
+        } else {
+          viewMoreBox.classList.remove("hidden");
+        }
+      } catch (err) {
+        if (verifiedResults.length === 0) {
+          resultsSection.classList.add("hidden");
+        }
+        showError(err.message || "Failed to generate names");
+      } finally {
+        isProcessing = false;
+        submitBtn.disabled = false;
+        btnIcon.textContent = "→";
+        btnText.textContent = "Suggest Unique Names";
+        statusBox.classList.add("hidden");
+        replenishBox.classList.add("hidden");
+        notifyParentHeight();
+      }
+    };
+
+    function encodeUtf8Base64(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    window.redirectToFullList = function () {
+      const payload = {
+        mode: currentMode,
+        idea: ideaInput.value.trim(),
+        results: verifiedResults
+      };
+
+      const packedData = encodeUtf8Base64(payload);
+      const goUrl = new URL(`${MAIN_SITE_ORIGIN}/go.html`);
+      goUrl.searchParams.set("data", packedData);
+
+      if (partnerAffUrl) {
+        goUrl.searchParams.set("aff", partnerAffUrl);
+      }
+
+      try {
+        window.top.location.href = goUrl.toString();
+      } catch (e) {
+        window.open(goUrl.toString(), "_blank", "noopener");
+      }
+    };
+
+    window.copyName = function (text) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand("copy");
+        const toast = document.getElementById("toast");
+        document.getElementById("toastMessage").textContent = `Copied ${text}`;
+        toast.classList.remove("translate-y-16", "opacity-0");
+        toast.classList.add("translate-y-0", "opacity-100");
+        setTimeout(() => {
+          toast.classList.remove("translate-y-0", "opacity-100");
+          toast.classList.add("translate-y-16", "opacity-0");
+        }, 1800);
+      } catch (e) {}
+      document.body.removeChild(el);
+    };
+
+    window.addEventListener("load", notifyParentHeight);
+  </script>
+</body>
+
+</html>

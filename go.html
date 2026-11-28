@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Loading more unique names — Biztarting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&family=Plus+Jakarta+Sans:wght@800&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8fbff;
+      background-image:
+        radial-gradient(circle at 0% 0%, #eefbf4 0%, rgba(238, 251, 244, 0) 36%),
+        radial-gradient(circle at 100% 100%, #eefbf4 0%, rgba(238, 251, 244, 0) 38%);
+      font-family: 'DM Sans', sans-serif;
+      color: #0a111f;
+    }
+
+    .card {
+      text-align: center;
+      padding: 2rem 2.5rem;
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(95deg, #2563eb 0%, #1d70b8 38%, #0d9488 68%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      margin: 0 auto 0.85rem;
+      border: 3px solid #dbeafe;
+      border-top-color: #2563eb;
+      border-right-color: #059669;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .status {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="logo">Biztarting</div>
+    <div class="spinner"></div>
+    <div class="status">Preparing your full name list...</div>
+  </div>
+
+  <script>
+    (function () {
+      const LS_HANDOFF_PAYLOAD = "biztarting_handoff";
+      const FALLBACK_HOME = "index.html";
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const packedData = params.get("data");
+        const rawAffUrl = params.get("aff");
+
+        // 1. Save packed input + 3 initial results into biztarting.com's localStorage
+        if (packedData && packedData.trim().length > 0) {
+          localStorage.setItem(LS_HANDOFF_PAYLOAD, packedData.trim());
+        }
+
+        // 2. Validate Gumroad affiliate destination so open-redirect abuse is impossible
+        let targetUrl = FALLBACK_HOME;
+        if (rawAffUrl) {
+          try {
+            const parsed = new URL(rawAffUrl.trim());
+            const host = parsed.hostname.toLowerCase();
+            if (
+              parsed.protocol === "https:" &&
+              (host === "gumroad.com" || host.endsWith(".gumroad.com"))
+            ) {
+              targetUrl = parsed.toString();
+            }
+          } catch (e) {}
+        }
+
+        // 3. Immediately redirect to Gumroad affiliate link (which sets cookie & bounces to index.html)
+        window.location.replace(targetUrl);
+      } catch (err) {
+        window.location.replace(FALLBACK_HOME);
+      }
+    })();
+  </script>
+</body>
+
+</html>
