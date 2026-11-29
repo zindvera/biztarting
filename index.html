@@ -30,6 +30,11 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
+            midnight: {
+              950: '#101d3a',
+              900: '#17284d',
+              800: '#203666',
+            },
             ink: {
               950: '#0a111f',
               900: '#111827',
@@ -50,6 +55,7 @@
               500: '#3b82f6',
               600: '#2563eb',
               700: '#1d4ed8',
+              800: '#1e40af',
             },
             mint: {
               50: '#ecfdf5',
@@ -78,11 +84,11 @@
 
     ::selection {
       background-color: #dbeafe;
-      color: #047857;
+      color: #1e40af;
     }
 
     .modal-backdrop {
-      background-color: rgba(10, 17, 31, 0.72);
+      background-color: rgba(9, 17, 36, 0.72);
       backdrop-filter: blur(6px);
     }
 
@@ -94,14 +100,6 @@
       color: transparent;
     }
 
-    .biz-gradient-btn {
-      background: linear-gradient(100deg, #2563eb 0%, #0d9488 55%, #059669 100%);
-    }
-
-    .biz-gradient-btn:hover {
-      background: linear-gradient(100deg, #1d4ed8 0%, #0f766e 55%, #047857 100%);
-    }
-
     .pen-underline-container {
       position: relative;
       display: inline-block;
@@ -110,7 +108,7 @@
     }
 
     .pen-underline-container.highlight-pop {
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
 
     .pen-stroke-svg {
@@ -124,8 +122,8 @@
     }
 
     .pen-stroke-path {
-      stroke: url(#bizPenGrad);
-      stroke-width: 2.5;
+      stroke: #2563eb;
+      stroke-width: 2.25;
       stroke-linecap: round;
       fill: none;
       stroke-dasharray: 600;
@@ -149,8 +147,8 @@
 <body class="min-h-screen font-sans antialiased flex flex-col justify-between">
 
   <!-- Header + Attached Sticky Alert Banners -->
-  <header id="mainHeader" class="bg-white/90 backdrop-blur-md sticky top-0 z-30">
-    <div class="border-b border-ink-200/80">
+  <header id="mainHeader" class="bg-white/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="border-b border-ink-200/70">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center hover:opacity-85 transition select-none" title="Biztarting">
           <span class="font-display text-2xl font-extrabold tracking-tight biz-gradient-text">
@@ -161,7 +159,7 @@
         <div class="flex items-center gap-2.5 sm:gap-3">
           <!-- Settings Button for Groq API Key (Pro Only) -->
           <button id="openSettingsBtn" type="button"
-            class="hidden p-2 sm:px-3 sm:py-2 text-xs sm:text-sm font-semibold text-ink-700 hover:text-ink-950 hover:bg-ink-100 rounded-xl transition items-center gap-1.5 border border-ink-200 shadow-2xs"
+            class="hidden p-2 sm:px-3 sm:py-2 text-xs sm:text-sm font-semibold text-ink-700 hover:text-ink-950 hover:bg-ink-100 rounded-xl transition items-center gap-1.5 border border-ink-200"
             title="Custom Groq AI API Key">
             <svg class="w-4 h-4 text-ink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -172,11 +170,11 @@
             <span id="keyIndicatorDot" class="w-2 h-2 rounded-full bg-ink-300"></span>
           </button>
 
-          <!-- Upgrade Button -->
+          <!-- 1 Day Plan Button: Slightly Softer Midnight Blue -->
           <button id="openUpgradeBtn" type="button"
-            class="text-xs sm:text-sm font-semibold text-white biz-gradient-btn px-4 py-2 rounded-xl transition shadow-xs flex items-center gap-1.5 active:scale-95">
-            <span class="text-white/90 font-bold">★</span>
-            <span id="upgradeBtnLabel">Upgrade</span>
+            class="text-xs sm:text-sm font-semibold text-white bg-midnight-800 hover:bg-midnight-900 px-4 py-2 rounded-xl transition flex items-center gap-1.5 active:scale-95">
+            <span class="text-azure-200 font-bold">★</span>
+            <span id="upgradeBtnLabel">1 Day Plan</span>
           </button>
         </div>
       </div>
@@ -184,7 +182,7 @@
 
     <!-- Directly Attached Light Green Success Alert Banner Below Nav -->
     <div id="topSuccessAlert" role="status"
-      class="hidden w-full bg-mint-50 border-b border-mint-200 shadow-xs">
+      class="hidden w-full bg-mint-50 border-b border-mint-200">
       <div class="w-[calc(100vw-20px)] mx-[10px] md:w-[75vw] md:mx-auto lg:w-[70vw] py-3 flex items-start justify-between gap-4">
         <div class="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-mint-800 leading-relaxed">
           <svg class="w-4 h-4 text-mint-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -201,7 +199,7 @@
 
     <!-- Directly Attached Error Alert Banner Below Nav -->
     <div id="topErrorAlert" role="alert"
-      class="hidden w-full bg-rose-50 border-b border-rose-200 shadow-xs">
+      class="hidden w-full bg-rose-50 border-b border-rose-200">
       <div class="w-[calc(100vw-20px)] mx-[10px] md:w-[75vw] md:mx-auto lg:w-[70vw] py-3 flex items-start justify-between gap-4">
         <div class="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-rose-700 leading-relaxed">
           <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -219,33 +217,25 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-16 flex-grow w-full">
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-14 flex-grow w-full">
 
-    <!-- Hero Header Section -->
-    <div class="text-center mb-10 sm:mb-14 max-w-2xl mx-auto">
-      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink-950 leading-[1.15]">
+    <!-- Clean Minimalist Hero Header -->
+    <div class="text-center mb-9 sm:mb-12">
+      <h1 class="font-display text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-ink-950 leading-[1.18]">
         Unique Untaken <span class="biz-gradient-text">Brand & Product</span> Name AI
       </h1>
 
-      <div class="my-6 sm:my-8 px-2">
-        <p class="text-base sm:text-lg text-ink-700 leading-relaxed max-w-xl mx-auto font-normal">
-          Suggests coined, unique names where no one has taken the name across any domain extension.
-        </p>
-      </div>
+      <p class="mt-4 sm:mt-5 text-base sm:text-lg text-ink-600 leading-relaxed max-w-lg mx-auto font-normal">
+        Suggests coined, unique names where no one has taken the name across any domain extension.
+      </p>
 
-      <div class="pt-1">
+      <div class="mt-5">
         <span id="founderHighlight" class="pen-underline-container">
-          <p class="text-sm sm:text-base font-semibold biz-gradient-text tracking-tight select-none">
+          <p class="text-xs sm:text-sm font-semibold text-midnight-800 tracking-tight select-none">
             For founders, developers & solopreneurs naming a new business or project
           </p>
           <svg class="pen-stroke-svg" viewBox="0 0 500 8" fill="none" preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bizPenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#2563eb" />
-                <stop offset="100%" stop-color="#059669" />
-              </linearGradient>
-            </defs>
             <path id="penPath" class="pen-stroke-path" d="M 2,4 Q 250,7 498,4" />
           </svg>
         </span>
@@ -253,19 +243,19 @@
     </div>
 
     <!-- Conversational Feed / Turns Container -->
-    <div id="threadContainer" class="space-y-12"></div>
+    <div id="threadContainer" class="space-y-10"></div>
 
   </main>
 
   <!-- Footer with Links -->
-  <footer class="border-t border-ink-200/80 bg-white/90 py-6 mt-12 sm:mt-16">
+  <footer class="border-t border-ink-200/70 bg-white/90 py-6 mt-12 sm:mt-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-500">
       <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
         <a href="terms.html" class="hover:text-ink-900 transition">Terms</a>
         <a href="privacy.html" class="hover:text-ink-900 transition">Privacy</a>
         <a href="cookies.html" class="hover:text-ink-900 transition">Cookies</a>
         <a href="contact.html" class="hover:text-ink-900 transition">Contact</a>
-        <a href="partnership.html" class="font-bold biz-gradient-text hover:opacity-80 transition">Partners (50%)</a>
+        <a href="partnership.html" class="font-bold text-azure-600 hover:text-azure-700 transition">Partners (50%)</a>
       </div>
       <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-end">
         <span>Biztarting © 2026. All rights reserved.</span>
@@ -317,7 +307,7 @@
           <div class="flex gap-2.5 items-center">
             <div class="relative flex-grow flex items-center">
               <input type="password" id="licenseInput" placeholder="Paste your license key"
-                class="w-full bg-ink-50 border border-ink-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono shadow-2xs">
+                class="w-full bg-ink-50 border border-ink-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
               <button type="button" id="toggleLicenseBtn" onclick="toggleLicenseVisibility()"
                 class="absolute right-3.5 p-1 text-ink-400 hover:text-ink-700 transition flex items-center justify-center"
                 title="Show/Hide License Key">
@@ -334,7 +324,7 @@
               </button>
             </div>
             <button type="button" id="activateLicenseBtn" onclick="verifyLicense()"
-              class="px-5 py-3 rounded-xl bg-ink-950 hover:bg-black text-white text-sm font-semibold transition active:scale-95 shrink-0 border border-ink-800 shadow-xs disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-ink-950 disabled:active:scale-100">
+              class="px-5 py-3 rounded-xl bg-midnight-800 hover:bg-midnight-900 text-white text-sm font-semibold transition active:scale-95 shrink-0 disabled:opacity-45 disabled:cursor-not-allowed disabled:active:scale-100">
               Activate
             </button>
           </div>
@@ -351,15 +341,15 @@
 
         <!-- Single 1-Day Pass Card -->
         <div
-          class="p-6 sm:p-7 rounded-2xl border-2 border-mint-600/80 bg-mint-50/35 hover:bg-mint-50/55 transition flex flex-col justify-between text-center gap-6 shadow-xs relative">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 biz-gradient-btn text-white font-mono text-[11px] font-bold uppercase tracking-wider px-3.5 py-0.5 rounded-full shadow-2xs">
+          class="p-6 sm:p-7 rounded-2xl border-2 border-azure-600/80 bg-azure-50/35 hover:bg-azure-50/55 transition flex flex-col justify-between text-center gap-6 relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-midnight-800 text-white font-mono text-[11px] font-bold uppercase tracking-wider px-3.5 py-0.5 rounded-full">
             24-Hour Full Access
           </span>
 
           <div class="space-y-3 pt-1">
             <div class="space-y-1.5">
               <h4 class="font-display text-lg font-bold text-ink-950">1-Day Pass</h4>
-              <p class="text-xs sm:text-sm text-mint-800 font-medium">24 hours full access</p>
+              <p class="text-xs sm:text-sm text-azure-700 font-medium">24 hours full access</p>
             </div>
             
             <div class="pt-2 space-y-2">
@@ -369,7 +359,7 @@
           </div>
 
           <a href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank" rel="noopener"
-            class="w-full py-3 px-4 rounded-xl biz-gradient-btn text-white text-xs sm:text-sm font-bold transition active:scale-95 shadow-xs flex items-center justify-center gap-1.5">
+            class="w-full py-3 px-4 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-xs sm:text-sm font-bold transition active:scale-95 flex items-center justify-center gap-1.5">
             <span>Get Code</span>
             <span>→</span>
           </a>
@@ -408,7 +398,7 @@
               Your Groq API Key
             </label>
             <input type="password" id="groqKeyInput" placeholder="gsk_..."
-              class="w-full bg-ink-50 border border-ink-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-ink-950 focus:outline-none focus:border-azure-600 font-mono shadow-2xs">
+              class="w-full bg-ink-50 border border-ink-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-ink-950 focus:outline-none focus:border-azure-600 font-mono">
           </div>
 
           <div class="flex items-center justify-between pt-1">
@@ -417,7 +407,7 @@
               Remove Key
             </button>
             <button type="button" onclick="saveUserGroqKey()"
-              class="px-5 py-2.5 rounded-xl bg-ink-950 hover:bg-black text-white text-xs sm:text-sm font-semibold transition active:scale-95 border border-ink-800">
+              class="px-5 py-2.5 rounded-xl bg-midnight-800 hover:bg-midnight-900 text-white text-xs sm:text-sm font-semibold transition active:scale-95">
               Save Key
             </button>
           </div>
@@ -426,12 +416,12 @@
         <!-- Quick 3-Step Guided Walkthrough -->
         <div class="border-t border-ink-100 pt-6 mt-2 text-left">
           <h4 class="text-sm font-bold uppercase tracking-wider text-ink-950 mb-4 flex items-center gap-2">
-            <span class="text-mint-600 text-base">⚡</span> Quick 3-Step Setup:
+            <span class="text-azure-600 text-base">⚡</span> Quick 3-Step Setup:
           </h4>
 
           <ol class="space-y-4 text-sm sm:text-base text-ink-800 leading-relaxed list-decimal list-inside font-medium">
             <li>
-              <span>Visit <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="text-azure-600 font-bold underline underline-offset-4 decoration-azure-600 hover:text-mint-700 hover:decoration-mint-700 transition">Groq API</a> and sign in.</span>
+              <span>Visit <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="text-azure-600 font-bold underline underline-offset-4 decoration-azure-600 hover:text-azure-700 transition">Groq API</a> and sign in.</span>
             </li>
             <li>
               <span>Click <strong class="text-ink-950 font-bold">"Create API Key"</strong> and copy the generated key.</span>
@@ -452,7 +442,7 @@
 
   <!-- Toast Notification (Success / Info) -->
   <div id="toast"
-    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-ink-950 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 border border-ink-800">
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-midnight-800 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-mint-500"></span>
     <span id="toastMessage">Copied</span>
   </div>
@@ -840,10 +830,10 @@
           pill.className = "freeTrialPill hidden";
         } else {
           const statusStr = cachedQuotaRemaining > 0
-            ? `${cachedQuotaRemaining} free searches remaining`
+            ? `${cachedQuotaRemaining} free search remaining`
             : `0 free searches left`;
           const statusClass = cachedQuotaRemaining > 0
-            ? "freeTrialPill font-medium text-ink-600"
+            ? "freeTrialPill font-medium text-ink-500"
             : "freeTrialPill font-semibold text-rose-600";
           pill.textContent = statusStr;
           pill.className = statusClass;
@@ -858,7 +848,7 @@
       openSettingsBtn.classList.remove("hidden");
       openSettingsBtn.classList.add("flex");
 
-      upgradeBtnLabel.textContent = "Pro Active";
+      upgradeBtnLabel.textContent = "Pass Active";
 
       updateUpgradeModalHeader();
       updateAllQuotaPills();
@@ -870,7 +860,7 @@
       openSettingsBtn.classList.add("hidden");
       openSettingsBtn.classList.remove("flex");
 
-      upgradeBtnLabel.textContent = "Upgrade";
+      upgradeBtnLabel.textContent = "1 Day Plan";
 
       updateUpgradeModalHeader();
 
@@ -1038,13 +1028,13 @@
 
       const section = document.createElement('div');
       section.id = `turn-${turnId}`;
-      section.className = "turn-block space-y-6 pt-4";
+      section.className = "turn-block space-y-5 pt-2";
 
       section.innerHTML = `
-        <div class="flex items-center justify-between border-b border-ink-200/80 pb-3">
+        <div class="flex items-center justify-between border-b border-ink-200/80 pb-2.5">
           <div class="flex items-center gap-6">
             <button type="button" id="tabBrand-${turnId}" onclick="switchTurnMode(${turnId}, 'brand')"
-              class="pb-1 px-1 text-sm sm:text-base font-bold border-b-2 border-azure-600 text-azure-700 transition-colors">
+              class="pb-1 px-1 text-sm sm:text-base font-bold border-b-2 border-azure-600 text-azure-600 transition-colors">
               Brand Name
             </button>
             <button type="button" id="tabProduct-${turnId}" onclick="switchTurnMode(${turnId}, 'product')"
@@ -1054,14 +1044,14 @@
           </div>
         </div>
 
-        <section class="bg-white border border-ink-200/90 rounded-2xl p-5 sm:p-7 shadow-sm transition hover:shadow-md">
-          <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-ink-100">
+        <section class="bg-white border border-ink-200/80 rounded-2xl p-5 sm:p-7">
+          <div class="flex items-center justify-between gap-3 mb-3.5">
             <label id="inputLabel-${turnId}" for="descriptionInput-${turnId}"
-              class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-ink-900">
+              class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-ink-800">
               Describe what the business does
             </label>
             <button type="button" id="sampleBtn-${turnId}" onclick="loadTurnSample(${turnId})"
-              class="${hideExampleClass} text-xs sm:text-sm text-azure-600 hover:text-mint-700 hover:underline font-semibold transition">
+              class="${hideExampleClass} text-xs sm:text-sm text-azure-600 hover:underline font-semibold transition shrink-0">
               Try an example
             </button>
           </div>
@@ -1070,22 +1060,23 @@
             <div>
               <textarea id="descriptionInput-${turnId}" rows="3" required
                 placeholder="e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy."
-                class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3.5 sm:p-4 text-base text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition resize-none leading-relaxed"></textarea>
+                class="w-full bg-ink-50/60 border border-ink-200 rounded-xl p-3.5 sm:p-4 text-base text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition resize-none leading-relaxed"></textarea>
 
-              <div class="mt-2.5 flex items-center justify-between text-xs">
+              <div class="mt-2.5 flex items-center justify-between gap-2 text-xs">
                 <span id="wordCountLabel-${turnId}" class="text-ink-500 font-medium">0 words (minimum ${MIN_WORD_COUNT} required)</span>
-                <span class="freeTrialPill font-medium text-ink-600">1 free searches remaining</span>
+                <span class="freeTrialPill font-medium text-ink-500">1 free search remaining</span>
               </div>
             </div>
 
             <div class="flex items-center gap-2.5">
+              <!-- Main CTA: Slightly Softer Blue -->
               <button type="submit" id="generateBtn-${turnId}"
-                class="flex-1 py-3.5 px-6 rounded-xl biz-gradient-btn text-white text-base font-semibold tracking-wide transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]">
+                class="flex-1 py-3.5 px-6 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-base font-semibold tracking-wide transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]">
                 <span id="btnIcon-${turnId}" class="text-white/90 font-bold">→</span>
                 <span id="btnText-${turnId}">Suggest Unique Names</span>
               </button>
               <button type="button" id="stopBtn-${turnId}" onclick="stopTurnGeneration(${turnId})"
-                class="hidden py-3.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-base font-semibold tracking-wide transition shadow-sm items-center justify-center gap-2 active:scale-[0.99]">
+                class="hidden py-3.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-base font-semibold tracking-wide transition items-center justify-center gap-2 active:scale-[0.99]">
                 <span class="w-2.5 h-2.5 bg-white rounded-xs"></span>
                 <span>Stop</span>
               </button>
@@ -1113,8 +1104,8 @@
           <div id="resultsList-${turnId}" class="space-y-4"></div>
 
           <div id="replenishBox-${turnId}"
-            class="hidden p-4 bg-mint-50/60 border border-dashed border-mint-300 rounded-2xl flex items-center gap-2.5 text-xs sm:text-sm text-mint-800 shadow-xs">
-            <svg class="animate-spin h-4 w-4 text-mint-600 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
+            class="hidden p-4 bg-azure-50/70 border border-dashed border-azure-200 rounded-2xl flex items-center gap-2.5 text-xs sm:text-sm text-azure-800">
+            <svg class="animate-spin h-4 w-4 text-azure-600 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none"
               viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
@@ -1124,7 +1115,7 @@
 
           <div id="loadMoreContainer-${turnId}" class="hidden pt-4 pb-2 border-t border-ink-200/80 text-center">
             <button type="button" onclick="handleTurnLoadMoreClick(${turnId})"
-              class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-mint-700 hover:underline transition py-2 px-4 rounded-xl">
+              class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-azure-700 hover:underline transition py-2 px-4 rounded-xl">
               <svg id="loadMoreSpinner-${turnId}" class="hidden animate-spin h-5 w-5 text-azure-600 shrink-0"
                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -1158,7 +1149,7 @@
       const resultsHeader = document.getElementById(`resultsHeader-${turnId}`);
       const sampleBtn = document.getElementById(`sampleBtn-${turnId}`);
 
-      const activeClass = "pb-1 px-1 text-sm sm:text-base font-bold border-b-2 border-azure-600 text-azure-700 transition-colors";
+      const activeClass = "pb-1 px-1 text-sm sm:text-base font-bold border-b-2 border-azure-600 text-azure-600 transition-colors";
       const inactiveClass = "pb-1 px-1 text-sm sm:text-base font-medium border-b-2 border-transparent text-ink-500 hover:text-ink-950 transition-colors";
 
       if (mode === 'brand') {
@@ -1492,7 +1483,7 @@
 
     function renderCardIntoTurn(item, containerEl) {
       const card = document.createElement('div');
-      card.className = "bg-white border border-ink-200 rounded-2xl p-5 sm:p-7 transition hover:border-azure-300 shadow-sm space-y-4";
+      card.className = "bg-white border border-ink-200 rounded-2xl p-5 sm:p-7 transition hover:border-azure-300 space-y-4";
 
       const cleanName = item.cleanName || item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
       const domainSearchUrl = `https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(cleanName + '.com')}`;
@@ -1520,14 +1511,14 @@
               href="${googleSearchUrl}" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-ink-800 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3.5 py-2 rounded-xl transition shadow-xs">
+              class="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-ink-800 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3.5 py-2 rounded-xl transition">
               Google Check
             </a>
             <a 
               href="${domainSearchUrl}" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white biz-gradient-btn px-4 py-2 rounded-xl transition shadow-xs">
+              class="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white bg-azure-600 hover:bg-azure-700 px-4 py-2 rounded-xl transition">
               Domain Check
             </a>
           </div>
@@ -1544,14 +1535,14 @@
             href="${googleSearchUrl}" 
             target="_blank" 
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center text-xs font-semibold text-ink-800 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3 py-1.5 rounded-xl transition shadow-xs">
+            class="inline-flex items-center justify-center text-xs font-semibold text-ink-800 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3 py-1.5 rounded-xl transition">
             Google Check
           </a>
           <a 
             href="${domainSearchUrl}" 
             target="_blank" 
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center text-xs font-semibold text-white biz-gradient-btn px-3.5 py-1.5 rounded-xl transition shadow-xs">
+            class="inline-flex items-center justify-center text-xs font-semibold text-white bg-azure-600 hover:bg-azure-700 px-3.5 py-1.5 rounded-xl transition">
             Domain Check
           </a>
         </div>

@@ -94,6 +94,27 @@
     .biz-gradient-btn:hover {
       background: linear-gradient(100deg, #1d4ed8 0%, #0f766e 55%, #047857 100%);
     }
+
+    /* Realistic iPad & iPhone Hardware Bezels */
+    .ipad-frame {
+      background: #141923;
+      border-radius: 34px;
+      padding: 16px;
+      box-shadow:
+        0 25px 50px -12px rgba(10, 17, 31, 0.22),
+        0 0 0 2px #2d3648,
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+    }
+
+    .iphone-frame {
+      background: #141923;
+      border-radius: 44px;
+      padding: 13px;
+      box-shadow:
+        0 24px 48px -12px rgba(10, 17, 31, 0.25),
+        0 0 0 2px #2d3648,
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+    }
   </style>
 </head>
 
@@ -116,146 +137,242 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-grow w-full space-y-12">
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-grow w-full space-y-10">
 
-    <!-- Hero Header -->
-    <div class="text-center max-w-2xl mx-auto space-y-5">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-50 border border-mint-200/80 text-xs font-bold text-mint-800 uppercase tracking-wider">
-        <span>50% Automated Commission</span>
+    <!-- A. Short Focused Hero -->
+    <div class="text-center max-w-2xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mint-50 border border-mint-200/80 text-xs sm:text-sm font-bold text-mint-800 uppercase tracking-wider">
+        <span>50% Partner Commission</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink-950 leading-[1.15]">
-        Embed <span class="biz-gradient-text">Biztarting</span> on Your Blog & Earn 50%
+      <h1 class="font-display text-3xl sm:text-4xl md:text-[44px] font-extrabold tracking-tight text-ink-950 leading-[1.15]">
+        Monetize Your <span class="biz-gradient-text">Blog</span>
       </h1>
 
-      <p class="text-base sm:text-lg text-ink-700 leading-relaxed max-w-xl mx-auto">
-        Turn your startup, SaaS, or domain blog traffic into passive revenue. Embed our live untaken name finder directly inside your articles—powered automatically by Gumroad affiliate payouts.
+      <p class="text-base sm:text-lg text-ink-700 leading-relaxed">
+        Embed our untaken name finder inside your articles and earn 50% ($4.50) on every $9 pass your readers unlock.
       </p>
     </div>
 
-    <!-- How It Works (3 Clean Steps) -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-white border border-ink-200/90 rounded-2xl p-5 shadow-2xs space-y-2">
-        <div class="text-xs font-mono font-bold text-azure-600 uppercase tracking-wider">Step 01</div>
-        <h3 class="font-display text-base font-bold text-ink-950">Get Your Gumroad Link</h3>
-        <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
-          Join our Gumroad Affiliate program in one click to receive your personal 50% commission referral URL.
-        </p>
-      </div>
+    <!-- B. Clean Vertical 3-Step List -->
+    <section class="bg-white border border-ink-200/90 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-4">
+      <h2 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-ink-900">
+        3 Quick Steps
+      </h2>
 
-      <div class="bg-white border border-ink-200/90 rounded-2xl p-5 shadow-2xs space-y-2">
-        <div class="text-xs font-mono font-bold text-azure-600 uppercase tracking-wider">Step 02</div>
-        <h3 class="font-display text-base font-bold text-ink-950">Embed the Live Widget</h3>
-        <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
-          Paste your affiliate link below to copy your custom iframe snippet and place it in any blog post or resource page.
-        </p>
-      </div>
+      <ol class="space-y-3 text-base sm:text-lg text-ink-900 font-medium">
+        <li class="flex items-baseline gap-3">
+          <span class="font-mono text-sm sm:text-base font-bold text-ink-500 shrink-0">1.</span>
+          <span>
+            <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
+              class="text-azure-600 underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad
+          </span>
+        </li>
 
-      <div class="bg-white border border-ink-200/90 rounded-2xl p-5 shadow-2xs space-y-2">
-        <div class="text-xs font-mono font-bold text-mint-600 uppercase tracking-wider">Step 03</div>
-        <h3 class="font-display text-base font-bold text-ink-950">Earn $4.50 Per Pass</h3>
-        <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
-          Readers test 3 untaken names in your widget, click <strong>"View More"</strong>, and Gumroad credits 50% to you on every $9 1-Day Pass.
-        </p>
-      </div>
+        <li class="flex items-baseline gap-3">
+          <span class="font-mono text-sm sm:text-base font-bold text-ink-500 shrink-0">2.</span>
+          <span>Approved? Paste your link below & copy the code</span>
+        </li>
+
+        <li class="flex items-baseline gap-3">
+          <span class="font-mono text-sm sm:text-base font-bold text-ink-500 shrink-0">3.</span>
+          <span>Paste the code anywhere in your blog</span>
+        </li>
+      </ol>
     </section>
 
-    <!-- Embed Snippet Builder Card -->
-    <section class="bg-white border border-ink-200/90 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-      <div class="border-b border-ink-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink-950 tracking-tight">
-            Widget Embed Builder
-          </h2>
-          <p class="text-xs sm:text-sm text-ink-600 mt-1">
-            Paste your Gumroad affiliate link below to get your tracked iframe code.
-          </p>
+    <!-- C. Clean Embed Builder -->
+    <section class="bg-white border border-ink-200/90 rounded-2xl p-5 sm:p-7 shadow-xs space-y-6">
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <label for="affInput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-900">
+            Your Gumroad Affiliate URL
+          </label>
+          <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
+            class="text-xs sm:text-sm font-bold text-azure-600 hover:text-mint-700 hover:underline transition">
+            Get Affiliate Link ↗
+          </a>
         </div>
-
-        <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-azure-700 hover:text-mint-700 bg-azure-50 hover:bg-mint-50 border border-azure-200/80 px-3.5 py-2 rounded-xl transition shrink-0">
-          <span>Join Gumroad Affiliates</span>
-          <span>↗</span>
-        </a>
-      </div>
-
-      <!-- Affiliate Link Input -->
-      <div class="space-y-2">
-        <label for="affInput" class="block text-xs font-semibold uppercase tracking-wider text-ink-900">
-          Your Gumroad Affiliate URL
-        </label>
         <input type="url" id="affInput"
           placeholder="https://gumroad.com/a/123456789/biztarting-1-day-plan"
-          class="w-full bg-ink-50/70 border border-ink-200 rounded-xl px-4 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition font-mono">
-        <p id="affStatusHint" class="text-xs text-ink-500">
-          Example: <code class="font-mono text-ink-700 bg-ink-100 px-1.5 py-0.5 rounded">https://gumroad.com/a/YOUR_ID/biztarting-1-day-plan</code>
+          class="w-full bg-ink-50/70 border border-ink-200 rounded-xl px-4 py-3.5 text-sm sm:text-base text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition font-mono">
+        <p id="affStatusHint" class="text-xs sm:text-sm text-ink-600">
+          Paste your <code class="font-mono text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">gumroad.com/a/...</code> link to attach tracking automatically.
         </p>
       </div>
 
-      <!-- Generated HTML Embed Code -->
       <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <label for="embedCodeOutput" class="block text-xs font-semibold uppercase tracking-wider text-ink-900">
-            Ready-to-Paste HTML Snippet
+        <div class="flex items-center justify-between gap-2">
+          <label for="embedCodeOutput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-900">
+            Embed Code
           </label>
           <button type="button" onclick="copyEmbedCode()"
-            class="px-4 py-1.5 rounded-lg biz-gradient-btn text-white text-xs font-bold transition shadow-2xs active:scale-95">
-            Copy Embed Code
+            class="px-4 py-2 rounded-xl biz-gradient-btn text-white text-xs sm:text-sm font-bold transition shadow-2xs active:scale-95">
+            Copy Code
           </button>
         </div>
 
         <textarea id="embedCodeOutput" rows="5" readonly
-          class="w-full bg-ink-950 text-mint-200 border border-ink-800 rounded-xl p-4 text-xs font-mono leading-relaxed focus:outline-none resize-none"></textarea>
-      </div>
-
-      <!-- Key Benefits Strip -->
-      <div class="pt-4 border-t border-ink-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-ink-700">
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-          </svg>
-          <span>Preserves visitor's typed idea & 3 results on redirect</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-          </svg>
-          <span>30-day Gumroad affiliate cookie attribution</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-          </svg>
-          <span>Zero API keys or setup needed from your readers</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-          </svg>
-          <span>Auto-resizing responsive iframe for mobile & desktop</span>
-        </div>
+          class="w-full bg-ink-950 text-mint-200 border border-ink-800 rounded-xl p-4 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none resize-none"></textarea>
       </div>
     </section>
 
-    <!-- Live Widget Preview Section -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-ink-900">
-          Live Widget Preview
-        </h3>
-        <span class="text-xs text-ink-500">Exact view your blog readers will see</span>
+    <!-- D. Realistic Blog Device Preview (Middle Section of Indie SaaS Launch Guide) -->
+    <section class="space-y-4 pt-2">
+      <div class="text-center space-y-1.5">
+        <h2 class="font-display text-base sm:text-lg font-extrabold uppercase tracking-wider text-ink-950">
+          How It Looks Inside Your Blog Post
+        </h2>
+        <p class="text-sm sm:text-base text-ink-600">
+          Middle section of an indie SaaS launch guide with our live form embedded
+        </p>
       </div>
 
-      <div class="rounded-2xl border border-ink-200/90 overflow-hidden bg-white shadow-xs">
-        <iframe id="previewIframe" src="embed.html" title="Biztarting Embed Preview"
-          style="width:100%; min-height:360px; border:0; display:block;" loading="lazy"></iframe>
+      <!-- DESKTOP & TABLET VIEW: Realistic iPad Frame -->
+      <div class="hidden sm:block">
+        <div class="ipad-frame mx-auto max-w-3xl">
+          <!-- iPad Top Camera Dot -->
+          <div class="flex justify-center pb-2.5">
+            <span class="w-2 h-2 rounded-full bg-ink-700"></span>
+          </div>
+
+          <!-- iPad Screen -->
+          <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200">
+            <!-- Safari Browser Bar -->
+            <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-mint-400"></span>
+              </div>
+              <div class="flex-1 max-w-md mx-auto bg-white border border-ink-200/80 rounded-lg px-3 py-1 text-center text-xs font-mono text-ink-600 truncate">
+                🔒 indiebuilder.io/weekend-micro-saas-blueprint
+              </div>
+              <div class="w-10"></div>
+            </div>
+
+            <!-- Middle Section of Full Indie SaaS Blog Article -->
+            <article class="relative bg-white">
+              <!-- Top Faded Scroll Continuation Indicator (Shows Earlier Blog Paragraphs Above) -->
+              <div class="px-6 md:px-10 pt-5 pb-3 bg-gradient-to-b from-ink-50/90 to-white border-b border-ink-100/80 select-none">
+                <p class="text-sm text-ink-400 leading-relaxed line-clamp-2">
+                  ...once you have interviewed five potential users and confirmed they will pay $15/month to solve the workflow bottleneck, resist the urge to spend two weeks designing a logo. Give your product a clean identity and ship your MVP:
+                </p>
+              </div>
+
+              <!-- Focused Middle Article Section + Live Embedded Widget -->
+              <div class="px-6 md:px-10 py-6 max-w-2xl mx-auto space-y-5">
+                <div class="space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-azure-600">
+                    Phase 03 · Ship Your Landing Page
+                  </div>
+                  <h3 class="font-display text-2xl font-extrabold text-ink-950 leading-snug">
+                    Pick a Clean Product Identity Without Getting Stuck
+                  </h3>
+                  <p class="text-base text-ink-700 leading-relaxed">
+                    Most solo developers waste days brainstorming names only to discover the <span class="font-mono text-sm text-ink-900 bg-ink-100 px-1.5 py-0.5 rounded">.com</span> or <span class="font-mono text-sm text-ink-900 bg-ink-100 px-1.5 py-0.5 rounded">.io</span> is already taken. Drop a one-line summary of your tool below to grab an untaken coined name in 30 seconds:
+                  </p>
+                </div>
+
+                <!-- Live Embedded Biztarting Widget Inside Blog Post -->
+                <div class="rounded-2xl overflow-hidden">
+                  <iframe id="previewIframeTablet" src="embed.html" title="Biztarting iPad Blog Preview"
+                    style="width:100%; min-height:360px; border:0; display:block;" loading="lazy"></iframe>
+                </div>
+
+                <!-- Continuing Blog Paragraph Below Widget -->
+                <div class="pt-2 space-y-2.5">
+                  <h4 class="font-display text-lg font-bold text-ink-950">
+                    Phase 04 · Wire Up Stripe Checkout & Collect Pre-Orders
+                  </h4>
+                  <p class="text-base text-ink-700 leading-relaxed">
+                    Point your new domain to a single-page landing screen with one clear headline, a short demo GIF, and an early-bird payment link. Share the link inside the exact Slack and Reddit communities where you found your first five interviewees.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bottom Faded Scroll Continuation Indicator -->
+              <div class="px-6 md:px-10 pt-2 pb-5 bg-gradient-to-t from-ink-50/90 to-white border-t border-ink-100/70 select-none">
+                <p class="text-sm text-ink-400 leading-relaxed line-clamp-1">
+                  Phase 05 · Turning your first 10 paying customers into public case studies...
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHONE VIEW: Realistic iPhone Frame -->
+      <div class="block sm:hidden">
+        <div class="iphone-frame mx-auto max-w-[380px]">
+          <!-- iPhone Screen -->
+          <div class="bg-white rounded-[32px] overflow-hidden border border-ink-200">
+            <!-- Dynamic Island + Status Bar -->
+            <div class="bg-white px-5 pt-2.5 pb-2 flex items-center justify-between text-xs font-semibold text-ink-900">
+              <span>9:41</span>
+              <div class="w-24 h-5 bg-ink-950 rounded-full"></div>
+              <span>5G</span>
+            </div>
+
+            <!-- Mobile Safari URL Pill -->
+            <div class="px-3.5 pb-2.5 border-b border-ink-100">
+              <div class="bg-ink-100 rounded-xl px-3 py-1.5 text-center text-xs font-mono text-ink-600 truncate">
+                🔒 indiebuilder.io/micro-saas-blueprint
+              </div>
+            </div>
+
+            <!-- Middle Section of Mobile Blog Post -->
+            <article class="bg-white">
+              <!-- Top Faded Context From Earlier In Post -->
+              <div class="px-4 pt-3 pb-2.5 bg-gradient-to-b from-ink-50 to-white border-b border-ink-100 select-none">
+                <p class="text-xs text-ink-400 leading-relaxed line-clamp-2">
+                  ...once five users confirm they will pay to solve the workflow problem, give your tool a clean identity and ship your MVP:
+                </p>
+              </div>
+
+              <div class="p-4 space-y-4">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-azure-600">
+                    Phase 03 · Landing Page
+                  </span>
+                  <h3 class="font-display text-xl font-extrabold text-ink-950 leading-snug">
+                    Pick a Clean Product Identity Fast
+                  </h3>
+                  <p class="text-sm text-ink-700 leading-relaxed">
+                    Describe what your micro-SaaS does below to grab an untaken coined name before wiring up your landing page:
+                  </p>
+                </div>
+
+                <!-- Live Embedded Biztarting Widget Inside Mobile Blog -->
+                <div class="rounded-xl overflow-hidden">
+                  <iframe id="previewIframeMobile" src="embed.html" title="Biztarting iPhone Blog Preview"
+                    style="width:100%; min-height:370px; border:0; display:block;" loading="lazy"></iframe>
+                </div>
+
+                <div class="pt-1 space-y-1.5">
+                  <h4 class="font-display text-base font-bold text-ink-950">
+                    Phase 04 · Add Stripe & Share Your MVP
+                  </h4>
+                  <p class="text-sm text-ink-700 leading-relaxed">
+                    Connect your new domain to a single landing page with a demo video and early-bird checkout link.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- iPhone Home Indicator Bar -->
+            <div class="py-2.5 flex justify-center bg-white border-t border-ink-100/70">
+              <div class="w-28 h-1 bg-ink-900/80 rounded-full"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-ink-200/80 bg-white/90 py-6 mt-12 sm:mt-16">
+  <footer class="border-t border-ink-200/80 bg-white/90 py-6 mt-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-500">
       <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
         <a href="terms.html" class="hover:text-ink-900 transition">Terms</a>
@@ -272,17 +389,18 @@
 
   <!-- Toast -->
   <div id="toast"
-    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-ink-950 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 border border-ink-800">
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-ink-950 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 border border-ink-800">
     <span class="w-2 h-2 rounded-full bg-mint-500"></span>
     <span id="toastMessage">Embed code copied</span>
   </div>
 
   <script>
-    const EMBED_BASE_URL = "https://biztarting.com/embed.html";
+    const EMBED_BASE_URL = "https://biztarting.xyz/embed.html";
     const affInput = document.getElementById("affInput");
     const affStatusHint = document.getElementById("affStatusHint");
     const embedCodeOutput = document.getElementById("embedCodeOutput");
-    const previewIframe = document.getElementById("previewIframe");
+    const previewIframeTablet = document.getElementById("previewIframeTablet");
+    const previewIframeMobile = document.getElementById("previewIframeMobile");
 
     function isValidGumroadUrl(raw) {
       if (!raw) return false;
@@ -311,19 +429,19 @@
       const raw = affInput.value.trim();
 
       if (!raw) {
-        affStatusHint.innerHTML = `Example: <code class="font-mono text-ink-700 bg-ink-100 px-1.5 py-0.5 rounded">https://gumroad.com/a/YOUR_ID/biztarting-1-day-plan</code>`;
-        affStatusHint.className = "text-xs text-ink-500";
+        affStatusHint.innerHTML = `Paste your <code class="font-mono text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">gumroad.com/a/...</code> link to attach tracking automatically.`;
+        affStatusHint.className = "text-xs sm:text-sm text-ink-600";
         embedCodeOutput.value = buildSnippet("");
         return;
       }
 
       if (isValidGumroadUrl(raw)) {
         affStatusHint.textContent = "✓ Valid Gumroad affiliate link attached to your embed snippet.";
-        affStatusHint.className = "text-xs text-mint-700 font-semibold";
+        affStatusHint.className = "text-xs sm:text-sm text-mint-700 font-semibold";
         embedCodeOutput.value = buildSnippet(raw);
       } else {
         affStatusHint.textContent = "Please enter a valid https://gumroad.com/... affiliate URL.";
-        affStatusHint.className = "text-xs text-rose-600 font-semibold";
+        affStatusHint.className = "text-xs sm:text-sm text-rose-600 font-semibold";
         embedCodeOutput.value = buildSnippet("");
       }
     }
@@ -344,8 +462,9 @@
     };
 
     window.addEventListener("message", function (e) {
-      if (e.data && e.data.type === "biztarting-embed-resize" && e.data.height && previewIframe) {
-        previewIframe.style.height = e.data.height + "px";
+      if (e.data && e.data.type === "biztarting-embed-resize" && e.data.height) {
+        if (previewIframeTablet) previewIframeTablet.style.height = e.data.height + "px";
+        if (previewIframeMobile) previewIframeMobile.style.height = e.data.height + "px";
       }
     });
 

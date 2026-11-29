@@ -44,21 +44,8 @@
 
     EMBEDDED BIZTARTING PARTNER WIDGET (Local Test Src)
     <div class="my-8">
-      <iframe
-        id="biztarting-widget"
-        src="embed.html?aff=https%3A%2F%2Fgumroad.com%2Fa%2Ftestpartner%2F1-day-pass"
-        title="Biztarting Brand & Product Name AI"
-        style="width:100%;max-width:720px;min-height:360px;border:0;border-radius:16px;overflow:hidden;display:block;margin:0 auto;"
-        loading="lazy">
-      </iframe>
-      <script>
-        window.addEventListener("message", function (e) {
-          if (e.data && e.data.type === "biztarting-embed-resize" && e.data.height) {
-            var f = document.getElementById("biztarting-widget");
-            if (f) f.style.height = e.data.height + "px";
-          }
-        });
-      </script>
+      <iframe id="biztarting-widget" src="http://127.0.0.1:3000/embed.html?aff=https%3A%2F%2Fgumroad.com%2Fa%2F725064035%2Ffzstp" title="Biztarting Brand & Product Name AI" style="width:100%;max-width:720px;min-height:360px;border:0;border-radius:16px;overflow:hidden;" loading="lazy"></iframe>
+<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="biztarting-embed-resize"&&e.data.height){var f=document.getElementById("biztarting-widget");if(f)f.style.height=e.data.height+"px";}});</script>
     </div>
 
     <div class="space-y-4 text-base text-slate-700 leading-relaxed">
