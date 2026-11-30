@@ -637,10 +637,13 @@
         goUrl.searchParams.set("aff", partnerAffUrl);
       }
 
-      try {
-        window.top.location.href = goUrl.toString();
-      } catch (e) {
-        window.open(goUrl.toString(), "_blank", "noopener");
+      const newTab = window.open(goUrl.toString(), "_blank", "noopener,noreferrer");
+      if (!newTab) {
+        try {
+          window.top.location.href = goUrl.toString();
+        } catch (e) {
+          window.location.href = goUrl.toString();
+        }
       }
     };
 

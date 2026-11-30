@@ -278,6 +278,11 @@
           </button>
         </div>
 
+        <!-- Optional Limit / Alert Notice Pill (Light Red) -->
+        <div id="upgradeModalNotice"
+          class="hidden mt-3 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
+        </div>
+
         <p id="upgradeModalSubtitle" class="mt-3 text-base sm:text-lg font-bold text-ink-900 leading-snug">
           Get <span class="text-azure-600">24-hour access</span> to load unlimited unique, untaken names and choose the best one.
         </p>
@@ -473,6 +478,7 @@
     const threadContainer = document.getElementById('threadContainer');
     const upgradeModal = document.getElementById('upgradeModal');
     const upgradeModalTitle = document.getElementById('upgradeModalTitle');
+    const upgradeModalNotice = document.getElementById('upgradeModalNotice');
     const upgradeModalSubtitle = document.getElementById('upgradeModalSubtitle');
     const proPlanDatesBox = document.getElementById('proPlanDatesBox');
     const planStartValue = document.getElementById('planStartValue');
@@ -537,13 +543,24 @@
 
       if (isPro && isActive && currentVal === savedLicense) {
         activateLicenseBtn.disabled = true;
-      } else {
-        activateLicenseBtn.disabled = false;
+        return;
       }
+
+      activateLicenseBtn.disabled = false;
     }
 
-    function updateUpgradeModalHeader(customMessage = null) {
+    function updateUpgradeModalHeader(noticeMessage = null) {
       const isPro = localStorage.getItem(LS_PRO) === "true";
+
+      if (upgradeModalNotice) {
+        if (noticeMessage) {
+          upgradeModalNotice.textContent = noticeMessage;
+          upgradeModalNotice.classList.remove("hidden");
+        } else {
+          upgradeModalNotice.textContent = "";
+          upgradeModalNotice.classList.add("hidden");
+        }
+      }
 
       if (isPro) {
         if (upgradeModalTitle) {
@@ -553,8 +570,7 @@
         const { startLabel, expiryLabel } = getPassScheduleInfo();
 
         if (upgradeModalSubtitle) {
-          upgradeModalSubtitle.textContent =
-            customMessage || "You have an active 1-Day Pass.";
+          upgradeModalSubtitle.textContent = "You have an active 1-Day Pass.";
         }
 
         if (proPlanDatesBox && planStartValue && planExpiryValue) {
@@ -571,9 +587,8 @@
           upgradeModalTitle.innerHTML = `Unlock <span class="biz-gradient-text">Biztarting</span>`;
         }
         if (upgradeModalSubtitle) {
-          upgradeModalSubtitle.textContent =
-            customMessage ||
-            "Get 24-hour access to load unlimited unique, untaken names and choose the best one.";
+          upgradeModalSubtitle.innerHTML =
+            `Get <span class="text-azure-600">24-hour access</span> to load unlimited unique, untaken names and choose the best one.`;
         }
         if (proPlanDatesBox) {
           proPlanDatesBox.classList.add("hidden");
@@ -1186,7 +1201,7 @@
       const userKey = unpackKey(localStorage.getItem(LS_PACKED_KEY) || "");
 
       if (!isPro) {
-        updateUpgradeModalHeader("Get 24-hour access to load unlimited unique, untaken names and choose the best one.");
+        updateUpgradeModalHeader(cachedQuotaRemaining <= 0 ? `Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).` : null);
         openModal('upgradeModal');
         return;
       }
@@ -1244,7 +1259,7 @@
       } else {
         const lockedUntil = parseInt(localStorage.getItem(LS_LIMIT_LOCKED) || "0", 10);
         if (Date.now() < lockedUntil) {
-          updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used). Unlock Pro for unlimited access.`);
+          updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
           openModal('upgradeModal');
           return;
         }
@@ -1355,7 +1370,7 @@
             const lockExpiry = Date.now() + ONE_DAY_MS;
             localStorage.setItem(LS_LIMIT_LOCKED, lockExpiry.toString());
             syncBackendQuota(0);
-            updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used). Unlock Pro for unlimited access.`);
+            updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
             openModal('upgradeModal');
             throw new Error("Free trial limit reached. Unlock Pro for unlimited access.");
           }
