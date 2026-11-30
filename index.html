@@ -1614,13 +1614,8 @@
           }
 
           resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } else {
-          // Visitor came from an exhausted iframe with no seed results -> show quota status or open 1-Day Pass modal
-          const isPro = localStorage.getItem(LS_PRO) === "true";
-          if (!isPro && cachedQuotaRemaining <= 0) {
-            updateUpgradeModalHeader("You've already used your 1 free search. Unlock the 1-Day Pass for unlimited names.");
-            openModal("upgradeModal");
-          }
+        } else if (textarea) {
+          textarea.focus();
         }
 
         return true;
