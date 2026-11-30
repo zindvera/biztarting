@@ -545,9 +545,6 @@
             })
           });
 
-          // If backend KV confirms 1 free search was already used before this search
-          if (res.status === 403) {
-            try {
           // If backend KV confirms 1 free search was already used -> lock locally and redirect immediately with input
           if (res.status === 403) {
             try {
