@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Policy — Biztarting</title>
+
+  <!-- Favicons & Web Manifest -->
+  <link rel="icon" type="image/png" href="/media/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/media/favicon/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Biztarting">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#f8fbff">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: {
+              950: '#0a111f',
+              900: '#111827',
+              800: '#1f2937',
+              700: '#374151',
+              600: '#4b5563',
+              500: '#6b7280',
+              400: '#9ca3af',
+              300: '#d1d5db',
+              200: '#e2e8f0',
+              100: '#f1f5f9',
+              50: '#f8fafc'
+            },
+            azure: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fbff;
+      background-image:
+        radial-gradient(circle at 0% 0%, #eefbf4 0%, rgba(238, 251, 244, 0) 36%),
+        radial-gradient(circle at 100% 100%, #eefbf4 0%, rgba(238, 251, 244, 0) 38%);
+      background-attachment: fixed;
+      color: #0a111f;
+    }
+
+    ::selection {
+      background-color: #dbeafe;
+      color: #047857;
+    }
+
+    .biz-gradient-text {
+      background: linear-gradient(95deg, #2563eb 0%, #1d70b8 38%, #0d9488 68%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased flex flex-col justify-between">
+
+  <!-- Sticky Header -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-30 border-b border-ink-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center hover:opacity-85 transition select-none" title="Biztarting">
+        <img src="/media/logo/biztarting-logo.png" alt="Biztarting" class="h-7 w-auto object-contain">
+      </a>
+
+      <a href="index.html"
+        class="text-xs sm:text-sm font-semibold text-ink-700 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3.5 py-2 rounded-xl transition shadow-2xs">
+        ← Back to Name Finder
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-grow w-full space-y-8">
+
+    <!-- Page Title -->
+    <div class="space-y-2.5 border-b border-ink-200/80 pb-6">
+      <div class="text-xs font-bold uppercase tracking-wider text-azure-600">
+        Legal
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-950">
+        Cookie & Local Storage Policy
+      </h1>
+      <p class="text-xs sm:text-sm text-ink-500 font-mono">
+        Last updated: November 30, 2026
+      </p>
+    </div>
+
+    <!-- Cookie Policy Body -->
+    <div class="bg-white border border-ink-200/90 rounded-2xl p-6 sm:p-8 shadow-2xs space-y-7 text-sm sm:text-base text-ink-700 leading-relaxed">
+
+      <section class="space-y-2">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-ink-950">
+          1. Overview
+        </h2>
+        <p>
+          Biztarting (<span class="font-mono text-xs sm:text-sm text-ink-900">biztarting.xyz</span>) sets <strong>zero first-party HTTP cookies</strong> of its own. Instead, we use your browser’s built-in <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">localStorage</code> to save essential settings and pass state directly on your device, while select third-party partners use cookies for analytics, security, and affiliate referral attribution.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-ink-950">
+          2. Essential Browser Storage (<code class="font-mono text-sm text-ink-900">localStorage</code>)
+        </h2>
+        <p>
+          These items are stored strictly in your own browser on <span class="font-mono text-xs sm:text-sm text-ink-900">biztarting.xyz</span> and are required for the service to function properly:
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 pl-1">
+          <li><strong>1-Day Pass Activation & Expiry:</strong> Keys such as <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_pass_active</code>, <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_license_key</code>, <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_license_status</code>, <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_license_timestamp</code>, and <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_license_started_at</code> keep your 24-hour pass unlocked across page reloads.</li>
+          <li><strong>Your Groq API Key:</strong> <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_encoded_groq</code> stores an encoded copy of your personal Groq API key locally so your browser can authenticate searches without saving your key in a backend database.</li>
+          <li><strong>Free Quota & Interface State:</strong> <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_limit_locked_until</code> and one-time UI display flags (<code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_seen_highlight_anim</code>, <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_seen_example_*</code>) prevent repetitive prompts and enforce free trial limits.</li>
+          <li><strong>Temporary Widget Handoff:</strong> <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">biztarting_handoff</code> temporarily transfers your prompt and initial results when opening the full list from an embedded partner widget, and is automatically deleted right after loading.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-ink-950">
+          3. Affiliate & Checkout Cookies (Gumroad)
+        </h2>
+        <p>
+          When you click through from an embedded partner widget (<span class="font-mono text-xs sm:text-sm text-ink-900">gumroad.com/a/...</span>) or visit checkout to purchase a 1-Day Pass, <strong>Gumroad</strong> sets referral and session cookies on its domain. These cookies allow Gumroad to credit the referring blog partner with their 50% commission and securely complete your checkout.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-ink-950">
+          4. Analytics Cookies (Microsoft Clarity)
+        </h2>
+        <p>
+          We use <strong>Microsoft Clarity</strong> on <span class="font-mono text-xs sm:text-sm text-ink-900">biztarting.xyz</span> to understand aggregate user behavior—such as clicks, scroll depth, and session heatmaps—so we can improve page layout and usability. Microsoft Clarity sets first- and third-party analytics cookies (such as <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">_clck</code> and <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">_clsk</code>) governed by Microsoft’s Privacy Statement.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-ink-950">
+          5. Security & Infrastructure Cookies (Cloudflare)
+        </h2>
+        <p>
+          Our infrastructure provider, <strong>Cloudflare</strong>, may set strictly necessary security and bot-management cookies (such as <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">__cf_bm</code>) when routing API requests or DNS availability lookups to protect the platform against automated traffic and abuse.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-ink-950">
+          6. How to Manage or Clear Cookies & Local Storage
+        </h2>
+        <p>
+          You can view, block, or delete cookies and <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">localStorage</code> at any time through your browser’s privacy or site-data settings, or remove your saved Groq API key directly inside Biztarting using the <strong>Remove Key</strong> button. Please note that clearing <code class="font-mono text-xs text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">localStorage</code> will require you to re-enter your license code or API key if your 24-hour pass is still active.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-ink-950">
+          7. Updates & Contact
+        </h2>
+        <p>
+          We may update this Cookie & Local Storage Policy from time to time to reflect changes in our tools or legal requirements. If you have any questions, please reach out via our <a href="contact.html" class="text-azure-600 font-semibold underline underline-offset-4 hover:text-azure-700 transition">Contact page</a>.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-ink-200/80 bg-white/90 py-6 mt-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-500">
+      <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+        <a href="terms.html" class="hover:text-ink-900 transition">Terms</a>
+        <a href="privacy.html" class="hover:text-ink-900 transition">Privacy</a>
+        <a href="cookies.html" class="font-bold text-ink-950 transition">Cookies</a>
+        <a href="contact.html" class="hover:text-ink-900 transition">Contact</a>
+        <a href="partnership.html" class="font-bold text-azure-600 hover:text-azure-700 transition">Partners (50%)</a>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-end">
+        <span>Biztarting © 2026. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

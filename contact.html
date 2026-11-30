@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & FAQ — Biztarting</title>
+
+  <!-- Favicons & Web Manifest -->
+  <link rel="icon" type="image/png" href="/media/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/media/favicon/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Biztarting">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#f8fbff">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            midnight: {
+              950: '#101d3a',
+              900: '#17284d',
+              800: '#203666',
+            },
+            ink: {
+              950: '#0a111f',
+              900: '#111827',
+              800: '#1f2937',
+              700: '#374151',
+              600: '#4b5563',
+              500: '#6b7280',
+              400: '#9ca3af',
+              300: '#d1d5db',
+              200: '#e2e8f0',
+              100: '#f1f5f9',
+              50: '#f8fafc'
+            },
+            azure: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fbff;
+      background-image:
+        radial-gradient(circle at 0% 0%, #eefbf4 0%, rgba(238, 251, 244, 0) 36%),
+        radial-gradient(circle at 100% 100%, #eefbf4 0%, rgba(238, 251, 244, 0) 38%);
+      background-attachment: fixed;
+      color: #0a111f;
+    }
+
+    ::selection {
+      background-color: #dbeafe;
+      color: #047857;
+    }
+
+    .biz-gradient-text {
+      background: linear-gradient(95deg, #2563eb 0%, #1d70b8 38%, #0d9488 68%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    details > summary {
+      list-style: none;
+    }
+
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] summary .faq-plus {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased flex flex-col justify-between">
+
+  <!-- Sticky Header -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-30 border-b border-ink-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center hover:opacity-85 transition select-none" title="Biztarting">
+        <img src="/media/logo/biztarting-logo.png" alt="Biztarting" class="h-7 w-auto object-contain">
+      </a>
+
+      <a href="index.html"
+        class="text-xs sm:text-sm font-semibold text-ink-700 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3.5 py-2 rounded-xl transition shadow-2xs">
+        ← Back to Name Finder
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-grow w-full space-y-10">
+
+    <!-- Page Header -->
+    <div class="space-y-2.5 border-b border-ink-200/80 pb-6">
+      <div class="inline-flex items-center px-3 py-1 rounded-full bg-mint-50 border border-mint-200/80 text-xs font-bold text-mint-800 uppercase tracking-wider">
+        Direct Support & FAQ
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-950">
+        Contact & Support
+      </h1>
+      <p class="text-sm sm:text-base text-ink-600">
+        Have questions or need help? Reach us directly or find answers to frequent questions below.
+      </p>
+    </div>
+
+    <!-- Direct Email Box -->
+    <section class="bg-white border border-ink-200/90 rounded-2xl p-6 sm:p-9 shadow-2xs text-center space-y-5">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-azure-50 border border-azure-200/80 flex items-center justify-center text-azure-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+          </path>
+        </svg>
+      </div>
+
+      <div class="space-y-1.5">
+        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink-950">
+          Need assistance?
+        </h2>
+        <p class="text-xs sm:text-sm text-ink-600 max-w-md mx-auto">
+          Our support inbox is monitored daily with replies typically under 24 business hours.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+        <a href="mailto:contact@biztarting.xyz"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ink-50 border border-ink-200 hover:border-azure-400 font-mono text-sm sm:text-base font-semibold text-ink-950 transition select-all">
+          contact@biztarting.xyz
+        </a>
+
+        <button type="button" onclick="copySupportEmail()"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ink-950 hover:bg-black text-white text-sm font-semibold transition flex items-center justify-center gap-2 active:scale-95">
+          <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
+            </path>
+          </svg>
+          <span id="copyBtnText">Copy Email</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="space-y-8 pt-2">
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
+        Frequently Asked Questions
+      </h2>
+
+      <!-- Category 1 -->
+      <div class="space-y-3">
+        <h3 class="text-sm sm:text-base font-bold text-ink-900">
+          1. Before Using & Plans
+        </h3>
+
+        <div class="space-y-3">
+          <details class="group bg-white border border-ink-200/90 rounded-2xl transition hover:border-azure-300">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none font-display text-sm sm:text-base font-bold text-ink-950">
+              <span>How is Biztarting different from other name generators?</span>
+              <span class="faq-plus text-xl font-normal text-azure-600 transition-transform duration-200 shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-ink-700 leading-relaxed border-t border-ink-100">
+              Instead of suggesting generic dictionary combinations that are already taken, Biztarting creates coined, brandable names and automatically checks availability across all domain extensions before showing you a single result.
+            </div>
+          </details>
+
+          <details class="group bg-white border border-ink-200/90 rounded-2xl transition hover:border-azure-300">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none font-display text-sm sm:text-base font-bold text-ink-950">
+              <span>Can I try it for free before paying?</span>
+              <span class="faq-plus text-xl font-normal text-azure-600 transition-transform duration-200 shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-ink-700 leading-relaxed border-t border-ink-100">
+              Yes. Every visitor gets 1 full free search with verified untaken brand or product names—no sign-up or API key required. If you want to generate unlimited batches of names, you can unlock the 1-Day Pass ($9) for 24 hours of unlimited access.
+            </div>
+          </details>
+
+          <details class="group bg-white border border-ink-200/90 rounded-2xl transition hover:border-azure-300">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none font-display text-sm sm:text-base font-bold text-ink-950">
+              <span>How do I activate my license after buying?</span>
+              <span class="faq-plus text-xl font-normal text-azure-600 transition-transform duration-200 shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-ink-700 leading-relaxed border-t border-ink-100">
+              After purchasing the 1-Day Pass on Gumroad, copy your license code from the Gumroad receipt page or confirmation email. Click <strong>1 Day Plan</strong> in the top bar of Biztarting, paste your license key into the input box, and click <strong>Activate</strong>. Your 24-hour timer starts when activated.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Category 2 -->
+      <div class="space-y-3 pt-2 border-t border-ink-200/70">
+        <h3 class="text-sm sm:text-base font-bold text-ink-900 pt-2">
+          2. Using Biztarting
+        </h3>
+
+        <div class="space-y-3">
+          <details class="group bg-white border border-ink-200/90 rounded-2xl transition hover:border-azure-300">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none font-display text-sm sm:text-base font-bold text-ink-950">
+              <span>Why do I need a free Groq key, and is it hard to set up?</span>
+              <span class="faq-plus text-xl font-normal text-azure-600 transition-transform duration-200 shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-ink-700 leading-relaxed border-t border-ink-100">
+              Connecting your own free Groq API key lets you run unlimited fast naming searches (up to 14,400 free requests/day) without shared rate limits or queues. It takes under 30 seconds: sign in at <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="text-azure-600 font-semibold underline underline-offset-4">console.groq.com/keys</a>, click <strong>Create API Key</strong>, and paste it into Biztarting.
+            </div>
+          </details>
+
+          <details class="group bg-white border border-ink-200/90 rounded-2xl transition hover:border-azure-300">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none font-display text-sm sm:text-base font-bold text-ink-950">
+              <span>Is my Groq key and what I type kept private?</span>
+              <span class="faq-plus text-xl font-normal text-azure-600 transition-transform duration-200 shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-ink-700 leading-relaxed border-t border-ink-100">
+              Yes. Your Groq API key is stored locally inside your own browser (<code class="font-mono text-xs bg-ink-100 px-1 py-0.5 rounded">localStorage</code>) and is never saved in any database on our servers. Likewise, your business or product descriptions are processed in real time and discarded immediately after generating your names.
+            </div>
+          </details>
+
+          <details class="group bg-white border border-ink-200/90 rounded-2xl transition hover:border-azure-300">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none font-display text-sm sm:text-base font-bold text-ink-950">
+              <span>Are the suggested domain names really untaken?</span>
+              <span class="faq-plus text-xl font-normal text-azure-600 transition-transform duration-200 shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-ink-700 leading-relaxed border-t border-ink-100">
+              Every candidate name is checked in real time across all domain extensions before being shown to you. Any name that is already taken on any domain extension is automatically filtered out before display.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Category 3 -->
+      <div class="space-y-3 pt-2 border-t border-ink-200/70">
+        <h3 class="text-sm sm:text-base font-bold text-ink-900 pt-2">
+          3. Partner Program (50% Commission)
+        </h3>
+
+        <div class="space-y-3">
+          <details class="group bg-white border border-ink-200/90 rounded-2xl transition hover:border-azure-300">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none font-display text-sm sm:text-base font-bold text-ink-950">
+              <span>How does the 50% affiliate embed program work?</span>
+              <span class="faq-plus text-xl font-normal text-azure-600 transition-transform duration-200 shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-ink-700 leading-relaxed border-t border-ink-100">
+              Apply for an affiliate link on our <a href="partnership.html" class="text-azure-600 font-semibold underline underline-offset-4">Partners page</a>, paste your approved Gumroad affiliate URL into the embed generator, and drop the iframe snippet into your blog post. When readers use the widget and unlock a $9 pass, you earn 50% ($4.50) via Gumroad.
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-ink-200/80 bg-white/90 py-6 mt-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-500">
+      <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+        <a href="terms.html" class="hover:text-ink-900 transition">Terms</a>
+        <a href="privacy.html" class="hover:text-ink-900 transition">Privacy</a>
+        <a href="cookies.html" class="hover:text-ink-900 transition">Cookies</a>
+        <a href="contact.html" class="font-bold text-ink-950 transition">Contact</a>
+        <a href="partnership.html" class="font-bold text-azure-600 hover:text-azure-700 transition">Partners (50%)</a>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-end">
+        <span>Biztarting © 2026. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-ink-950 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 border border-ink-800">
+    <span class="w-2 h-2 rounded-full bg-mint-500"></span>
+    <span id="toastMessage">Email copied to clipboard</span>
+  </div>
+
+  <script>
+    function copySupportEmail() {
+      const email = "contact@biztarting.xyz";
+      const btnText = document.getElementById("copyBtnText");
+      const toast = document.getElementById("toast");
+
+      const showCopiedState = () => {
+        if (btnText) btnText.textContent = "Copied!";
+        toast.classList.remove("translate-y-20", "opacity-0");
+        toast.classList.add("translate-y-0", "opacity-100");
+        setTimeout(() => {
+          if (btnText) btnText.textContent = "Copy Email";
+          toast.classList.remove("translate-y-0", "opacity-100");
+          toast.classList.add("translate-y-20", "opacity-0");
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopiedState).catch(() => fallbackCopy(email, showCopiedState));
+      } else {
+        fallbackCopy(email, showCopiedState);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } catch (e) {}
+      document.body.removeChild(el);
+    }
+  </script>
+
+</body>
+
+</html>
