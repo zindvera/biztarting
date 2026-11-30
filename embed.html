@@ -495,6 +495,12 @@
         return;
       }
 
+      // If visitor already used their 1 free search (locally), redirect immediately with their typed input
+      if (isFreeQuotaLockedLocally()) {
+        redirectToFullList(true);
+        return;
+      }
+
       isProcessing = true;
       verifiedResults = [];
       evaluatedNames.clear();
@@ -542,12 +548,12 @@
           // If backend KV confirms 1 free search was already used before this search
           if (res.status === 403) {
             try {
+          // If backend KV confirms 1 free search was already used -> lock locally and redirect immediately with input
+          if (res.status === 403) {
+            try {
               localStorage.setItem(LS_LIMIT_LOCKED, (Date.now() + ONE_DAY_MS).toString());
             } catch (err) {}
-            if (verifiedResults.length === 0) {
-              resultsList.innerHTML = `<div class="p-4 text-center text-xs sm:text-sm text-ink-700 bg-ink-50 rounded-xl border border-ink-200">You've already used your 1 free search. Click below to continue on Biztarting.</div>`;
-            }
-            viewMoreBox.classList.remove("hidden");
+            redirectToFullList(true);
             return;
           }
 
@@ -619,11 +625,11 @@
       return btoa(binary);
     }
 
-    window.redirectToFullList = function () {
+    window.redirectToFullList = function (excludeResults = false) {
       const payload = {
         mode: currentMode,
         idea: ideaInput.value.trim(),
-        results: verifiedResults
+        results: excludeResults ? [] : verifiedResults
       };
 
       const packedData = encodeUtf8Base64(payload);
