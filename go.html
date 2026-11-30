@@ -57,7 +57,6 @@
   <script>
     (function () {
       const LS_HANDOFF_PAYLOAD = "biztarting_handoff";
-      const LS_PARTNER_AFF_URL = "biztarting_partner_aff";
       const params = new URLSearchParams(window.location.search);
       const packedData = params.get("data");
       const rawAff = (params.get("aff") || "").trim();
@@ -69,10 +68,11 @@
         } catch (e) {}
       }
 
-      // 2. Destination on biztarting.xyz
-      const destinationUrl = new URL("index.html", window.location.href).toString();
+      // 2. Fallback destination on biztarting.xyz if no affiliate link was provided
+      let redirectUrl = new URL("index.html", window.location.href).toString();
 
-      // 3. Validate and persist partner's Gumroad affiliate URL so checkout on index.html credits the partner
+      // 3. Redirect to partner's Gumroad affiliate URL so Gumroad sets the tracking cookie
+      //    and redirects the user to Destination URL (https://biztarting.xyz/)
       if (rawAff) {
         try {
           const parsed = new URL(rawAff);
@@ -81,13 +81,13 @@
             parsed.protocol === "https:" &&
             (host === "gumroad.com" || host.endsWith(".gumroad.com"))
           ) {
-            localStorage.setItem(LS_PARTNER_AFF_URL, parsed.toString());
+            redirectUrl = parsed.toString();
           }
         } catch (e) {}
       }
 
-      // 4. Redirect cleanly to Biztarting homepage
-      window.location.replace(destinationUrl);
+      // 4. Perform redirect
+      window.location.replace(redirectUrl);
     })();
   </script>
 </body>

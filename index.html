@@ -476,7 +476,6 @@
     const LS_SEEN_EXAMPLE_BRAND = "biztarting_seen_example_brand";
     const LS_SEEN_EXAMPLE_PRODUCT = "biztarting_seen_example_product";
     const LS_HANDOFF_PAYLOAD = "biztarting_handoff";             // Set by go.html from partner iframe
-    const LS_PARTNER_AFF_URL = "biztarting_partner_aff";         // Partner Gumroad affiliate URL
 
     let activeModalId = null;
     let cachedQuotaRemaining = 1;
@@ -1834,28 +1833,8 @@
       }, 2400);
     }
 
-    function applyStoredPartnerAffiliateLink() {
-      try {
-        const storedAff = (localStorage.getItem(LS_PARTNER_AFF_URL) || "").trim();
-        if (!storedAff) return;
-
-        const parsed = new URL(storedAff);
-        const host = parsed.hostname.toLowerCase();
-        if (
-          parsed.protocol === "https:" &&
-          (host === "gumroad.com" || host.endsWith(".gumroad.com"))
-        ) {
-          const checkoutBtn = document.getElementById("gumroadCheckoutLink");
-          if (checkoutBtn) {
-            checkoutBtn.href = parsed.toString();
-          }
-        }
-      } catch (e) {}
-    }
-
     async function init() {
       handleUrlActivationParams();
-      applyStoredPartnerAffiliateLink();
       await syncBackendQuota();
       syncLicenseInputUI();
 
