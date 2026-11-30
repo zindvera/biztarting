@@ -495,13 +495,6 @@
         return;
       }
 
-      // Instant zero-Cloudflare-hit check: if user already spent their 1 free search
-      // on this blog or any other blog/homepage, redirect straight to index.html via go.html
-      if (isFreeQuotaLockedLocally()) {
-        redirectToFullList();
-        return;
-      }
-
       isProcessing = true;
       verifiedResults = [];
       evaluatedNames.clear();
@@ -546,13 +539,13 @@
               deviceId
             })
           });
-
-          // If backend KV confirms 1 free search is already used, lock locally & redirect to index.html
+          // If backend KV confirms 1 free search is already used, lock locally & show redirect CTA
           if (res.status === 403) {
             try {
               localStorage.setItem(LS_LIMIT_LOCKED, (Date.now() + ONE_DAY_MS).toString());
             } catch (err) {}
-            redirectToFullList();
+            resultsList.innerHTML = `<div class="p-4 text-center text-xs sm:text-sm text-ink-700 bg-ink-50 rounded-xl border border-ink-200">You've already used your 1 free search. Click below to continue on Biztarting.</div>`;
+            viewMoreBox.classList.remove("hidden");
             return;
           }
 
