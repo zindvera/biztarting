@@ -141,6 +141,15 @@
       opacity: 0;
       transition: opacity 0.4s ease-out;
     }
+
+    /* Hide native scrollbars while preserving smooth scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 
@@ -266,43 +275,45 @@
   <!-- UPGRADE MODAL (SINGLE 1-DAY PASS) -->
   <div id="upgradeModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 modal-backdrop">
     <div
-      class="bg-white border border-ink-200/90 rounded-3xl max-w-md w-full shadow-2xl relative max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-6 sm:px-8 pt-6 sm:pt-7 pb-5 border-b border-ink-100">
-        <div class="flex items-start justify-between gap-4">
-          <h3 id="upgradeModalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
-            Unlock <span class="biz-gradient-text">Biztarting</span>
-          </h3>
-          <button type="button" onclick="closeModal('upgradeModal')"
-            class="text-ink-400 hover:text-ink-700 transition text-lg font-mono leading-none shrink-0 p-1">
-            ✕
-          </button>
-        </div>
-
-        <!-- Optional Limit / Alert Notice Pill (Light Red) -->
-        <div id="upgradeModalNotice"
-          class="hidden mt-3 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
-        </div>
-
-        <p id="upgradeModalSubtitle" class="mt-3 text-base sm:text-lg font-bold text-ink-900 leading-snug">
-          Get <span class="text-azure-600">24-hour access</span> to load unlimited unique, untaken names and choose the best one.
-        </p>
-
-        <!-- 2-Column Pass Dates Strip (Active Pass Only) -->
-        <div id="proPlanDatesBox" class="hidden mt-4 grid grid-cols-2 divide-x divide-ink-200/80 rounded-xl border border-ink-200/90 bg-ink-50 px-4 py-2.5">
-          <div class="pr-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Pass Start</div>
-            <div id="planStartValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
-          </div>
-          <div class="pl-4">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Pass Expiry</div>
-            <div id="planExpiryValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
-          </div>
-        </div>
+      class="bg-white border border-ink-200/90 rounded-3xl max-w-md w-full shadow-2xl relative max-h-[94vh] flex flex-col overflow-hidden">
+      <!-- Sticky Top Bar: Only Unlock Biztarting + Close Button -->
+      <div class="px-6 sm:px-8 pt-6 sm:pt-7 pb-4 border-b border-ink-100 flex items-center justify-between gap-4 shrink-0 bg-white">
+        <h3 id="upgradeModalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
+          Unlock <span class="biz-gradient-text">Biztarting</span>
+        </h3>
+        <button type="button" onclick="closeModal('upgradeModal')"
+          class="text-ink-400 hover:text-ink-700 transition text-lg font-mono leading-none shrink-0 p-1">
+          ✕
+        </button>
       </div>
 
-      <div class="px-6 sm:px-8 py-6 overflow-y-auto space-y-6">
+      <!-- Single Scrollable Body Below Header -->
+      <div class="px-6 sm:px-8 py-5 overflow-y-auto no-scrollbar space-y-5">
+        <div class="space-y-3">
+          <!-- Optional Limit / Alert Notice Pill (Light Red) -->
+          <div id="upgradeModalNotice"
+            class="hidden px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
+          </div>
+
+          <p id="upgradeModalSubtitle" class="text-base sm:text-lg font-bold text-ink-900 leading-snug">
+            Get <span class="text-azure-600">24-hour access</span> to load unlimited unique, untaken names and choose the best one.
+          </p>
+
+          <!-- 2-Column Pass Dates Strip (Active Pass Only) -->
+          <div id="proPlanDatesBox" class="hidden grid grid-cols-2 divide-x divide-ink-200/80 rounded-xl border border-ink-200/90 bg-ink-50 px-4 py-2.5">
+            <div class="pr-3">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Pass Start</div>
+              <div id="planStartValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
+            </div>
+            <div class="pl-4">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Pass Expiry</div>
+              <div id="planExpiryValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
+            </div>
+          </div>
+        </div>
+
         <!-- License Input Section (Top) -->
-        <div class="space-y-2.5">
+        <div class="space-y-2">
           <label for="licenseInput" class="block text-xs font-bold uppercase tracking-wider text-ink-700">
             Already Have a License Code?
           </label>
@@ -343,7 +354,7 @@
         </div>
 
         <!-- Minimalist 1-Day Pass Card (Below) -->
-        <div class="p-6 rounded-2xl border-2 border-azure-600/85 bg-azure-50/35 text-center space-y-4">
+        <div class="p-5 sm:p-6 rounded-2xl border-2 border-azure-600/85 bg-azure-50/35 text-center space-y-4">
           <div class="space-y-1">
             <div class="text-xs font-bold uppercase tracking-wider text-azure-700">1-Day Pass</div>
             <div class="font-display text-4xl sm:text-5xl font-extrabold text-ink-950 font-mono tracking-tight">$9</div>

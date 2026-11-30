@@ -637,14 +637,14 @@
         goUrl.searchParams.set("aff", partnerAffUrl);
       }
 
-      const newTab = window.open(goUrl.toString(), "_blank", "noopener,noreferrer");
-      if (!newTab) {
-        try {
-          window.top.location.href = goUrl.toString();
-        } catch (e) {
-          window.location.href = goUrl.toString();
-        }
-      }
+      const targetUrl = goUrl.toString();
+      const link = document.createElement("a");
+      link.href = targetUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     };
 
     window.copyName = function (text) {
