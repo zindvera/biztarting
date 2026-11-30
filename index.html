@@ -358,7 +358,7 @@
             </div>
           </div>
 
-          <a href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank" rel="noopener"
+          <a id="gumroadCheckoutLink" href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank" rel="noopener"
             class="w-full py-3 px-4 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-xs sm:text-sm font-bold transition active:scale-95 flex items-center justify-center gap-1.5">
             <span>Get Code</span>
             <span>→</span>
@@ -474,6 +474,7 @@
     const LS_SEEN_EXAMPLE_BRAND = "biztarting_seen_example_brand";
     const LS_SEEN_EXAMPLE_PRODUCT = "biztarting_seen_example_product";
     const LS_HANDOFF_PAYLOAD = "biztarting_handoff";             // Set by go.html from partner iframe
+    const LS_PARTNER_AFF_URL = "biztarting_partner_aff";         // Partner Gumroad affiliate URL
 
     let activeModalId = null;
     let cachedQuotaRemaining = 1;
@@ -1562,7 +1563,9 @@
     }
 
     /**
-     * Restore partner-widget search handoff saved by go.html in localStorage
+     * Restore partner-widget search handoff saved by go.html in localStorage.
+     * Renders the 3 generated names immediately with "+ Load More Unique Names"
+     * below them (which opens the 1-Day Pass modal when clicked).
      */
     function restorePartnerHandoffIfPresent() {
       try {
@@ -1613,17 +1616,24 @@
             renderCardIntoTurn(entry, resultsList);
           });
 
-          resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-
-        if (state.results.length < MIN_REQUIRED_NAMES) {
-          runTurnGeneration(turnId, true, state.results.length);
-        } else {
           const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
           if (loadMoreContainer) loadMoreContainer.classList.remove("hidden");
+
+          const btnText = document.getElementById(`btnText-${turnId}`);
+          if (btnText) btnText.textContent = "Update Names";
+
           if (!state.hasGeneratedOnce) {
             state.hasGeneratedOnce = true;
             appendNewSearchTurn();
+          }
+
+          resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          // Visitor came from an exhausted iframe with no seed results -> show quota status or open 1-Day Pass modal
+          const isPro = localStorage.getItem(LS_PRO) === "true";
+          if (!isPro && cachedQuotaRemaining <= 0) {
+            updateUpgradeModalHeader("You've already used your 1 free search. Unlock the 1-Day Pass for unlimited names.");
+            openModal("upgradeModal");
           }
         }
 
@@ -1817,8 +1827,28 @@
       }, 2400);
     }
 
+    function applyStoredPartnerAffiliateLink() {
+      try {
+        const storedAff = (localStorage.getItem(LS_PARTNER_AFF_URL) || "").trim();
+        if (!storedAff) return;
+
+        const parsed = new URL(storedAff);
+        const host = parsed.hostname.toLowerCase();
+        if (
+          parsed.protocol === "https:" &&
+          (host === "gumroad.com" || host.endsWith(".gumroad.com"))
+        ) {
+          const checkoutBtn = document.getElementById("gumroadCheckoutLink");
+          if (checkoutBtn) {
+            checkoutBtn.href = parsed.toString();
+          }
+        }
+      } catch (e) {}
+    }
+
     async function init() {
       handleUrlActivationParams();
+      applyStoredPartnerAffiliateLink();
       await syncBackendQuota();
       syncLicenseInputUI();
 

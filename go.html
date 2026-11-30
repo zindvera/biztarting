@@ -57,22 +57,22 @@
   <script>
     (function () {
       const LS_HANDOFF_PAYLOAD = "biztarting_handoff";
+      const LS_PARTNER_AFF_URL = "biztarting_partner_aff";
       const params = new URLSearchParams(window.location.search);
       const packedData = params.get("data");
       const rawAff = (params.get("aff") || "").trim();
 
-      // 1. Save partner widget input & 3 results in localStorage for index.html to process upon return
+      // 1. Save partner widget input & results in localStorage for index.html to restore
       if (packedData) {
         try {
           localStorage.setItem(LS_HANDOFF_PAYLOAD, packedData);
         } catch (e) {}
       }
 
-      // 2. Fallback destination if no valid Gumroad affiliate URL was attached
-      const fallbackUrl = new URL("index.html", window.location.href).toString();
+      // 2. Destination on biztarting.xyz
+      const destinationUrl = new URL("index.html", window.location.href).toString();
 
-      // 3. Validate Gumroad affiliate URL (prevents open-redirect abuse)
-      let validAffUrl = null;
+      // 3. Validate and persist partner's Gumroad affiliate URL so checkout on index.html credits the partner
       if (rawAff) {
         try {
           const parsed = new URL(rawAff);
@@ -81,14 +81,13 @@
             parsed.protocol === "https:" &&
             (host === "gumroad.com" || host.endsWith(".gumroad.com"))
           ) {
-            validAffUrl = parsed.toString();
+            localStorage.setItem(LS_PARTNER_AFF_URL, parsed.toString());
           }
         } catch (e) {}
       }
 
-      // 4. Top-level redirect to Gumroad affiliate URL so Gumroad sets its first-party affiliate cookie
-      //    and forwards the visitor back to index.html
-      window.location.replace(validAffUrl || fallbackUrl);
+      // 4. Redirect cleanly to Biztarting homepage
+      window.location.replace(destinationUrl);
     })();
   </script>
 </body>
