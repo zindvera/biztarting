@@ -511,7 +511,6 @@
       notifyParentHeight();
 
       let round = 1;
-      let quotaConsumedForThisSearch = false;
       const MAX_ROUNDS = 4;
 
       try {
@@ -539,12 +538,15 @@
               deviceId
             })
           });
-          // If backend KV confirms 1 free search is already used, lock locally & show redirect CTA
+
+          // If backend KV confirms 1 free search was already used before this search
           if (res.status === 403) {
             try {
               localStorage.setItem(LS_LIMIT_LOCKED, (Date.now() + ONE_DAY_MS).toString());
             } catch (err) {}
-            resultsList.innerHTML = `<div class="p-4 text-center text-xs sm:text-sm text-ink-700 bg-ink-50 rounded-xl border border-ink-200">You've already used your 1 free search. Click below to continue on Biztarting.</div>`;
+            if (verifiedResults.length === 0) {
+              resultsList.innerHTML = `<div class="p-4 text-center text-xs sm:text-sm text-ink-700 bg-ink-50 rounded-xl border border-ink-200">You've already used your 1 free search. Click below to continue on Biztarting.</div>`;
+            }
             viewMoreBox.classList.remove("hidden");
             return;
           }
@@ -576,12 +578,6 @@
               };
               verifiedResults.push(entry);
               renderEmbedCard(entry);
-
-              // Consume the user's 1 free search on the 1st untaken name rendered
-              if (!quotaConsumedForThisSearch) {
-                quotaConsumedForThisSearch = true;
-                markFreeQuotaConsumed(deviceId);
-              }
             }
           }
 
@@ -593,6 +589,8 @@
         if (verifiedResults.length === 0) {
           resultsList.innerHTML = `<div class="p-4 text-center text-xs text-ink-500 bg-ink-50 rounded-xl border border-dashed border-ink-200">No untaken names found in this batch. Please refine your brief or retry.</div>`;
         } else {
+          // Consume the 1 free search only AFTER all 3 names finish generating
+          markFreeQuotaConsumed(deviceId);
           viewMoreBox.classList.remove("hidden");
         }
       } catch (err) {
