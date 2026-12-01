@@ -292,7 +292,7 @@
       <!-- Single Scrollable Body Below Header -->
       <div class="px-6 sm:px-8 py-5 overflow-y-auto no-scrollbar space-y-5">
         <div class="space-y-3">
-          <!-- Optional Limit / Alert Notice Pill (Light Red) -->
+          <!-- Top Limit / Expiration Notice Pill (Light Red) -->
           <div id="upgradeModalNotice"
             class="hidden px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
           </div>
@@ -560,6 +560,10 @@
         startLabel: formatShortDateTime(startMs),
         expiryLabel: formatShortDateTime(expiryMs),
       };
+    }
+
+    function getExpiredLicenseMessage(expiryLabel) {
+      return `Your license code expired on ${expiryLabel}. Get a new license code for 24-hour access.`;
     }
 
     function syncActivateButtonState() {
@@ -944,17 +948,9 @@
 
       await applyFreeUI(liveRemaining);
 
-      if (schedule.isExpired) {
-        const expiredMsg = `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`;
-        if (licenseFeedback) {
-          licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
-          licenseFeedback.textContent = expiredMsg;
-          licenseFeedback.classList.remove('hidden');
-        }
-        if (openExpiredModal) {
-          updateUpgradeModalHeader(expiredMsg);
-          openModal('upgradeModal');
-        }
+      if (schedule.isExpired && openExpiredModal) {
+        updateUpgradeModalHeader(getExpiredLicenseMessage(schedule.expiryLabel));
+        openModal('upgradeModal');
       }
     }
 
@@ -1182,8 +1178,9 @@
       if (!isPassActive) {
         const schedule = getPassScheduleInfo();
         const notice = schedule.isExpired
-          ? `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`
+          ? getExpiredLicenseMessage(schedule.expiryLabel)
           : (cachedQuotaRemaining <= 0 ? `Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).` : null);
+        if (licenseFeedback) licenseFeedback.classList.add('hidden');
         updateUpgradeModalHeader(notice);
         openModal('upgradeModal');
         return;
@@ -1223,6 +1220,7 @@
       const savedLicense = (localStorage.getItem(LS_LICENSE) || "").trim();
 
       if (schedule.isExpired) {
+        if (licenseFeedback) licenseFeedback.classList.add('hidden');
         await syncLocalLicenseState(null, true);
         return;
       }
@@ -1237,6 +1235,7 @@
       } else {
         const lockedUntil = parseInt(localStorage.getItem(LS_LIMIT_LOCKED) || "0", 10);
         if (Date.now() < lockedUntil) {
+          if (licenseFeedback) licenseFeedback.classList.add('hidden');
           updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
           openModal('upgradeModal');
           return;
@@ -1348,12 +1347,11 @@
 
             if (errData.expired || errData.isExpired || errData.invalidLicense) {
               await syncLocalLicenseState();
-              const msg = errData.error || errData.message || "Your license code has expired. Please enter a renewed license code.";
-              if (licenseFeedback) {
-                licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
-                licenseFeedback.textContent = msg;
-                licenseFeedback.classList.remove('hidden');
-              }
+              const updatedSchedule = getPassScheduleInfo();
+              const msg = updatedSchedule.isExpired
+                ? getExpiredLicenseMessage(updatedSchedule.expiryLabel)
+                : (errData.error || errData.message || "Invalid or inactive license key.");
+              if (licenseFeedback) licenseFeedback.classList.add('hidden');
               updateUpgradeModalHeader(msg);
               openModal('upgradeModal');
               throw new Error(msg);
@@ -1362,6 +1360,7 @@
             const lockExpiry = Date.now() + ONE_DAY_MS;
             localStorage.setItem(LS_LIMIT_LOCKED, lockExpiry.toString());
             syncLocalLicenseState(0);
+            if (licenseFeedback) licenseFeedback.classList.add('hidden');
             updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
             openModal('upgradeModal');
             throw new Error("Free trial limit reached. Unlock Pro for unlimited access.");
@@ -1662,10 +1661,6 @@
           licenseFeedback.className = "text-xs mt-2 text-mint-700 font-semibold";
           licenseFeedback.textContent = "License active and verified.";
           licenseFeedback.classList.remove('hidden');
-        } else if (schedule.isExpired && savedLicense) {
-          licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
-          licenseFeedback.textContent = `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`;
-          licenseFeedback.classList.remove('hidden');
         } else {
           licenseFeedback.classList.add('hidden');
         }
@@ -1724,9 +1719,15 @@
 
           await applyFreeUI();
 
-          licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
-          licenseFeedback.textContent = data.error || data.message || "Invalid or inactive license key.";
-          licenseFeedback.classList.remove('hidden');
+          const updatedSchedule = getPassScheduleInfo();
+          if (updatedSchedule.isExpired) {
+            licenseFeedback.classList.add('hidden');
+            updateUpgradeModalHeader(getExpiredLicenseMessage(updatedSchedule.expiryLabel));
+          } else {
+            licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
+            licenseFeedback.textContent = data.error || data.message || "Invalid or inactive license key.";
+            licenseFeedback.classList.remove('hidden');
+          }
         }
       } catch (err) {
         licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
@@ -1836,8 +1837,11 @@
       openUpgradeBtn.addEventListener('click', () => {
         const schedule = getPassScheduleInfo();
         const notice = schedule.isExpired
-          ? `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`
+          ? getExpiredLicenseMessage(schedule.expiryLabel)
           : null;
+        if (licenseFeedback && !schedule.isActive) {
+          licenseFeedback.classList.add('hidden');
+        }
         updateUpgradeModalHeader(notice);
         syncLicenseInputUI();
         openModal('upgradeModal');
