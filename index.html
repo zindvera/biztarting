@@ -476,19 +476,17 @@
     const MAX_FREE_SEARCHES_TOTAL = 1;
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-    // Local Storage Keys
-    const LS_PRO = "biztarting_pass_active";
+    // Two-Key License Storage + App Preferences
     const LS_LICENSE = "biztarting_license_key";
-    const LS_LICENSE_STATUS = "biztarting_license_status";       // "active" | "invalid"
-    const LS_LICENSE_TIMESTAMP = "biztarting_license_timestamp"; // epoch ms
-    const LS_LICENSE_STARTED_AT = "biztarting_license_started_at"; // ISO string
-    const LS_LIMIT_LOCKED = "biztarting_limit_locked_until";     // epoch ms
+    const LS_LICENSE_STARTED_AT = "biztarting_license_started_at";
+    const LS_LIMIT_LOCKED = "biztarting_limit_locked_until";
     const LS_PACKED_KEY = "biztarting_encoded_groq";
     const LS_SEEN_HIGHLIGHT = "biztarting_seen_highlight_anim";
     const LS_SEEN_EXAMPLE_BRAND = "biztarting_seen_example_brand";
     const LS_SEEN_EXAMPLE_PRODUCT = "biztarting_seen_example_product";
-    const LS_HANDOFF_PAYLOAD = "biztarting_handoff";             // Set by go.html from partner iframe
+    const LS_HANDOFF_PAYLOAD = "biztarting_handoff";
 
+    let isPassActive = false;
     let activeModalId = null;
     let cachedQuotaRemaining = 1;
     let turnCounter = 0;
@@ -523,6 +521,13 @@
     const topErrorAlert = document.getElementById('topErrorAlert');
     const topErrorMessage = document.getElementById('topErrorMessage');
 
+    // Clean up legacy localStorage keys from older builds
+    try {
+      localStorage.removeItem("biztarting_pass_active");
+      localStorage.removeItem("biztarting_license_status");
+      localStorage.removeItem("biztarting_license_timestamp");
+    } catch (e) { }
+
     function formatShortDateTime(ms) {
       return new Date(ms).toLocaleString("en-US", {
         month: "short",
@@ -533,19 +538,25 @@
     }
 
     function getPassScheduleInfo() {
-      const startedAt = localStorage.getItem(LS_LICENSE_STARTED_AT) || "";
-      if (!startedAt) {
-        return { isExpired: false, startLabel: null, expiryLabel: null };
+      const licenseKey = (localStorage.getItem(LS_LICENSE) || "").trim();
+      const startedAt = (localStorage.getItem(LS_LICENSE_STARTED_AT) || "").trim();
+
+      if (!licenseKey || !startedAt) {
+        return { hasLicense: Boolean(licenseKey), isActive: false, isExpired: false, startLabel: null, expiryLabel: null };
       }
 
       const startMs = Date.parse(startedAt);
       if (Number.isNaN(startMs)) {
-        return { isExpired: false, startLabel: null, expiryLabel: null };
+        return { hasLicense: true, isActive: false, isExpired: false, startLabel: null, expiryLabel: null };
       }
 
       const expiryMs = startMs + ONE_DAY_MS;
+      const isExpired = Date.now() > expiryMs;
+
       return {
-        isExpired: Date.now() > expiryMs,
+        hasLicense: true,
+        isActive: !isExpired,
+        isExpired,
         startLabel: formatShortDateTime(startMs),
         expiryLabel: formatShortDateTime(expiryMs),
       };
@@ -555,15 +566,13 @@
       if (!licenseInput || !activateLicenseBtn) return;
       const currentVal = licenseInput.value.trim();
       const savedLicense = (localStorage.getItem(LS_LICENSE) || "").trim();
-      const isPro = localStorage.getItem(LS_PRO) === "true";
-      const isActive = localStorage.getItem(LS_LICENSE_STATUS) === "active";
 
       if (!currentVal) {
         activateLicenseBtn.disabled = true;
         return;
       }
 
-      if (isPro && isActive && currentVal === savedLicense) {
+      if (isPassActive && currentVal === savedLicense) {
         activateLicenseBtn.disabled = true;
         return;
       }
@@ -572,8 +581,6 @@
     }
 
     function updateUpgradeModalHeader(noticeMessage = null) {
-      const isPro = localStorage.getItem(LS_PRO) === "true";
-
       if (upgradeModalNotice) {
         if (noticeMessage) {
           upgradeModalNotice.textContent = noticeMessage;
@@ -584,7 +591,7 @@
         }
       }
 
-      if (isPro) {
+      if (isPassActive) {
         if (upgradeModalTitle) {
           upgradeModalTitle.innerHTML = `<span class="biz-gradient-text">Biztarting</span> 1-Day Pass`;
         }
@@ -640,10 +647,7 @@
         if (urlKey && urlKey.trim().length > 4) {
           const cleanKey = urlKey.trim();
           const nowIso = new Date().toISOString();
-          localStorage.setItem(LS_PRO, "true");
           localStorage.setItem(LS_LICENSE, cleanKey);
-          localStorage.setItem(LS_LICENSE_STATUS, "active");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, Date.now().toString());
           if (!localStorage.getItem(LS_LICENSE_STARTED_AT)) {
             localStorage.setItem(LS_LICENSE_STARTED_AT, nowIso);
           }
@@ -845,11 +849,10 @@
     }
 
     function updateAllQuotaPills() {
-      const isPro = localStorage.getItem(LS_PRO) === "true";
       const pills = document.querySelectorAll('.freeTrialPill');
 
       pills.forEach(pill => {
-        if (isPro) {
+        if (isPassActive) {
           pill.textContent = "";
           pill.className = "freeTrialPill hidden";
         } else {
@@ -868,7 +871,7 @@
     }
 
     function applyProUI() {
-      localStorage.setItem(LS_PRO, "true");
+      isPassActive = true;
       openSettingsBtn.classList.remove("hidden");
       openSettingsBtn.classList.add("flex");
 
@@ -880,13 +883,14 @@
     }
 
     async function applyFreeUI(liveRemaining = null) {
-      localStorage.setItem(LS_PRO, "false");
+      isPassActive = false;
       openSettingsBtn.classList.add("hidden");
       openSettingsBtn.classList.remove("flex");
 
       upgradeBtnLabel.textContent = "1 Day Plan";
 
       updateUpgradeModalHeader();
+      syncLicenseInputUI();
 
       const now = Date.now();
       const lockedUntil = parseInt(localStorage.getItem(LS_LIMIT_LOCKED) || "0", 10);
@@ -930,74 +934,28 @@
       updateAllQuotaPills();
     }
 
-    async function syncBackendQuota(liveRemaining = null) {
-      const savedLicense = localStorage.getItem(LS_LICENSE);
-      const licenseStatus = localStorage.getItem(LS_LICENSE_STATUS);
-      const licenseTime = parseInt(localStorage.getItem(LS_LICENSE_TIMESTAMP) || "0", 10);
-      const now = Date.now();
+    async function syncLocalLicenseState(liveRemaining = null, openExpiredModal = false) {
+      const schedule = getPassScheduleInfo();
 
-      if (savedLicense) {
-        const schedule = getPassScheduleInfo();
-
-        if (licenseStatus === "active" && schedule.isExpired) {
-          localStorage.setItem(LS_PRO, "false");
-          localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
-          await applyFreeUI(liveRemaining);
-          updateUpgradeModalHeader(
-            `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`
-          );
-          openModal('upgradeModal');
-          return;
-        }
-
-        const hasStartDate = Boolean(localStorage.getItem(LS_LICENSE_STARTED_AT));
-
-        if (licenseStatus === "active" && hasStartDate && !schedule.isExpired) {
-          applyProUI();
-          return;
-        }
-
-        if (licenseStatus === "invalid" && (now - licenseTime < ONE_DAY_MS)) {
-          applyFreeUI(liveRemaining);
-          return;
-        }
-
-        if (licenseStatus === "active" && !hasStartDate) {
-          try {
-            const res = await fetch(`${BACKEND_URL}/api/verify-license`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ license_key: savedLicense })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok && data.success) {
-              localStorage.setItem(LS_LICENSE_STATUS, "active");
-              localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
-              localStorage.setItem(LS_LICENSE_STARTED_AT, data.started_at || new Date().toISOString());
-              applyProUI();
-              return;
-            } else {
-              localStorage.setItem(LS_PRO, "false");
-              localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-              localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
-              if (data.expired || data.isExpired) {
-                await applyFreeUI(liveRemaining);
-                updateUpgradeModalHeader(
-                  data.error || data.message || "Your license code has expired. Please enter a renewed license code."
-                );
-                openModal('upgradeModal');
-                return;
-              }
-            }
-          } catch (e) {
-            applyProUI();
-            return;
-          }
-        }
+      if (schedule.isActive) {
+        applyProUI();
+        return;
       }
 
-      applyFreeUI(liveRemaining);
+      await applyFreeUI(liveRemaining);
+
+      if (schedule.isExpired) {
+        const expiredMsg = `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`;
+        if (licenseFeedback) {
+          licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
+          licenseFeedback.textContent = expiredMsg;
+          licenseFeedback.classList.remove('hidden');
+        }
+        if (openExpiredModal) {
+          updateUpgradeModalHeader(expiredMsg);
+          openModal('upgradeModal');
+        }
+      }
     }
 
     async function checkDomainAvailability(domain) {
@@ -1219,11 +1177,14 @@
     };
 
     window.handleTurnLoadMoreClick = function (turnId) {
-      const isPro = localStorage.getItem(LS_PRO) === "true";
       const userKey = unpackKey(localStorage.getItem(LS_PACKED_KEY) || "");
 
-      if (!isPro) {
-        updateUpgradeModalHeader(cachedQuotaRemaining <= 0 ? `Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).` : null);
+      if (!isPassActive) {
+        const schedule = getPassScheduleInfo();
+        const notice = schedule.isExpired
+          ? `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`
+          : (cachedQuotaRemaining <= 0 ? `Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).` : null);
+        updateUpgradeModalHeader(notice);
         openModal('upgradeModal');
         return;
       }
@@ -1257,22 +1218,16 @@
 
       markExampleSeen(state.mode);
 
-      const isPro = localStorage.getItem(LS_PRO) === "true";
+      const schedule = getPassScheduleInfo();
       const userKey = unpackKey(localStorage.getItem(LS_PACKED_KEY) || "");
-      const savedLicense = localStorage.getItem(LS_LICENSE) || "";
-      const licenseStatus = localStorage.getItem(LS_LICENSE_STATUS);
+      const savedLicense = (localStorage.getItem(LS_LICENSE) || "").trim();
 
-      if (isPro) {
-        const schedule = getPassScheduleInfo();
-        if (schedule.isExpired) {
-          localStorage.setItem(LS_PRO, "false");
-          localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, Date.now().toString());
-          await applyFreeUI();
-          updateUpgradeModalHeader(`Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`);
-          openModal('upgradeModal');
-          return;
-        }
+      if (schedule.isExpired) {
+        await syncLocalLicenseState(null, true);
+        return;
+      }
+
+      if (schedule.isActive) {
         if (!userKey || !userKey.startsWith("gsk_")) {
           showErrorAlert("Pro mode requires your free Groq API key.");
           settingsModalSubtitle.textContent = "Please enter your free Groq API key to run unlimited Pro searches.";
@@ -1346,7 +1301,7 @@
           "x-device-id": deviceId
         };
 
-        if (isPro && savedLicense && licenseStatus === "active") {
+        if (schedule.isActive && savedLicense) {
           headers["x-license-key"] = savedLicense;
           if (userKey && userKey.startsWith("gsk_")) {
             headers["x-groq-key"] = userKey;
@@ -1379,21 +1334,34 @@
 
           if (state.isAborted) break;
 
+          // Sync true Gumroad purchase timestamp from Worker response header
+          const serverStartedAt = res.headers.get("x-license-started-at");
+          if (serverStartedAt) {
+            localStorage.setItem(LS_LICENSE_STARTED_AT, serverStartedAt);
+          }
+
           if (res.status === 403) {
             const errData = await res.json().catch(() => ({}));
+            if (errData.started_at) {
+              localStorage.setItem(LS_LICENSE_STARTED_AT, errData.started_at);
+            }
+
             if (errData.expired || errData.isExpired || errData.invalidLicense) {
-              localStorage.setItem(LS_PRO, "false");
-              localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-              localStorage.setItem(LS_LICENSE_TIMESTAMP, Date.now().toString());
-              await applyFreeUI();
-              updateUpgradeModalHeader(errData.error || errData.message || "Your license code has expired. Please enter a renewed license code.");
+              await syncLocalLicenseState();
+              const msg = errData.error || errData.message || "Your license code has expired. Please enter a renewed license code.";
+              if (licenseFeedback) {
+                licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
+                licenseFeedback.textContent = msg;
+                licenseFeedback.classList.remove('hidden');
+              }
+              updateUpgradeModalHeader(msg);
               openModal('upgradeModal');
-              throw new Error(errData.error || errData.message || "Your license has expired.");
+              throw new Error(msg);
             }
 
             const lockExpiry = Date.now() + ONE_DAY_MS;
             localStorage.setItem(LS_LIMIT_LOCKED, lockExpiry.toString());
-            syncBackendQuota(0);
+            syncLocalLicenseState(0);
             updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
             openModal('upgradeModal');
             throw new Error("Free trial limit reached. Unlock Pro for unlimited access.");
@@ -1404,7 +1372,7 @@
             const errMsg = errData.error || errData.message || `Server error ${res.status}`;
             const lowerErr = errMsg.toLowerCase();
 
-            if (isPro && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("unauthorized") || lowerErr.includes("invalid_api_key"))) {
+            if (schedule.isActive && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("unauthorized") || lowerErr.includes("invalid_api_key"))) {
               localStorage.removeItem(LS_PACKED_KEY);
               if (groqKeyInput) groqKeyInput.value = "";
               updateGroqKeyUI();
@@ -1415,7 +1383,7 @@
               throw new Error("Your Groq API key is invalid or expired. Please update it.");
             }
 
-            if (!isPro && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("invalid_api_key"))) {
+            if (!schedule.isActive && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("invalid_api_key"))) {
               throw new Error("Naming service is temporarily busy. Please try again in a moment.");
             }
 
@@ -1453,7 +1421,7 @@
               renderCardIntoTurn(entry, resultsList);
               batchAdded++;
 
-              if (!isPro && !quotaConsumedForThisTurn) {
+              if (!schedule.isActive && !quotaConsumedForThisTurn) {
                 quotaConsumedForThisTurn = true;
                 consumeFreeQuotaInBackground(deviceId);
               }
@@ -1503,7 +1471,7 @@
         state.isProcessing = false;
         state.abortController = null;
 
-        syncBackendQuota();
+        syncLocalLicenseState();
       }
     }
 
@@ -1683,19 +1651,24 @@
 
     function syncLicenseInputUI() {
       const savedLicense = localStorage.getItem(LS_LICENSE) || "";
-      const isPro = localStorage.getItem(LS_PRO) === "true";
-      const licenseInput = document.getElementById('licenseInput');
-      const licenseFeedback = document.getElementById('licenseFeedback');
+      const schedule = getPassScheduleInfo();
 
       if (licenseInput && savedLicense) {
         licenseInput.value = savedLicense;
       }
-      if (licenseFeedback && isPro && savedLicense) {
-        licenseFeedback.className = "text-xs mt-2 text-mint-700 font-semibold";
-        licenseFeedback.textContent = "License active and verified.";
-        licenseFeedback.classList.remove('hidden');
-      } else if (licenseFeedback && !isPro) {
-        licenseFeedback.classList.add('hidden');
+
+      if (licenseFeedback) {
+        if (schedule.isActive && savedLicense) {
+          licenseFeedback.className = "text-xs mt-2 text-mint-700 font-semibold";
+          licenseFeedback.textContent = "License active and verified.";
+          licenseFeedback.classList.remove('hidden');
+        } else if (schedule.isExpired && savedLicense) {
+          licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
+          licenseFeedback.textContent = `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`;
+          licenseFeedback.classList.remove('hidden');
+        } else {
+          licenseFeedback.classList.add('hidden');
+        }
       }
       syncActivateButtonState();
     }
@@ -1711,8 +1684,6 @@
       licenseFeedback.textContent = "Verifying license...";
       licenseFeedback.classList.remove('hidden');
 
-      const now = Date.now();
-
       try {
         const res = await fetch(`${BACKEND_URL}/api/verify-license`, {
           method: "POST",
@@ -1723,12 +1694,9 @@
         const data = await res.json().catch(() => ({}));
 
         if (res.ok && data.success) {
-          const startedAtIso = data.started_at || new Date(now).toISOString();
+          const startedAtIso = data.started_at || new Date().toISOString();
 
-          localStorage.setItem(LS_PRO, "true");
           localStorage.setItem(LS_LICENSE, key);
-          localStorage.setItem(LS_LICENSE_STATUS, "active");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
           localStorage.setItem(LS_LICENSE_STARTED_AT, startedAtIso);
           localStorage.removeItem(LS_LIMIT_LOCKED);
 
@@ -1747,14 +1715,18 @@
             }
           }, 900);
         } else {
-          localStorage.setItem(LS_PRO, "false");
           localStorage.setItem(LS_LICENSE, key);
-          localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
+          if (data.started_at) {
+            localStorage.setItem(LS_LICENSE_STARTED_AT, data.started_at);
+          } else {
+            localStorage.removeItem(LS_LICENSE_STARTED_AT);
+          }
+
+          await applyFreeUI();
 
           licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
           licenseFeedback.textContent = data.error || data.message || "Invalid or inactive license key.";
-          applyFreeUI();
+          licenseFeedback.classList.remove('hidden');
         }
       } catch (err) {
         licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
@@ -1775,7 +1747,7 @@
       localStorage.setItem(LS_PACKED_KEY, packKey(key));
       updateGroqKeyUI();
       updateAllQuotaPills();
-      syncBackendQuota();
+      syncLocalLicenseState();
       showToast("Groq key saved successfully!");
       closeModal('settingsModal');
     };
@@ -1785,7 +1757,7 @@
       if (groqKeyInput) groqKeyInput.value = "";
       updateGroqKeyUI();
       updateAllQuotaPills();
-      syncBackendQuota();
+      syncLocalLicenseState();
       showToast("Key removed");
       closeModal('settingsModal');
     };
@@ -1851,7 +1823,7 @@
 
     async function init() {
       handleUrlActivationParams();
-      await syncBackendQuota();
+      await syncLocalLicenseState();
       syncLicenseInputUI();
 
       appendNewSearchTurn();
@@ -1862,13 +1834,17 @@
       }
 
       openUpgradeBtn.addEventListener('click', () => {
-        updateUpgradeModalHeader();
+        const schedule = getPassScheduleInfo();
+        const notice = schedule.isExpired
+          ? `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`
+          : null;
+        updateUpgradeModalHeader(notice);
         syncLicenseInputUI();
         openModal('upgradeModal');
       });
 
       openSettingsBtn.addEventListener('click', () => {
-        if (localStorage.getItem(LS_PRO) !== "true") return;
+        if (!isPassActive) return;
         settingsModalSubtitle.textContent = "Run unlimited fast naming searches (14,400 free requests/day with zero queueing).";
         openModal('settingsModal');
       });
@@ -1881,7 +1857,7 @@
     }
 
     window.openModal = function (id) {
-      if (id === 'settingsModal' && localStorage.getItem(LS_PRO) !== "true") {
+      if (id === 'settingsModal' && !isPassActive) {
         return;
       }
       const modal = document.getElementById(id);
