@@ -1267,6 +1267,7 @@
         if (schedule.isExpired) {
           localStorage.setItem(LS_PRO, "false");
           localStorage.setItem(LS_LICENSE_STATUS, "invalid");
+          localStorage.setItem(LS_LICENSE_TIMESTAMP, Date.now().toString());
           await applyFreeUI();
           updateUpgradeModalHeader(`Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`);
           openModal('upgradeModal');
@@ -1380,9 +1381,10 @@
 
           if (res.status === 403) {
             const errData = await res.json().catch(() => ({}));
-            if (errData.expired || errData.isExpired) {
+            if (errData.expired || errData.isExpired || errData.invalidLicense) {
               localStorage.setItem(LS_PRO, "false");
               localStorage.setItem(LS_LICENSE_STATUS, "invalid");
+              localStorage.setItem(LS_LICENSE_TIMESTAMP, Date.now().toString());
               await applyFreeUI();
               updateUpgradeModalHeader(errData.error || errData.message || "Your license code has expired. Please enter a renewed license code.");
               openModal('upgradeModal');
@@ -1692,6 +1694,8 @@
         licenseFeedback.className = "text-xs mt-2 text-mint-700 font-semibold";
         licenseFeedback.textContent = "License active and verified.";
         licenseFeedback.classList.remove('hidden');
+      } else if (licenseFeedback && !isPro) {
+        licenseFeedback.classList.add('hidden');
       }
       syncActivateButtonState();
     }
