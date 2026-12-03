@@ -151,6 +151,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Mask sensitive key inputs visually without triggering browser password manager prompts */
+    .masked-key-input {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
   </style>
 
   <script type="text/javascript">
@@ -332,8 +338,10 @@
           </label>
           <div class="flex gap-2.5 items-center">
             <div class="relative flex-grow flex items-center">
-              <input type="password" id="licenseInput" placeholder="Paste your license key"
-                class="w-full bg-ink-50 border border-ink-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
+              <input type="text" id="licenseInput" name="biz_access_code" placeholder="Paste your license key"
+                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                data-lpignore="true" data-1p-ignore="true" data-bwignore="true"
+                class="masked-key-input w-full bg-ink-50 border border-ink-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
               <button type="button" id="toggleLicenseBtn" onclick="toggleLicenseVisibility()"
                 class="absolute right-3.5 p-1 text-ink-400 hover:text-ink-700 transition flex items-center justify-center"
                 title="Show/Hide License Key">
@@ -415,8 +423,10 @@
             <label for="groqKeyInput" class="block text-xs font-bold uppercase tracking-wider text-ink-900 mb-2">
               Your Groq API Key
             </label>
-            <input type="password" id="groqKeyInput" placeholder="gsk_..."
-              class="w-full bg-ink-50 border border-ink-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-ink-950 focus:outline-none focus:border-azure-600 font-mono">
+            <input type="text" id="groqKeyInput" name="biz_groq_token" placeholder="gsk_..."
+              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+              data-lpignore="true" data-1p-ignore="true" data-bwignore="true"
+              class="masked-key-input w-full bg-ink-50 border border-ink-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-ink-950 focus:outline-none focus:border-azure-600 font-mono">
           </div>
 
           <div class="flex items-center justify-between pt-1">
@@ -1715,12 +1725,12 @@
       const eyeHide = document.getElementById('eyeIconHide');
       if (!input) return;
 
-      if (input.type === 'password') {
-        input.type = 'text';
+      if (input.classList.contains('masked-key-input')) {
+        input.classList.remove('masked-key-input');
         if (eyeShow) eyeShow.classList.add('hidden');
         if (eyeHide) eyeHide.classList.remove('hidden');
       } else {
-        input.type = 'password';
+        input.classList.add('masked-key-input');
         if (eyeShow) eyeShow.classList.remove('hidden');
         if (eyeHide) eyeHide.classList.add('hidden');
       }
