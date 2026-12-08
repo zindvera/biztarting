@@ -226,152 +226,230 @@
       </div>
     </section>
 
-    <!-- D. Realistic Blog Device Preview (Middle Section of Indie SaaS Launch Guide) -->
+    <!-- D. Realistic Blog Device Preview (How to Start a SaaS Startup Guide) -->
     <section class="space-y-4 pt-2">
       <div class="text-center space-y-1.5">
         <h2 class="font-display text-base sm:text-lg font-extrabold uppercase tracking-wider text-ink-950">
           How It Looks Inside Your Blog Post
         </h2>
         <p class="text-sm sm:text-base text-ink-600">
-          Middle section of an indie SaaS launch guide with our live form embedded
+          Scroll inside the device or watch how readers discover your embedded finder mid-article
         </p>
       </div>
 
-      <!-- DESKTOP & TABLET VIEW: Realistic iPad Frame -->
+      <!-- DESKTOP & TABLET VIEW: Vertical iPad Frame (Realistic iPad Portrait Dimensions) -->
       <div class="hidden sm:block">
-        <div class="ipad-frame mx-auto max-w-3xl">
+        <div id="tabletDeviceWrapper" class="ipad-frame mx-auto max-w-[540px]">
           <!-- iPad Top Camera Dot -->
-          <div class="flex justify-center pb-2.5">
+          <div class="flex justify-center pb-2">
             <span class="w-2 h-2 rounded-full bg-ink-700"></span>
           </div>
 
-          <!-- iPad Screen -->
-          <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200">
+          <!-- iPad Portrait Screen (Fixed Realistic Viewport Height) -->
+          <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200 flex flex-col">
             <!-- Safari Browser Bar -->
-            <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2.5 flex items-center justify-between gap-3">
+            <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-mint-400"></span>
               </div>
-              <div class="flex-1 max-w-md mx-auto bg-white border border-ink-200/80 rounded-lg px-3 py-1 text-center text-xs font-mono text-ink-600 truncate">
-                🔒 indiebuilder.io/weekend-micro-saas-blueprint
+              <div class="flex-1 max-w-xs mx-auto bg-white border border-ink-200/80 rounded-lg px-3 py-1 text-center text-xs font-mono text-ink-600 truncate">
+                🔒 founderplaybook.co/how-to-start-a-saas-startup
               </div>
-              <div class="w-10"></div>
+              <div class="w-8"></div>
             </div>
 
-            <!-- Middle Section of Full Indie SaaS Blog Article -->
-            <article class="relative bg-white">
-              <!-- Top Faded Scroll Continuation Indicator (Shows Earlier Blog Paragraphs Above) -->
-              <div class="px-6 md:px-10 pt-5 pb-3 bg-gradient-to-b from-ink-50/90 to-white border-b border-ink-100/80 select-none">
-                <p class="text-sm text-ink-400 leading-relaxed line-clamp-2">
-                  ...once you have interviewed five potential users and confirmed they will pay $15/month to solve the workflow bottleneck, resist the urge to spend two weeks designing a logo. Give your product a clean identity and ship your MVP:
+            <!-- Complete Scrollable Blog Post Inside iPad Viewport -->
+            <article id="tabletBlogScroll" class="relative bg-white px-6 py-6 h-[620px] overflow-y-auto space-y-6 scroll-auto">
+              <!-- Blog Top Header & Intro -->
+              <header class="space-y-2.5 border-b border-ink-100 pb-5">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-azure-600">
+                  <span>SaaS Startup Playbook</span>
+                  <span class="text-ink-300">•</span>
+                  <span class="text-ink-500">7 Min Read</span>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-ink-950 leading-tight">
+                  How to Start a SaaS Startup From Scratch (Step-by-Step Guide)
+                </h3>
+                <p class="text-sm text-ink-600 leading-relaxed">
+                  You don’t need venture capital, a 10-person engineering team, or six months of stealth development to launch a profitable software business. Here is the exact roadmap solo founders use to go from zero to their first $5,000 MRR.
+                </p>
+              </header>
+
+              <!-- Section 1 -->
+              <div class="space-y-2 text-sm text-ink-700 leading-relaxed">
+                <h4 class="font-display text-lg font-bold text-ink-950">
+                  1. Find a Painful, Repetitive B2B Workflow
+                </h4>
+                <p>
+                  Great SaaS companies start with an expensive annoyance—not a cool tech stack. Interview 10 people in a focused niche such as boutique marketing agencies, Shopify merchants, or independent recruiters.
+                </p>
+                <p>
+                  Look for manual spreadsheets, copy-paste reporting, or compliance tasks they dread every week. If three people offer to pay before you write a single line of code, you have real demand.
                 </p>
               </div>
 
-              <!-- Focused Middle Article Section + Live Embedded Widget -->
-              <div class="px-6 md:px-10 py-6 max-w-2xl mx-auto space-y-5">
-                <div class="space-y-2.5">
-                  <div class="text-xs font-bold uppercase tracking-wider text-azure-600">
-                    Phase 03 · Ship Your Landing Page
-                  </div>
-                  <h3 class="font-display text-2xl font-extrabold text-ink-950 leading-snug">
-                    Pick a Clean Product Identity Without Getting Stuck
-                  </h3>
-                  <p class="text-base text-ink-700 leading-relaxed">
-                    Most solo developers waste days brainstorming names only to discover the <span class="font-mono text-sm text-ink-900 bg-ink-100 px-1.5 py-0.5 rounded">.com</span> or <span class="font-mono text-sm text-ink-900 bg-ink-100 px-1.5 py-0.5 rounded">.io</span> is already taken. Drop a one-line summary of your tool below to grab an untaken coined name in 30 seconds:
-                  </p>
-                </div>
+              <!-- Section 2 -->
+              <div class="space-y-2 text-sm text-ink-700 leading-relaxed">
+                <h4 class="font-display text-lg font-bold text-ink-950">
+                  2. Validate Pricing Before Building Features
+                </h4>
+                <p>
+                  Create a simple one-page outline explaining the problem you solve, the outcome your software delivers, and a straightforward monthly price ($29–$99/month for B2B tools). Share it directly with your interviewees to confirm budget and urgency.
+                </p>
+              </div>
 
-                <!-- Live Embedded Biztarting Widget Inside Blog Post -->
-                <div class="rounded-2xl overflow-hidden">
-                  <iframe id="previewIframeTablet" src="embed.html" title="Biztarting iPad Blog Preview"
-                    style="width:100%; min-height:360px; border:0; display:block;" loading="lazy"></iframe>
-                </div>
-
-                <!-- Continuing Blog Paragraph Below Widget -->
-                <div class="pt-2 space-y-2.5">
+              <!-- Section 3 (Middle of Blog): Biztarting Embedded Form -->
+              <div id="tabletWidgetTarget" class="space-y-3 pt-1">
+                <div class="space-y-1.5 text-sm text-ink-700 leading-relaxed">
                   <h4 class="font-display text-lg font-bold text-ink-950">
-                    Phase 04 · Wire Up Stripe Checkout & Collect Pre-Orders
+                    3. Lock In an Untaken SaaS Brand Name & Domain
                   </h4>
-                  <p class="text-base text-ink-700 leading-relaxed">
-                    Point your new domain to a single-page landing screen with one clear headline, a short demo GIF, and an early-bird payment link. Share the link inside the exact Slack and Reddit communities where you found your first five interviewees.
+                  <p>
+                    Once your idea is validated, don’t stall for weeks brainstorming names only to find the <span class="font-mono text-xs text-ink-900 bg-ink-100 px-1.5 py-0.5 rounded">.com</span> or <span class="font-mono text-xs text-ink-900 bg-ink-100 px-1.5 py-0.5 rounded">.ai</span> is already registered. Describe what your SaaS does below to generate clean, untaken product names in seconds:
                   </p>
+                </div>
+
+                <!-- Live Embedded Biztarting Widget Inside Middle of Blog Post -->
+                <div id="tabletWidgetCard" class="rounded-2xl overflow-hidden">
+                  <iframe id="previewIframeTablet" src="embed.html" title="Biztarting iPad Blog Preview"
+                    style="width:100%; min-height:340px; border:0; display:block;" loading="lazy"></iframe>
                 </div>
               </div>
 
-              <!-- Bottom Faded Scroll Continuation Indicator -->
-              <div class="px-6 md:px-10 pt-2 pb-5 bg-gradient-to-t from-ink-50/90 to-white border-t border-ink-100/70 select-none">
-                <p class="text-sm text-ink-400 leading-relaxed line-clamp-1">
-                  Phase 05 · Turning your first 10 paying customers into public case studies...
+              <!-- Section 4 -->
+              <div class="space-y-2 text-sm text-ink-700 leading-relaxed pt-1">
+                <h4 class="font-display text-lg font-bold text-ink-950">
+                  4. Ship a Single-Feature MVP in 14 Days
+                </h4>
+                <p>
+                  Cut team roles, complex settings pages, and custom integrations from version one. Build only the core engine that turns input into the promised result, connect Stripe Checkout for recurring billing, and onboard your first five users on a 15-minute call.
                 </p>
+              </div>
+
+              <!-- Section 5 & Footer -->
+              <div class="space-y-2 text-sm text-ink-700 leading-relaxed pb-8">
+                <h4 class="font-display text-lg font-bold text-ink-950">
+                  5. Turn Early Users Into Case Studies & Growth Loops
+                </h4>
+                <p>
+                  Track every support question during your first 30 days. Fix friction immediately, publish short before-and-after workflow wins on LinkedIn and niche communities, and reinvest early subscription revenue into repeatable acquisition channels.
+                </p>
+                <div class="pt-4 mt-4 border-t border-ink-100 flex items-center justify-between text-xs text-ink-400">
+                  <span>Published by FounderPlaybook</span>
+                  <span>End of Article</span>
+                </div>
               </div>
             </article>
+
+            <!-- iPad Home Indicator Bar -->
+            <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+              <div class="w-28 h-1 bg-ink-900/80 rounded-full"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- PHONE VIEW: Realistic iPhone Frame -->
+      <!-- PHONE VIEW: Realistic iPhone Frame (Balanced Portrait Viewport) -->
       <div class="block sm:hidden">
-        <div class="iphone-frame mx-auto max-w-[380px]">
+        <div id="mobileDeviceWrapper" class="iphone-frame mx-auto max-w-[345px]">
           <!-- iPhone Screen -->
-          <div class="bg-white rounded-[32px] overflow-hidden border border-ink-200">
+          <div class="bg-white rounded-[32px] overflow-hidden border border-ink-200 flex flex-col">
             <!-- Dynamic Island + Status Bar -->
-            <div class="bg-white px-5 pt-2.5 pb-2 flex items-center justify-between text-xs font-semibold text-ink-900">
+            <div class="bg-white px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-ink-900 shrink-0">
               <span>9:41</span>
-              <div class="w-24 h-5 bg-ink-950 rounded-full"></div>
+              <div class="w-20 h-4 bg-ink-950 rounded-full"></div>
               <span>5G</span>
             </div>
 
             <!-- Mobile Safari URL Pill -->
-            <div class="px-3.5 pb-2.5 border-b border-ink-100">
-              <div class="bg-ink-100 rounded-xl px-3 py-1.5 text-center text-xs font-mono text-ink-600 truncate">
-                🔒 indiebuilder.io/micro-saas-blueprint
+            <div class="px-3 pb-2 border-b border-ink-100 shrink-0">
+              <div class="bg-ink-100 rounded-lg px-2.5 py-1 text-center text-[11px] font-mono text-ink-600 truncate">
+                🔒 founderplaybook.co/start-saas
               </div>
             </div>
 
-            <!-- Middle Section of Mobile Blog Post -->
-            <article class="bg-white">
-              <!-- Top Faded Context From Earlier In Post -->
-              <div class="px-4 pt-3 pb-2.5 bg-gradient-to-b from-ink-50 to-white border-b border-ink-100 select-none">
-                <p class="text-xs text-ink-400 leading-relaxed line-clamp-2">
-                  ...once five users confirm they will pay to solve the workflow problem, give your tool a clean identity and ship your MVP:
+            <!-- Complete Scrollable Blog Post Inside Phone Viewport -->
+            <article id="mobileBlogScroll" class="relative bg-white p-4 h-[545px] overflow-y-auto space-y-5 scroll-auto">
+              <!-- Blog Top Header & Intro -->
+              <header class="space-y-1.5 border-b border-ink-100 pb-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-azure-600">
+                  SaaS Startup Playbook
+                </span>
+                <h3 class="font-display text-lg font-extrabold text-ink-950 leading-snug">
+                  How to Start a SaaS Startup From Scratch
+                </h3>
+                <p class="text-xs text-ink-600 leading-relaxed">
+                  You don’t need venture funding or months of stealth coding to launch a profitable SaaS. Follow these steps to go from problem to paying customers.
+                </p>
+              </header>
+
+              <!-- Section 1 -->
+              <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed">
+                <h4 class="font-display text-sm font-bold text-ink-950">
+                  1. Find a Painful B2B Workflow
+                </h4>
+                <p>
+                  Talk to 10 people in a specific niche—like agencies or Shopify stores—and spot repetitive spreadsheet work they hate doing every week.
                 </p>
               </div>
 
-              <div class="p-4 space-y-4">
-                <div class="space-y-1.5">
-                  <span class="text-xs font-bold uppercase tracking-wider text-azure-600">
-                    Phase 03 · Landing Page
-                  </span>
-                  <h3 class="font-display text-xl font-extrabold text-ink-950 leading-snug">
-                    Pick a Clean Product Identity Fast
-                  </h3>
-                  <p class="text-sm text-ink-700 leading-relaxed">
-                    Describe what your micro-SaaS does below to grab an untaken coined name before wiring up your landing page:
-                  </p>
-                </div>
+              <!-- Section 2 -->
+              <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed">
+                <h4 class="font-display text-sm font-bold text-ink-950">
+                  2. Validate Pricing Early
+                </h4>
+                <p>
+                  Share a simple one-page offer with clear monthly pricing ($29–$99/mo) to confirm buyers will pay before you build.
+                </p>
+              </div>
 
-                <!-- Live Embedded Biztarting Widget Inside Mobile Blog -->
-                <div class="rounded-xl overflow-hidden">
-                  <iframe id="previewIframeMobile" src="embed.html" title="Biztarting iPhone Blog Preview"
-                    style="width:100%; min-height:370px; border:0; display:block;" loading="lazy"></iframe>
-                </div>
-
-                <div class="pt-1 space-y-1.5">
-                  <h4 class="font-display text-base font-bold text-ink-950">
-                    Phase 04 · Add Stripe & Share Your MVP
+              <!-- Section 3 (Middle of Blog): Biztarting Embedded Form -->
+              <div id="mobileWidgetTarget" class="space-y-2.5 pt-0.5">
+                <div class="space-y-1 text-xs text-ink-700 leading-relaxed">
+                  <h4 class="font-display text-sm font-bold text-ink-950">
+                    3. Pick an Untaken SaaS Brand Name
                   </h4>
-                  <p class="text-sm text-ink-700 leading-relaxed">
-                    Connect your new domain to a single landing page with a demo video and early-bird checkout link.
+                  <p>
+                    Describe what your SaaS does below to get a clean, untaken brand name & domain before building your landing page:
                   </p>
+                </div>
+
+                <!-- Live Embedded Biztarting Widget Inside Middle of Mobile Blog -->
+                <div id="mobileWidgetCard" class="rounded-xl overflow-hidden">
+                  <iframe id="previewIframeMobile" src="embed.html" title="Biztarting iPhone Blog Preview"
+                    style="width:100%; min-height:300px; border:0; display:block;" loading="lazy"></iframe>
+                </div>
+              </div>
+
+              <!-- Section 4 -->
+              <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed">
+                <h4 class="font-display text-sm font-bold text-ink-950">
+                  4. Ship a Single-Feature MVP
+                </h4>
+                <p>
+                  Build only the core feature that solves the bottleneck, connect Stripe Checkout, and onboard your first five users directly.
+                </p>
+              </div>
+
+              <!-- Section 5 & Footer -->
+              <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed pb-8">
+                <h4 class="font-display text-sm font-bold text-ink-950">
+                  5. Turn Early Wins Into Growth
+                </h4>
+                <p>
+                  Publish real customer time-savings in niche communities and reinvest early MRR into repeatable channels.
+                </p>
+                <div class="pt-3 mt-3 border-t border-ink-100 text-[11px] text-ink-400 text-center">
+                  End of Article · FounderPlaybook
                 </div>
               </div>
             </article>
 
             <!-- iPhone Home Indicator Bar -->
-            <div class="py-2.5 flex justify-center bg-white border-t border-ink-100/70">
-              <div class="w-28 h-1 bg-ink-900/80 rounded-full"></div>
+            <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+              <div class="w-24 h-1 bg-ink-900/80 rounded-full"></div>
             </div>
           </div>
         </div>
@@ -476,6 +554,78 @@
         if (previewIframeMobile) previewIframeMobile.style.height = e.data.height + "px";
       }
     });
+
+    // One-time smooth scroll animation to center the embedded Biztarting form when >=30% of device enters viewport
+    function setupOneTimeDeviceScroll(deviceWrapperId, scrollContainerId, targetElementId) {
+      const deviceEl = document.getElementById(deviceWrapperId);
+      const scrollContainer = document.getElementById(scrollContainerId);
+      const targetEl = document.getElementById(targetElementId);
+      if (!deviceEl || !scrollContainer || !targetEl) return;
+
+      let hasAnimated = false;
+      let userInterrupted = false;
+
+      const cancelAutoScroll = () => {
+        userInterrupted = true;
+      };
+      scrollContainer.addEventListener("wheel", cancelAutoScroll, { passive: true, once: true });
+      scrollContainer.addEventListener("touchstart", cancelAutoScroll, { passive: true, once: true });
+
+      function animateScrollToCenter() {
+        const containerRect = scrollContainer.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
+        const containerHeight = scrollContainer.clientHeight;
+        const targetHeight = targetRect.height;
+        const relativeTop = (targetRect.top - containerRect.top) + scrollContainer.scrollTop;
+        const maxScroll = scrollContainer.scrollHeight - containerHeight;
+        const desiredScrollTop = Math.max(
+          0,
+          Math.min(maxScroll, relativeTop - (containerHeight - targetHeight) / 2)
+        );
+
+        const startScrollTop = scrollContainer.scrollTop;
+        const distance = desiredScrollTop - startScrollTop;
+        if (Math.abs(distance) < 4) return;
+
+        const duration = 1250;
+        let startTime = null;
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function step(timestamp) {
+          if (userInterrupted) return;
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          scrollContainer.scrollTop = startScrollTop + distance * easeInOutCubic(progress);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!hasAnimated && entry.isIntersecting && entry.intersectionRatio >= 0.3) {
+              hasAnimated = true;
+              observer.disconnect();
+              setTimeout(animateScrollToCenter, 220);
+            }
+          });
+        },
+        { threshold: [0.3] }
+      );
+
+      observer.observe(deviceEl);
+    }
+
+    setupOneTimeDeviceScroll("tabletDeviceWrapper", "tabletBlogScroll", "tabletWidgetCard");
+    setupOneTimeDeviceScroll("mobileDeviceWrapper", "mobileBlogScroll", "mobileWidgetCard");
 
     affInput.addEventListener("input", updateGenerator);
     updateGenerator();

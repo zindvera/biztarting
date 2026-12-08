@@ -83,6 +83,16 @@
     .biz-gradient-btn:hover {
       background: linear-gradient(100deg, #1d4ed8 0%, #0f766e 55%, #047857 100%);
     }
+
+    /* Hide native scrollbars while preserving smooth scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 
@@ -132,7 +142,7 @@
         <div>
           <textarea id="ideaInput" rows="3" required
             placeholder="e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy."
-            class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3.5 text-base sm:text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition resize-none leading-relaxed"></textarea>
+            class="w-full max-h-[40vh] overflow-y-auto no-scrollbar bg-ink-50/70 border border-ink-200 rounded-xl p-3.5 text-base sm:text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition resize-none leading-relaxed"></textarea>
 
           <div class="mt-1.5 flex items-center justify-between text-xs">
             <span id="wordCountLabel" class="text-ink-500 font-medium">0 words (minimum 8 required)</span>
@@ -257,6 +267,62 @@
       } catch (e) {}
     }
 
+    function autoResizeTextarea(el) {
+      if (!el) return;
+
+      const textToMeasure = el.value || el.placeholder || "";
+      const style = window.getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+
+      // Calculate exact height of 3 lines + vertical padding & border
+      const fontSize = parseFloat(style.fontSize) || 16;
+      const lineHeight = parseFloat(style.lineHeight) || fontSize * 1.625;
+      const padTop = parseFloat(style.paddingTop) || 0;
+      const padBottom = parseFloat(style.paddingBottom) || 0;
+      const borderTop = parseFloat(style.borderTopWidth) || 0;
+      const borderBottom = parseFloat(style.borderBottomWidth) || 0;
+      const threeLinesHeight = Math.ceil(lineHeight * 3 + padTop + padBottom + borderTop + borderBottom);
+
+      if (rect.width > 0 && textToMeasure) {
+        const mirror = document.createElement('textarea');
+        mirror.rows = 1;
+        mirror.value = textToMeasure;
+        mirror.style.position = 'fixed';
+        mirror.style.top = '-9999px';
+        mirror.style.left = '-9999px';
+        mirror.style.visibility = 'hidden';
+        mirror.style.pointerEvents = 'none';
+        mirror.style.height = '0px';
+        mirror.style.minHeight = '0px';
+        mirror.style.maxHeight = 'none';
+        mirror.style.overflow = 'hidden';
+        mirror.style.boxSizing = style.boxSizing;
+        mirror.style.width = `${rect.width}px`;
+        mirror.style.padding = style.padding;
+        mirror.style.border = style.border;
+        mirror.style.fontFamily = style.fontFamily;
+        mirror.style.fontSize = style.fontSize;
+        mirror.style.fontWeight = style.fontWeight;
+        mirror.style.lineHeight = style.lineHeight;
+        mirror.style.letterSpacing = style.letterSpacing;
+        mirror.style.wordBreak = style.wordBreak;
+        mirror.style.overflowWrap = style.overflowWrap;
+
+        document.body.appendChild(mirror);
+        const measuredHeight = mirror.scrollHeight;
+        document.body.removeChild(mirror);
+
+        const targetHeight = Math.max(threeLinesHeight, measuredHeight);
+        if (targetHeight > 0) {
+          el.style.height = `${targetHeight}px`;
+          return;
+        }
+      }
+
+      el.style.height = 'auto';
+      el.style.height = `${Math.max(threeLinesHeight, el.scrollHeight)}px`;
+    }
+
     function countWords(str) {
       if (!str) return 0;
       const matches = str.trim().match(/\b\S+\b/g);
@@ -264,6 +330,7 @@
     }
 
     ideaInput.addEventListener("input", () => {
+      autoResizeTextarea(ideaInput);
       const words = countWords(ideaInput.value);
       if (words === 0) {
         wordCountLabel.textContent = `0 words (minimum ${MIN_WORD_COUNT} required)`;
@@ -300,6 +367,9 @@
         ideaInput.placeholder = "e.g. A software that tracks daily income and expenses of a business unit in one place.";
         resultsHeader.textContent = "Available Product Names";
       }
+
+      autoResizeTextarea(ideaInput);
+      notifyParentHeight();
     };
 
     window.fillSample = function () {
@@ -666,8 +736,19 @@
       document.body.removeChild(el);
     };
 
-    // Zero network requests on page load—only adjust iframe height
-    window.addEventListener("load", notifyParentHeight);
+    function syncTextareaAndParentHeight() {
+      autoResizeTextarea(ideaInput);
+      notifyParentHeight();
+    }
+
+    autoResizeTextarea(ideaInput);
+    requestAnimationFrame(syncTextareaAndParentHeight);
+
+    window.addEventListener("resize", syncTextareaAndParentHeight);
+    window.addEventListener("load", syncTextareaAndParentHeight);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncTextareaAndParentHeight);
+    }
   </script>
 </body>
 

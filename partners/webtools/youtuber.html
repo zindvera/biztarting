@@ -596,55 +596,6 @@
 
       document.title = `${PARTNER_CONFIG.name} — Unique Untaken Brand & Product Name AI`;
     }
-      if (checkoutLinkEl && CREATOR_CONFIG.gumroadAffiliateUrl) {
-        checkoutLinkEl.href = CREATOR_CONFIG.gumroadAffiliateUrl;
-      }
-
-      const words = CREATOR_CONFIG.name.trim().split(/\s+/);
-      const initials = words.length > 1
-        ? (words[0][0] + words[1][0]).toUpperCase()
-        : CREATOR_CONFIG.name.slice(0, 2).toUpperCase();
-
-      if (heroInitialsEl) {
-        heroInitialsEl.textContent = initials || "YT";
-        heroInitialsEl.title = CREATOR_CONFIG.name;
-      }
-      if (modalInitialsEl) {
-        modalInitialsEl.textContent = initials || "YT";
-        modalInitialsEl.title = CREATOR_CONFIG.name;
-      }
-
-      if (CREATOR_CONFIG.avatarUrl) {
-        if (heroAvatarEl) {
-          heroAvatarEl.src = CREATOR_CONFIG.avatarUrl;
-          heroAvatarEl.alt = CREATOR_CONFIG.name;
-          heroAvatarEl.title = CREATOR_CONFIG.name;
-          heroAvatarEl.onload = () => {
-            heroAvatarEl.classList.remove("hidden");
-            if (heroInitialsEl) heroInitialsEl.classList.add("hidden");
-          };
-          heroAvatarEl.onerror = () => {
-            heroAvatarEl.classList.add("hidden");
-            if (heroInitialsEl) heroInitialsEl.classList.remove("hidden");
-          };
-        }
-        if (modalAvatarEl) {
-          modalAvatarEl.src = CREATOR_CONFIG.avatarUrl;
-          modalAvatarEl.alt = CREATOR_CONFIG.name;
-          modalAvatarEl.title = CREATOR_CONFIG.name;
-          modalAvatarEl.onload = () => {
-            modalAvatarEl.classList.remove("hidden");
-            if (modalInitialsEl) modalInitialsEl.classList.add("hidden");
-          };
-          modalAvatarEl.onerror = () => {
-            modalAvatarEl.classList.add("hidden");
-            if (modalInitialsEl) modalInitialsEl.classList.remove("hidden");
-          };
-        }
-      }
-
-      document.title = `${CREATOR_CONFIG.name} — Unique Untaken Brand & Product Name AI`;
-    }
 
     const BACKEND_URL = "https://biztarting-ai.biztarting.workers.dev";
 
@@ -806,7 +757,7 @@
     function showPassActivatedBanner() {
       if (!topSuccessAlert || !topSuccessMessage) return;
       hideErrorAlert();
-      topSuccessMessage.textContent = `Your ${CREATOR_CONFIG.name} 1-Day Pass is activated for 24 hours.`;
+      topSuccessMessage.textContent = `Your ${PARTNER_CONFIG.name} 1-Day Pass is activated for 24 hours.`;
       topSuccessAlert.classList.remove('hidden');
     }
 
@@ -1079,6 +1030,14 @@
       if (hasValidKey && groqKeyInput) {
         groqKeyInput.value = savedKey;
       }
+      if (keyIndicatorDot) {
+        keyIndicatorDot.className = hasValidKey
+          ? "w-2 h-2 rounded-full bg-mint-500"
+          : "w-2 h-2 rounded-full bg-ink-300";
+      }
+      if (keyStatusText) {
+        keyStatusText.textContent = hasValidKey ? "AI Key Active" : "AI Key";
+      }
       document.querySelectorAll('.inlineKeyBtn').forEach(btn => {
         btn.textContent = hasValidKey ? "AI Key ✓" : "Set AI Key";
       });
@@ -1125,6 +1084,14 @@
     function applyProUI() {
       isPassActive = true;
 
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      const upgradeBtnLabel = document.getElementById('upgradeBtnLabel');
+      if (openSettingsBtn) {
+        openSettingsBtn.classList.remove('hidden');
+        openSettingsBtn.classList.add('flex');
+      }
+      if (upgradeBtnLabel) upgradeBtnLabel.textContent = "Pass Info";
+
       updateUpgradeModalHeader();
       updateAllQuotaPills();
       syncLicenseInputUI();
@@ -1132,6 +1099,14 @@
 
     async function applyFreeUI(liveRemaining = null) {
       isPassActive = false;
+
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      const upgradeBtnLabel = document.getElementById('upgradeBtnLabel');
+      if (openSettingsBtn) {
+        openSettingsBtn.classList.add('hidden');
+        openSettingsBtn.classList.remove('flex');
+      }
+      if (upgradeBtnLabel) upgradeBtnLabel.textContent = "1 Day Plan";
 
       updateUpgradeModalHeader();
       syncLicenseInputUI();
@@ -2096,13 +2071,25 @@
     };
 
     async function init() {
-      applyPartnerBranding();
-      handleUrlActivationParams();
-      await syncLocalLicenseState();
-      syncLicenseInputUI();
+      try {
+        applyPartnerBranding();
+        handleUrlActivationParams();
+      } catch (e) {
+        console.error("Branding init warning:", e);
+      }
 
+      // Render the interactive search input immediately before any network calls
       appendNewSearchTurn();
       restorePartnerHandoffIfPresent();
+
+      const openUpgradeBtn = document.getElementById('openUpgradeBtn');
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      if (openUpgradeBtn) {
+        openUpgradeBtn.addEventListener('click', openUpgradeModalWithStatus);
+      }
+      if (openSettingsBtn) {
+        openSettingsBtn.addEventListener('click', openProSettingsModal);
+      }
 
       if (licenseInput) {
         licenseInput.addEventListener('input', syncActivateButtonState);
@@ -2119,6 +2106,14 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(resizeAllDescriptionTextareas);
       }
+
+      // Sync quota & license status in background so UI never blocks
+      try {
+        await syncLocalLicenseState();
+        syncLicenseInputUI();
+      } catch (e) {
+        console.error("License sync warning:", e);
+      }
     }
 
     window.openModal = function (id) {
@@ -2130,7 +2125,9 @@
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       activeModalId = id;
-      history.pushState({ modalOpen: id }, "");
+      try {
+        history.pushState({ modalOpen: id }, "");
+      } catch (e) { }
     };
 
     window.closeModal = function (id, triggerBack = true) {
@@ -2139,9 +2136,11 @@
       document.body.style.overflow = '';
       if (activeModalId === id) {
         activeModalId = null;
-        if (triggerBack && history.state && history.state.modalOpen) {
-          history.back();
-        }
+        try {
+          if (triggerBack && history.state && history.state.modalOpen) {
+            history.back();
+          }
+        } catch (e) { }
       }
     };
 
