@@ -115,6 +115,79 @@
         0 0 0 2px #2d3648,
         inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
     }
+
+    /* ============================================================
+       3 DEDICATED DEVICE VIEWPORT MEDIA QUERIES
+       1. Phone   : max-width: 639px
+       2. Tablet  : 640px to 1023px
+       3. Desktop : min-width: 1024px
+       ============================================================ */
+
+    /* 1. PHONE VIEW (<= 639px) */
+    @media (max-width: 639px) {
+      .vp-main { max-width: 100%; padding: 28px 16px; }
+      .vp-badge { font-size: 11px; padding: 5px 12px; }
+      .vp-hero-title { font-size: 30px; line-height: 1.15; }
+      .vp-hero-sub { font-size: 15px; line-height: 1.6; }
+      .vp-card { padding: 18px; border-radius: 16px; }
+      .vp-card-title { font-size: 13px; }
+      .vp-step-list { font-size: 15px; }
+      .vp-step-num { width: 22px; height: 22px; font-size: 12px; }
+      .vp-segment { padding: 16px; border-radius: 14px; }
+      .vp-label { font-size: 13px; }
+      .vp-input { font-size: 15px; padding: 12px 14px; }
+      .vp-hint { font-size: 13px; }
+      .vp-btn { font-size: 13px; padding: 9px 14px; }
+      .vp-code { font-size: 12px; padding: 14px; }
+      .vp-preview-title { font-size: 20px; }
+      .vp-preview-sub { font-size: 14px; }
+    }
+
+    /* 2. TABLET VIEW (640px - 1023px) */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .vp-main { max-width: 660px; padding: 40px 24px; }
+      .vp-badge { font-size: 12px; padding: 6px 14px; }
+      .vp-hero-title { font-size: 36px; line-height: 1.15; }
+      .vp-hero-sub { font-size: 16px; line-height: 1.6; }
+      .vp-card { padding: 24px; border-radius: 18px; }
+      .vp-card-title { font-size: 14px; }
+      .vp-step-list { font-size: 16px; }
+      .vp-step-num { width: 24px; height: 24px; font-size: 12px; }
+      .vp-segment { padding: 18px; border-radius: 14px; }
+      .vp-label { font-size: 13px; }
+      .vp-input { font-size: 15px; padding: 12px 16px; }
+      .vp-hint { font-size: 13.5px; }
+      .vp-btn { font-size: 14px; padding: 9px 16px; }
+      .vp-code { font-size: 12.5px; padding: 14px; }
+      .vp-preview-title { font-size: 22px; }
+      .vp-preview-sub { font-size: 15px; }
+      .vp-ipad-wrap { max-width: 540px; }
+      .vp-ipad-screen { height: 560px; }
+      .vp-widget-tagline { display: none; }
+    }
+
+    /* 3. DESKTOP VIEW (>= 1024px) */
+    @media (min-width: 1024px) {
+      .vp-main { max-width: 680px; padding: 44px 24px; }
+      .vp-badge { font-size: 11px; padding: 5px 13px; }
+      .vp-hero-title { font-size: 38px; line-height: 1.15; }
+      .vp-hero-sub { font-size: 16px; line-height: 1.6; }
+      .vp-card { padding: 24px; border-radius: 18px; }
+      .vp-card-title { font-size: 13px; }
+      .vp-step-list { font-size: 15.5px; }
+      .vp-step-num { width: 23px; height: 23px; font-size: 12px; }
+      .vp-segment { padding: 18px; border-radius: 14px; }
+      .vp-label { font-size: 13px; }
+      .vp-input { font-size: 14.5px; padding: 11px 14px; }
+      .vp-hint { font-size: 13px; }
+      .vp-btn { font-size: 13.5px; padding: 8px 15px; }
+      .vp-code { font-size: 12.5px; padding: 14px; }
+      .vp-preview-title { font-size: 23px; }
+      .vp-preview-sub { font-size: 15px; }
+      .vp-ipad-wrap { max-width: 560px; }
+      .vp-ipad-screen { height: 550px; }
+      .vp-widget-tagline { display: none; }
+    }
   </style>
 
     <script type="text/javascript">
@@ -146,100 +219,101 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-grow w-full space-y-10">
+  <main class="vp-main mx-auto flex-grow w-full space-y-8">
 
     <!-- A. Short Focused Hero -->
-    <div class="text-center max-w-2xl mx-auto space-y-4">
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mint-50 border border-mint-200/80 text-xs sm:text-sm font-bold text-mint-800 uppercase tracking-wider">
+    <div class="text-center max-w-xl mx-auto space-y-3.5">
+      <div class="vp-badge inline-flex items-center gap-1.5 rounded-full bg-mint-50 border border-mint-200/80 font-bold text-mint-800 uppercase tracking-wider">
         <span>50% Partner Commission</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-4xl md:text-[44px] font-extrabold tracking-tight text-ink-950 leading-[1.15]">
+      <h1 class="vp-hero-title font-display font-extrabold tracking-tight text-ink-950">
         Monetize Your <span class="biz-gradient-text">Blog</span>
       </h1>
 
-      <p class="text-base sm:text-lg text-ink-700 leading-relaxed">
+      <p class="vp-hero-sub text-ink-700">
         Embed our untaken name finder inside your articles and earn 50% ($4.50) on every $9 pass your readers unlock.
       </p>
     </div>
 
     <!-- B. Clean Vertical 3-Step List -->
-    <section class="bg-white border border-ink-200/90 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-4">
-      <h2 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-ink-900">
-        3 Quick Steps
-      </h2>
+    <section class="vp-card bg-white border border-ink-200 shadow-sm space-y-4">
+      <div class="pb-2.5 border-b border-ink-100">
+        <h2 class="vp-card-title font-display font-extrabold uppercase tracking-wider text-ink-950">
+          3 Quick Steps
+        </h2>
+      </div>
 
-      <ol class="space-y-3 text-base sm:text-lg text-ink-900 font-medium">
-        <li class="flex items-baseline gap-3">
-          <span class="font-mono text-sm sm:text-base font-bold text-ink-500 shrink-0">1.</span>
+      <ol class="vp-step-list space-y-3 text-ink-900 font-medium">
+        <li class="flex items-start gap-3">
+          <span class="vp-step-num font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
           <span>
             <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
-              class="text-azure-600 underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad
+              class="text-azure-600 font-bold underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad
           </span>
         </li>
 
-        <li class="flex items-baseline gap-3">
-          <span class="font-mono text-sm sm:text-base font-bold text-ink-500 shrink-0">2.</span>
+        <li class="flex items-start gap-3">
+          <span class="vp-step-num font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
           <span>After approval, paste your link below & copy the code</span>
         </li>
 
-        <li class="flex items-baseline gap-3">
-          <span class="font-mono text-sm sm:text-base font-bold text-ink-500 shrink-0">3.</span>
+        <li class="flex items-start gap-3">
+          <span class="vp-step-num font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
           <span>Paste the code anywhere in your blog</span>
         </li>
       </ol>
     </section>
 
     <!-- C. Clean Embed Builder -->
-    <section class="bg-white border border-ink-200/90 rounded-2xl p-5 sm:p-7 shadow-xs space-y-6">
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <label for="affInput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-900">
-            Your Gumroad Affiliate URL
+    <section class="vp-card bg-white border border-ink-200 shadow-sm space-y-5">
+      <!-- Segment 1: Gumroad Affiliate URL Input -->
+      <div class="vp-segment bg-azure-50/60 border border-azure-200/90 space-y-2.5">
+        <div>
+          <label for="affInput" class="vp-label block font-extrabold uppercase tracking-wider text-ink-950">
+            1. Your Gumroad Affiliate URL
           </label>
-          <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
-            class="text-xs sm:text-sm font-bold text-azure-600 hover:text-mint-700 hover:underline transition">
-            Get Affiliate Link ↗
-          </a>
         </div>
         <input type="url" id="affInput"
           placeholder="https://gumroad.com/a/725064035/fzstp"
-          class="w-full bg-ink-50/70 border border-ink-200 rounded-xl px-4 py-3.5 text-sm sm:text-base text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:ring-1 focus:ring-azure-600 focus:bg-white transition font-mono">
-        <p id="affStatusHint" class="text-xs sm:text-sm text-ink-600">
-          Paste your <code class="font-mono text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">gumroad.com/a/...</code> link to attach tracking automatically.
+          class="vp-input w-full bg-white border-2 border-azure-500/70 rounded-xl text-ink-950 placeholder-ink-500 shadow-xs focus:outline-none focus:border-azure-600 focus:ring-4 focus:ring-azure-600/15 transition font-mono">
+        <p id="affStatusHint" class="vp-hint text-ink-700 leading-relaxed">
+          Paste your <code class="font-mono text-azure-900 bg-white border border-azure-200 px-1.5 py-0.5 rounded font-semibold">gumroad.com/a/...</code> link to attach tracking automatically.
         </p>
       </div>
 
-      <div class="space-y-2.5">
+      <!-- Segment 2: Embed Code Snippet -->
+      <div class="vp-segment bg-ink-100/80 border border-ink-200 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <label for="embedCodeOutput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-900">
-            Embed Code
+          <label for="embedCodeOutput" class="vp-label block font-extrabold uppercase tracking-wider text-ink-950">
+            2. Embed Code
           </label>
           <button type="button" onclick="copyEmbedCode()"
-            class="px-4 py-2 rounded-xl biz-gradient-btn text-white text-xs sm:text-sm font-bold transition shadow-2xs active:scale-95">
+            class="vp-btn rounded-xl biz-gradient-btn text-white font-bold transition shadow-sm active:scale-95">
             Copy Code
           </button>
         </div>
 
         <textarea id="embedCodeOutput" rows="5" readonly
-          class="w-full bg-ink-950 text-mint-200 border border-ink-800 rounded-xl p-4 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none resize-none"></textarea>
+          class="vp-code w-full bg-ink-950 text-mint-200 border-2 border-ink-800 rounded-xl font-mono leading-relaxed focus:outline-none resize-none">&lt;iframe id="biztarting-widget" src="https://biztarting.xyz/embed.html" title="Biztarting Brand &amp; Product Name AI" style="width:100%;max-width:720px;min-height:360px;border:0;border-radius:16px;overflow:hidden;" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;script&gt;window.addEventListener("message",function(e){if(e.data&amp;&amp;e.data.type==="biztarting-embed-resize"&amp;&amp;e.data.height){var f=document.getElementById("biztarting-widget");if(f)f.style.height=e.data.height+"px";}});&lt;/script&gt;</textarea>
       </div>
     </section>
 
     <!-- D. Realistic Blog Device Preview (How to Start a SaaS Startup Guide) -->
-    <section class="space-y-4 pt-2">
-      <div class="text-center space-y-1.5">
-        <h2 class="font-display text-base sm:text-lg font-extrabold uppercase tracking-wider text-ink-950">
-          How It Looks Inside Your Blog Post
+    <section class="space-y-5 pt-2">
+      <div class="text-center space-y-1.5 max-w-xl mx-auto px-1">
+        <h2 class="vp-preview-title font-display font-extrabold tracking-tight text-ink-950 leading-snug">
+          Live Blog Preview
         </h2>
-        <p class="text-sm sm:text-base text-ink-600">
-          Watch how readers discover your embedded finder mid-article
+        <p class="vp-preview-sub text-ink-700 leading-relaxed">
+          Readers use the tool right inside your article, and you earn 50% when they unlock more names.
         </p>
       </div>
 
       <!-- DESKTOP & TABLET VIEW: Vertical iPad Frame (Realistic iPad Portrait Dimensions) -->
       <div class="hidden sm:block">
-        <div id="tabletDeviceWrapper" class="ipad-frame mx-auto max-w-[540px]">
+        <div id="tabletDeviceWrapper" class="vp-ipad-wrap ipad-frame mx-auto">
           <!-- iPad Top Camera Dot -->
           <div class="flex justify-center pb-2">
             <span class="w-2 h-2 rounded-full bg-ink-700"></span>
@@ -261,7 +335,7 @@
             </div>
 
             <!-- Complete Blog Post Inside iPad Viewport (Manual Scroll Disabled) -->
-            <article id="tabletBlogScroll" class="relative bg-white h-[620px] overflow-hidden">
+            <article id="tabletBlogScroll" class="vp-ipad-screen relative bg-white overflow-hidden">
               <!-- Blog Navbar -->
               <nav class="px-6 py-3.5 border-b border-ink-100 flex items-center justify-between bg-white">
                 <span class="font-display text-base font-extrabold text-ink-950 tracking-tight">
@@ -338,12 +412,12 @@
                     <div class="bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden select-none">
                       <!-- Compact Widget Header -->
                       <div class="px-5 py-3.5 border-b border-ink-100 flex items-center justify-between gap-3 bg-white">
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2.5 shrink-0">
                           <span class="font-display text-lg font-extrabold tracking-tight biz-gradient-text">
                             Biztarting
                           </span>
-                          <span class="text-xs text-ink-400">·</span>
-                          <span class="text-xs font-medium text-ink-500">
+                          <span class="vp-widget-tagline text-xs text-ink-400">·</span>
+                          <span class="vp-widget-tagline text-xs font-medium text-ink-500">
                             Unique Untaken Brand & Product Name AI
                           </span>
                         </div>
@@ -626,19 +700,19 @@
       const raw = affInput.value.trim();
 
       if (!raw) {
-        affStatusHint.innerHTML = `Paste your <code class="font-mono text-ink-800 bg-ink-100 px-1.5 py-0.5 rounded">gumroad.com/a/...</code> link to attach tracking automatically.`;
-        affStatusHint.className = "text-xs sm:text-sm text-ink-600";
+        affStatusHint.innerHTML = `Paste your <code class="font-mono text-azure-900 bg-white border border-azure-200 px-1.5 py-0.5 rounded font-semibold">gumroad.com/a/...</code> link to attach tracking automatically.`;
+        affStatusHint.className = "vp-hint text-ink-700 leading-relaxed";
         embedCodeOutput.value = buildSnippet("");
         return;
       }
 
       if (isValidGumroadUrl(raw)) {
         affStatusHint.textContent = "✓ Valid Gumroad affiliate link attached to your embed snippet.";
-        affStatusHint.className = "text-xs sm:text-sm text-mint-700 font-semibold";
+        affStatusHint.className = "vp-hint text-mint-700 font-semibold leading-relaxed";
         embedCodeOutput.value = buildSnippet(raw);
       } else {
         affStatusHint.textContent = "Please enter a valid https://gumroad.com/... affiliate URL.";
-        affStatusHint.className = "text-xs sm:text-sm text-rose-600 font-semibold";
+        affStatusHint.className = "vp-hint text-rose-600 font-semibold leading-relaxed";
         embedCodeOutput.value = buildSnippet("");
       }
     }
@@ -706,14 +780,14 @@
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!hasAnimated && entry.isIntersecting && entry.intersectionRatio >= 0.3) {
+            if (!hasAnimated && entry.isIntersecting && entry.intersectionRatio >= 0.25) {
               hasAnimated = true;
               observer.disconnect();
               setTimeout(animateScrollToCenter, 220);
             }
           });
         },
-        { threshold: [0.3] }
+        { threshold: [0.25] }
       );
 
       observer.observe(deviceEl);
