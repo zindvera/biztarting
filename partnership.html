@@ -233,7 +233,7 @@
           How It Looks Inside Your Blog Post
         </h2>
         <p class="text-sm sm:text-base text-ink-600">
-          Scroll inside the device or watch how readers discover your embedded finder mid-article
+          Watch how readers discover your embedded finder mid-article
         </p>
       </div>
 
@@ -245,7 +245,7 @@
             <span class="w-2 h-2 rounded-full bg-ink-700"></span>
           </div>
 
-          <!-- iPad Portrait Screen (Fixed Realistic Viewport Height) -->
+          <!-- iPad Portrait Screen (Fixed Realistic Viewport Height, Manual Scroll Locked) -->
           <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200 flex flex-col">
             <!-- Safari Browser Bar -->
             <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
@@ -260,8 +260,8 @@
               <div class="w-8"></div>
             </div>
 
-            <!-- Complete Scrollable Blog Post Inside iPad Viewport -->
-            <article id="tabletBlogScroll" class="relative bg-white px-6 py-6 h-[620px] overflow-y-auto space-y-6 scroll-auto">
+            <!-- Complete Blog Post Inside iPad Viewport (Manual Scroll Disabled) -->
+            <article id="tabletBlogScroll" class="relative bg-white px-6 py-6 h-[620px] overflow-hidden space-y-6">
               <!-- Blog Top Header & Intro -->
               <header class="space-y-2.5 border-b border-ink-100 pb-5">
                 <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-azure-600">
@@ -313,8 +313,56 @@
 
                 <!-- Live Embedded Biztarting Widget Inside Middle of Blog Post -->
                 <div id="tabletWidgetCard" class="rounded-2xl overflow-hidden">
-                  <iframe id="previewIframeTablet" src="embed.html" title="Biztarting iPad Blog Preview"
-                    style="width:100%; min-height:340px; border:0; display:block;" loading="lazy"></iframe>
+                  <div class="bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden select-none">
+                    <!-- Compact Widget Header -->
+                    <div class="px-5 py-3.5 border-b border-ink-100 flex items-center justify-between gap-3 bg-white">
+                      <div class="flex items-center gap-2">
+                        <span class="font-display text-lg font-extrabold tracking-tight biz-gradient-text">
+                          Biztarting
+                        </span>
+                        <span class="text-xs text-ink-400">·</span>
+                        <span class="text-xs font-medium text-ink-500">
+                          Unique Untaken Brand & Product Name AI
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-3.5 shrink-0">
+                        <span class="pb-0.5 text-xs font-bold border-b-2 border-azure-600 text-azure-700">
+                          Brand Name
+                        </span>
+                        <span class="pb-0.5 text-xs font-medium border-b-2 border-transparent text-ink-500">
+                          Product Name
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Input Form Section -->
+                    <div class="p-5 space-y-3.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ink-800">
+                          Describe what the business does
+                        </span>
+                        <span class="text-xs text-azure-600 font-semibold">
+                          Try an example
+                        </span>
+                      </div>
+
+                      <div class="space-y-3">
+                        <div>
+                          <div class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3.5 text-xs text-ink-400 leading-relaxed">
+                            e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.
+                          </div>
+                          <div class="mt-1.5 flex items-center justify-between text-xs">
+                            <span class="text-ink-500 font-medium">0 words (minimum 8 required)</span>
+                          </div>
+                        </div>
+
+                        <div class="w-full py-3 px-5 rounded-xl biz-gradient-btn text-white text-sm font-semibold tracking-wide shadow-xs flex items-center justify-center gap-2">
+                          <span class="text-white/90 font-bold">→</span>
+                          <span>Suggest Unique Names</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -370,8 +418,8 @@
               </div>
             </div>
 
-            <!-- Complete Scrollable Blog Post Inside Phone Viewport -->
-            <article id="mobileBlogScroll" class="relative bg-white p-4 h-[545px] overflow-y-auto space-y-5 scroll-auto">
+            <!-- Complete Blog Post Inside Phone Viewport (Manual Scroll Disabled) -->
+            <article id="mobileBlogScroll" class="relative bg-white p-4 h-[545px] overflow-hidden space-y-5">
               <!-- Blog Top Header & Intro -->
               <header class="space-y-1.5 border-b border-ink-100 pb-4">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-azure-600">
@@ -418,8 +466,50 @@
 
                 <!-- Live Embedded Biztarting Widget Inside Middle of Mobile Blog -->
                 <div id="mobileWidgetCard" class="rounded-xl overflow-hidden">
-                  <iframe id="previewIframeMobile" src="embed.html" title="Biztarting iPhone Blog Preview"
-                    style="width:100%; min-height:300px; border:0; display:block;" loading="lazy"></iframe>
+                  <div class="bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden select-none">
+                    <!-- Compact Widget Header -->
+                    <div class="px-3.5 py-2.5 border-b border-ink-100 flex items-center justify-between gap-2 bg-white">
+                      <span class="font-display text-base font-extrabold tracking-tight biz-gradient-text">
+                        Biztarting
+                      </span>
+                      <div class="flex items-center gap-3 shrink-0">
+                        <span class="pb-0.5 text-[11px] font-bold border-b-2 border-azure-600 text-azure-700">
+                          Brand Name
+                        </span>
+                        <span class="pb-0.5 text-[11px] font-medium border-b-2 border-transparent text-ink-500">
+                          Product Name
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Input Form Section -->
+                    <div class="p-3.5 space-y-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-800">
+                          Describe what the business does
+                        </span>
+                        <span class="text-[11px] text-azure-600 font-semibold shrink-0">
+                          Try an example
+                        </span>
+                      </div>
+
+                      <div class="space-y-2.5">
+                        <div>
+                          <div class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3 text-xs text-ink-400 leading-relaxed">
+                            e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.
+                          </div>
+                          <div class="mt-1.5 flex items-center justify-between text-[11px]">
+                            <span class="text-ink-500 font-medium">0 words (minimum 8 required)</span>
+                          </div>
+                        </div>
+
+                        <div class="w-full py-2.5 px-4 rounded-xl biz-gradient-btn text-white text-xs font-semibold tracking-wide shadow-xs flex items-center justify-center gap-1.5">
+                          <span class="text-white/90 font-bold">→</span>
+                          <span>Suggest Unique Names</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -486,8 +576,6 @@
     const affInput = document.getElementById("affInput");
     const affStatusHint = document.getElementById("affStatusHint");
     const embedCodeOutput = document.getElementById("embedCodeOutput");
-    const previewIframeTablet = document.getElementById("previewIframeTablet");
-    const previewIframeMobile = document.getElementById("previewIframeMobile");
 
     function isValidGumroadUrl(raw) {
       if (!raw) return false;
@@ -548,13 +636,6 @@
       } catch (e) {}
     };
 
-    window.addEventListener("message", function (e) {
-      if (e.data && e.data.type === "biztarting-embed-resize" && e.data.height) {
-        if (previewIframeTablet) previewIframeTablet.style.height = e.data.height + "px";
-        if (previewIframeMobile) previewIframeMobile.style.height = e.data.height + "px";
-      }
-    });
-
     // One-time smooth scroll animation to center the embedded Biztarting form when >=30% of device enters viewport
     function setupOneTimeDeviceScroll(deviceWrapperId, scrollContainerId, targetElementId) {
       const deviceEl = document.getElementById(deviceWrapperId);
@@ -563,13 +644,6 @@
       if (!deviceEl || !scrollContainer || !targetEl) return;
 
       let hasAnimated = false;
-      let userInterrupted = false;
-
-      const cancelAutoScroll = () => {
-        userInterrupted = true;
-      };
-      scrollContainer.addEventListener("wheel", cancelAutoScroll, { passive: true, once: true });
-      scrollContainer.addEventListener("touchstart", cancelAutoScroll, { passive: true, once: true });
 
       function animateScrollToCenter() {
         const containerRect = scrollContainer.getBoundingClientRect();
@@ -595,7 +669,6 @@
         }
 
         function step(timestamp) {
-          if (userInterrupted) return;
           if (!startTime) startTime = timestamp;
           const elapsed = timestamp - startTime;
           const progress = Math.min(elapsed / duration, 1);
