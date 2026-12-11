@@ -1722,14 +1722,14 @@
     /**
      * Accept URL parameters forwarded from pin-redirect.html (?mode=brand|product&idea=...&autorun=1)
      */
-    function applyUrlPromptParamsIfPresent() {
+    function applyUrlPromptParamsIfPresent(shouldAutorun = false) {
       try {
         const params = new URLSearchParams(window.location.search);
         const idea = (params.get("idea") || params.get("prompt") || params.get("q") || "").trim();
         const mode = (params.get("mode") || "").trim().toLowerCase();
         const autorun = params.get("autorun") === "1";
 
-        if (!idea && !mode) return false;
+        if (!idea && !mode) return null;
 
         const turnId = 1;
         if (mode === "product" || mode === "brand") {
@@ -1747,15 +1747,15 @@
         // Clean query string from address bar
         window.history.replaceState({}, document.title, window.location.pathname);
 
-        if (autorun && idea && countWords(idea) >= MIN_WORD_COUNT) {
+        if (shouldAutorun && autorun && idea && countWords(idea) >= MIN_WORD_COUNT) {
           runTurnGeneration(turnId, false);
         } else if (textarea) {
           textarea.focus();
         }
 
-        return true;
+        return { turnId, idea, autorun };
       } catch (e) {
-        return false;
+        return null;
       }
     }
 
@@ -1952,12 +1952,18 @@
 
     async function init() {
       handleUrlActivationParams();
+
+      // Render search turn & prefill URL prompt immediately before network awaits
+      appendNewSearchTurn();
+      restorePartnerHandoffIfPresent();
+      const pendingUrlPrompt = applyUrlPromptParamsIfPresent(false);
+
       await syncLocalLicenseState();
       syncLicenseInputUI();
 
-      appendNewSearchTurn();
-      restorePartnerHandoffIfPresent();
-      applyUrlPromptParamsIfPresent();
+      if (pendingUrlPrompt && pendingUrlPrompt.autorun && pendingUrlPrompt.idea && countWords(pendingUrlPrompt.idea) >= MIN_WORD_COUNT) {
+        runTurnGeneration(pendingUrlPrompt.turnId, false);
+      }
 
       if (licenseInput) {
         licenseInput.addEventListener('input', syncActivateButtonState);
