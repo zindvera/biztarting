@@ -1719,6 +1719,46 @@
       }
     }
 
+    /**
+     * Accept URL parameters forwarded from pin-redirect.html (?mode=brand|product&idea=...&autorun=1)
+     */
+    function applyUrlPromptParamsIfPresent() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const idea = (params.get("idea") || params.get("prompt") || params.get("q") || "").trim();
+        const mode = (params.get("mode") || "").trim().toLowerCase();
+        const autorun = params.get("autorun") === "1";
+
+        if (!idea && !mode) return false;
+
+        const turnId = 1;
+        if (mode === "product" || mode === "brand") {
+          switchTurnMode(turnId, mode);
+        }
+
+        const textarea = document.getElementById(`descriptionInput-${turnId}`);
+        const wordCountLabel = document.getElementById(`wordCountLabel-${turnId}`);
+        if (textarea && idea) {
+          textarea.value = idea;
+          autoResizeTextarea(textarea);
+          if (wordCountLabel) updateWordCountDisplay(textarea, wordCountLabel);
+        }
+
+        // Clean query string from address bar
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        if (autorun && idea && countWords(idea) >= MIN_WORD_COUNT) {
+          runTurnGeneration(turnId, false);
+        } else if (textarea) {
+          textarea.focus();
+        }
+
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     window.toggleLicenseVisibility = function () {
       const input = document.getElementById('licenseInput');
       const eyeShow = document.getElementById('eyeIconShow');
@@ -1917,6 +1957,7 @@
 
       appendNewSearchTurn();
       restorePartnerHandoffIfPresent();
+      applyUrlPromptParamsIfPresent();
 
       if (licenseInput) {
         licenseInput.addEventListener('input', syncActivateButtonState);
