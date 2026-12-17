@@ -489,8 +489,9 @@
       'online', 'site', 'tech'
     ];
 
-    const MIN_REQUIRED_NAMES = 5;
-    const MAX_TARGET_NAMES = 10;
+    const MAX_FREE_NAMES = 3;
+    const MAX_PRO_NAMES = 5;
+    const MAX_SEARCH_LOOPS = 10;
     const MIN_WORD_COUNT = 8;
     const MAX_FREE_SEARCHES_TOTAL = 1;
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -763,6 +764,10 @@
     }
 
     async function consumeFreeQuotaInBackground(deviceId) {
+      cachedQuotaRemaining = 0;
+      localStorage.setItem(LS_LIMIT_LOCKED, (Date.now() + ONE_DAY_MS).toString());
+      updateAllQuotaPills();
+
       try {
         await fetch(`${BACKEND_URL}/api/consume-quota`, {
           method: "POST",
@@ -1065,6 +1070,85 @@
       showToast("Generation stopped");
     };
 
+    function renderInlineUpgradeCard(turnId) {
+      const container = document.getElementById(`inlineUpgradeContainer-${turnId}`);
+      if (!container) return;
+
+      const schedule = getPassScheduleInfo();
+      const noticeText = schedule.isExpired
+        ? getExpiredLicenseMessage(schedule.expiryLabel)
+        : `You've got your ${MAX_FREE_NAMES} free unique names. Unlock 24-hour access for unlimited more.`;
+
+      container.innerHTML = `
+        <div class="bg-white border border-ink-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="space-y-3 text-center">
+            <div class="inline-block px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
+              ${noticeText}
+            </div>
+            <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
+              Unlock <span class="biz-gradient-text">Biztarting</span>
+            </h4>
+          </div>
+
+          <!-- License Input Section (Same as Modal) -->
+          <div class="space-y-2 pt-1">
+            <label for="inlineLicenseInput-${turnId}" class="block text-xs font-bold uppercase tracking-wider text-ink-700">
+              Already Have a License Code?
+            </label>
+            <div class="flex gap-2.5 items-center">
+              <input type="text" id="inlineLicenseInput-${turnId}" placeholder="Paste your license key"
+                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                class="masked-key-input flex-grow bg-ink-50 border border-ink-200 rounded-xl px-4 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
+              <button type="button" onclick="verifyInlineLicense(${turnId})"
+                class="px-5 py-3 rounded-xl bg-midnight-800 hover:bg-midnight-900 text-white text-sm font-semibold transition active:scale-95 shrink-0">
+                Activate
+              </button>
+            </div>
+          </div>
+
+          <!-- Divider (Same as Modal) -->
+          <div class="relative flex items-center justify-center">
+            <div class="border-t border-ink-200 flex-grow"></div>
+            <span class="px-3.5 text-[11px] text-ink-500 font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
+              Get License Code
+            </span>
+            <div class="border-t border-ink-200 flex-grow"></div>
+          </div>
+
+          <!-- Minimalist 1-Day Pass Card (Exact Modal Copy) -->
+          <div class="p-5 sm:p-6 rounded-2xl border-2 border-azure-600/85 bg-azure-50/35 text-center space-y-4">
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-azure-700">1-Day Pass</div>
+              <div class="font-display text-4xl sm:text-5xl font-extrabold text-ink-950 font-mono tracking-tight">$9</div>
+            </div>
+
+            <a href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank" rel="noopener"
+              class="w-full py-3.5 px-5 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-sm sm:text-base font-bold transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
+              <span>Get License Code</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      `;
+      container.classList.remove('hidden');
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    window.verifyInlineLicense = function (turnId) {
+      const inlineInput = document.getElementById(`inlineLicenseInput-${turnId}`);
+      const val = inlineInput ? inlineInput.value.trim() : "";
+      if (!val) {
+        openModal('upgradeModal');
+        return;
+      }
+      if (licenseInput) {
+        licenseInput.value = val;
+        syncActivateButtonState();
+      }
+      openModal('upgradeModal');
+      verifyLicense();
+    };
+
     function appendNewSearchTurn() {
       turnCounter++;
       const turnId = turnCounter;
@@ -1170,6 +1254,8 @@
             <span id="replenishText-${turnId}">Creating unique names & checking domain extensions...</span>
           </div>
 
+          <div id="inlineUpgradeContainer-${turnId}" class="hidden pt-2"></div>
+
           <div id="loadMoreContainer-${turnId}" class="hidden pt-4 pb-2 border-t border-ink-200/80 text-center">
             <button type="button" onclick="handleTurnLoadMoreClick(${turnId})"
               class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-azure-700 hover:underline transition py-2 px-4 rounded-xl">
@@ -1259,17 +1345,26 @@
       runTurnGeneration(turnId, false);
     };
 
+    window.handleTurnRetryClick = function (turnId) {
+      const state = turnBlocks.get(turnId);
+      if (!state || state.isProcessing) return;
+      runTurnGeneration(turnId, state.results.length > 0);
+    };
+
     window.handleTurnLoadMoreClick = function (turnId) {
+      const state = turnBlocks.get(turnId);
+      if (!state || state.isProcessing) return;
+
       const userKey = unpackKey(localStorage.getItem(LS_PACKED_KEY) || "");
 
       if (!isPassActive) {
-        const schedule = getPassScheduleInfo();
-        const notice = schedule.isExpired
-          ? getExpiredLicenseMessage(schedule.expiryLabel)
-          : (cachedQuotaRemaining <= 0 ? `Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).` : null);
-        if (licenseFeedback) licenseFeedback.classList.add('hidden');
-        updateUpgradeModalHeader(notice);
-        openModal('upgradeModal');
+        if (state.results.length < MAX_FREE_NAMES) {
+          runTurnGeneration(turnId, true);
+          return;
+        }
+        const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
+        if (loadMoreContainer) loadMoreContainer.classList.add('hidden');
+        renderInlineUpgradeCard(turnId);
         return;
       }
 
@@ -1320,8 +1415,9 @@
           return;
         }
       } else {
+        const isPartialTopUp = isAppend && state.results.length > 0 && state.results.length < MAX_FREE_NAMES;
         const lockedUntil = parseInt(localStorage.getItem(LS_LIMIT_LOCKED) || "0", 10);
-        if (Date.now() < lockedUntil) {
+        if (!isPartialTopUp && Date.now() < lockedUntil) {
           if (licenseFeedback) licenseFeedback.classList.add('hidden');
           updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
           openModal('upgradeModal');
@@ -1343,9 +1439,15 @@
       const resultsList = document.getElementById(`resultsList-${turnId}`);
       const replenishBox = document.getElementById(`replenishBox-${turnId}`);
       const replenishText = document.getElementById(`replenishText-${turnId}`);
+      const inlineUpgradeContainer = document.getElementById(`inlineUpgradeContainer-${turnId}`);
       const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
       const loadMoreSpinner = document.getElementById(`loadMoreSpinner-${turnId}`);
       const loadMoreText = document.getElementById(`loadMoreText-${turnId}`);
+
+      if (inlineUpgradeContainer) {
+        inlineUpgradeContainer.classList.add('hidden');
+        inlineUpgradeContainer.innerHTML = "";
+      }
 
       if (!isAppend) {
         resultsList.innerHTML = "";
@@ -1373,10 +1475,13 @@
       statusMessage.textContent = "Finding untaken names...";
       replenishBox.classList.add('hidden');
 
+      const targetForThisClick = schedule.isActive
+        ? MAX_PRO_NAMES
+        : Math.max(0, MAX_FREE_NAMES - state.results.length);
+
       let batchAdded = initialSeedCount;
       let round = 1;
       let quotaConsumedForThisTurn = false;
-      const MAX_SEARCH_LOOPS = 5;
 
       try {
         const deviceId = await getDeviceId();
@@ -1394,7 +1499,7 @@
           }
         }
 
-        while (batchAdded < MIN_REQUIRED_NAMES && round <= MAX_SEARCH_LOOPS) {
+        while (batchAdded < targetForThisClick && round <= MAX_SEARCH_LOOPS) {
           if (state.isAborted) break;
 
           replenishBox.classList.remove('hidden');
@@ -1413,7 +1518,7 @@
               excludeList: excludeList,
               isAppend: isInternalAppend,
               isReplenish: round > 1,
-              count: 12,
+              count: 10,
               deviceId: deviceId
             })
           });
@@ -1458,6 +1563,14 @@
             const errMsg = errData.error || errData.message || `Server error ${res.status}`;
             const lowerErr = errMsg.toLowerCase();
 
+            // Pro user hit their own Groq API daily/rate limit (429)
+            if (schedule.isActive && (res.status === 429 || lowerErr.includes("rate limit"))) {
+              const msg = "Your Groq API key's daily limit has been reached. You can switch to a different Groq API key in Settings to continue.";
+              settingsModalSubtitle.textContent = msg;
+              openModal('settingsModal');
+              throw new Error(msg);
+            }
+
             if (schedule.isActive && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("unauthorized") || lowerErr.includes("invalid_api_key"))) {
               localStorage.removeItem(LS_PACKED_KEY);
               if (groqKeyInput) groqKeyInput.value = "";
@@ -1485,7 +1598,7 @@
           }
 
           for (const item of candidates) {
-            if (state.isAborted || batchAdded >= MAX_TARGET_NAMES) break;
+            if (state.isAborted || batchAdded >= targetForThisClick) break;
 
             const cleanName = item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
             if (!cleanName || state.evaluatedNames.has(cleanName)) continue;
@@ -1507,12 +1620,12 @@
               renderCardIntoTurn(entry, resultsList);
               batchAdded++;
 
-              if (!schedule.isActive && !quotaConsumedForThisTurn) {
+              if (!schedule.isActive && !quotaConsumedForThisTurn && state.results.length >= MAX_FREE_NAMES) {
                 quotaConsumedForThisTurn = true;
                 consumeFreeQuotaInBackground(deviceId);
               }
 
-              if (batchAdded >= MAX_TARGET_NAMES) break;
+              if (batchAdded >= targetForThisClick) break;
             }
           }
 
@@ -1522,11 +1635,24 @@
         replenishBox.classList.add('hidden');
 
         if (state.results.length === 0 && !state.isAborted) {
-          resultsList.innerHTML = `<div class="p-6 text-center text-sm text-ink-500 bg-white border border-dashed border-ink-200 rounded-2xl">No untaken names found in this batch. Please refine your brief or retry.</div>`;
+          resultsList.innerHTML = `
+  <div class="p-7 sm:p-8 text-center bg-white border border-dashed border-ink-200 rounded-2xl space-y-4">
+    <p class="text-base sm:text-lg font-medium text-ink-700 leading-relaxed max-w-md mx-auto">
+      Every name we brainstormed this round was already taken. Try again.
+    </p>
+    <button type="button" onclick="handleTurnRetryClick(${turnId})"
+      class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-azure-50 hover:bg-azure-100 border border-azure-200 text-azure-700 text-sm sm:text-base font-semibold transition active:scale-95">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+      </svg>
+      <span>Retry</span>
+    </button>
+  </div>`;
+          loadMoreContainer.classList.add('hidden');
         } else if (state.results.length > 0) {
           loadMoreContainer.classList.remove('hidden');
 
-          if (!state.hasGeneratedOnce) {
+          if (!state.hasGeneratedOnce && (schedule.isActive || state.results.length >= MAX_FREE_NAMES)) {
             state.hasGeneratedOnce = true;
             appendNewSearchTurn();
           }
@@ -1557,7 +1683,7 @@
         state.isProcessing = false;
         state.abortController = null;
 
-        syncLocalLicenseState();
+        syncLocalLicenseState(quotaConsumedForThisTurn ? 0 : null);
       }
     }
 
@@ -1644,7 +1770,7 @@
     /**
      * Restore partner-widget search handoff saved by go.html in localStorage.
      * Renders the 3 generated names immediately with "+ Load More Unique Names"
-     * below them (which opens the 1-Day Pass modal when clicked).
+     * below them (which appends the inline 1-Day Pass card when clicked).
      */
     function restorePartnerHandoffIfPresent() {
       try {
@@ -2029,5 +2155,5 @@
     triggerFounderHighlightAnimation();
   </script>
 </body>
- 
+
 </html>
