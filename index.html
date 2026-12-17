@@ -1563,27 +1563,61 @@
             const errMsg = errData.error || errData.message || `Server error ${res.status}`;
             const lowerErr = errMsg.toLowerCase();
 
-            // Pro user hit their own Groq API daily/rate limit (429)
-            if (schedule.isActive && (res.status === 429 || lowerErr.includes("rate limit"))) {
-              const msg = "Your Groq API key's daily limit has been reached. You can switch to a different Groq API key in Settings to continue.";
-              settingsModalSubtitle.textContent = msg;
-              openModal('settingsModal');
-              throw new Error(msg);
-            }
+            if (schedule.isActive) {
+              const isDailyLimit =
+                lowerErr.includes("per day") ||
+                lowerErr.includes("tokens per day") ||
+                lowerErr.includes("requests per day") ||
+                lowerErr.includes("daily") ||
+                /\b(tpd|rpd)\b/.test(lowerErr);
 
-            if (schedule.isActive && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("unauthorized") || lowerErr.includes("invalid_api_key"))) {
-              localStorage.removeItem(LS_PACKED_KEY);
-              if (groqKeyInput) groqKeyInput.value = "";
-              updateGroqKeyUI();
-              updateAllQuotaPills();
+              const isMinuteLimit =
+                lowerErr.includes("per minute") ||
+                lowerErr.includes("tokens per minute") ||
+                lowerErr.includes("requests per minute") ||
+                /\b(tpm|rpm)\b/.test(lowerErr);
 
-              settingsModalSubtitle.textContent = "Your Groq API key is expired or invalid. Please paste a valid key below.";
-              openModal('settingsModal');
-              throw new Error("Your Groq API key is invalid or expired. Please update it.");
-            }
+              const isInvalidKey =
+                res.status === 401 ||
+                lowerErr.includes("invalid_api_key") ||
+                lowerErr.includes("incorrect api key") ||
+                lowerErr.includes("unauthorized");
 
-            if (!schedule.isActive && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("invalid_api_key"))) {
-              throw new Error("Naming service is temporarily busy. Please try again in a moment.");
+              // 1. Daily limit reached -> open Settings so they can swap keys (keep current key)
+              if (res.status === 429 && isDailyLimit) {
+                const msg = "Your Groq API key's daily limit has been reached. You can switch to a different Groq API key in Settings to continue.";
+                settingsModalSubtitle.textContent = msg;
+                openModal('settingsModal');
+                throw new Error(msg);
+              }
+
+              // 2. Per-minute burst limit -> keep key, don't open Settings, tell them to pause briefly
+              if (res.status === 429 && (isMinuteLimit || !isDailyLimit)) {
+                throw new Error("You're searching a little too fast for your Groq API key. Please wait 30–60 seconds and try again.");
+              }
+
+              // 3. Invalid or revoked key -> clear key & open Settings
+              if (isInvalidKey) {
+                localStorage.removeItem(LS_PACKED_KEY);
+                if (groqKeyInput) groqKeyInput.value = "";
+                updateGroqKeyUI();
+                updateAllQuotaPills();
+
+                const msg = "Your Groq API key looks invalid or expired. Please paste a working key in Settings to continue.";
+                settingsModalSubtitle.textContent = msg;
+                openModal('settingsModal');
+                throw new Error(msg);
+              }
+
+              // 4. Groq service temporarily down / overloaded (5xx)
+              if (res.status >= 500) {
+                throw new Error("The naming engine is temporarily busy. Please try again in a moment.");
+              }
+            } else {
+              // Free trial users never see Groq/API-key details
+              if (res.status === 429 || res.status === 401 || res.status >= 500 || lowerErr.includes("api key") || lowerErr.includes("groq")) {
+                throw new Error("The naming service is temporarily busy. Please try again in a moment.");
+              }
             }
 
             throw new Error(errMsg);
