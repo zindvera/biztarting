@@ -119,6 +119,78 @@
       -webkit-text-security: disc;
       text-security: disc;
     }
+
+    /* One-time onboarding tooltips */
+    .bt-tip-anchor {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .bt-tooltip {
+      position: absolute;
+      width: max-content;
+      max-width: 250px;
+      padding: 8px 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.38;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+      z-index: 25;
+      cursor: pointer;
+    }
+
+    /* Downside tooltip (sits below target, arrow points UP) */
+    .bt-tooltip-bottom {
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .bt-tooltip-bottom::after {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-bottom-color: #0f172a;
+    }
+
+    /* Top tooltip (sits above target, arrow points DOWN) */
+    .bt-tooltip-top {
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .bt-tooltip-top::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #0f172a;
+    }
+
+    /* Increase Google & Domain Check button size on phone screens */
+    @media (max-width: 639px) {
+      .phone-check-actions {
+        gap: 0.625rem;
+        padding-top: 0.375rem;
+      }
+
+      .phone-check-btn {
+        font-size: 0.875rem !important;
+        padding: 0.6rem 1.05rem !important;
+        border-radius: 0.75rem !important;
+      }
+    }
   </style>
 
   <script type="text/javascript">
@@ -485,6 +557,8 @@
     const LS_SEEN_HIGHLIGHT = "biztarting_seen_highlight_anim";
     const LS_SEEN_EXAMPLE_BRAND = "biztarting_seen_example_brand";
     const LS_SEEN_EXAMPLE_PRODUCT = "biztarting_seen_example_product";
+    const LS_SEEN_UNTAKEN_TOOLTIP = "biztarting_seen_untaken_tooltip";
+    const LS_SEEN_LOADMORE_TOOLTIP = "biztarting_seen_loadmore_tooltip";
     const LS_HANDOFF_PAYLOAD = "biztarting_handoff";
 
     let isPassActive = false;
@@ -1284,15 +1358,20 @@
           <div id="inlineUpgradeContainer-${turnId}" class="hidden pt-2"></div>
 
           <div id="loadMoreContainer-${turnId}" class="hidden pt-4 pb-2 border-t border-ink-200/80 text-center">
-            <button type="button" onclick="handleTurnLoadMoreClick(${turnId})"
-              class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-azure-700 hover:underline transition py-2 px-4 rounded-xl">
-              <svg id="loadMoreSpinner-${turnId}" class="hidden animate-spin h-5 w-5 text-azure-600 shrink-0"
-                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-              </svg>
-              <span id="loadMoreText-${turnId}">+ Load More Unique Names</span>
-            </button>
+            <div class="bt-tip-anchor">
+              <div id="btTipLoadMore-${turnId}" class="bt-tooltip bt-tooltip-top" style="display: none;">
+                Get 100+ more unique names nobody has thought of or taken yet
+              </div>
+              <button type="button" id="loadMoreBtn-${turnId}" onclick="handleTurnLoadMoreClick(${turnId})"
+                class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-azure-700 hover:underline transition py-2 px-4 rounded-xl">
+                <svg id="loadMoreSpinner-${turnId}" class="hidden animate-spin h-5 w-5 text-azure-600 shrink-0"
+                  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                <span id="loadMoreText-${turnId}">+ Load More Unique Names</span>
+              </button>
+            </div>
           </div>
         </section>
       `;
@@ -1713,6 +1792,10 @@
         } else if (state.results.length > 0) {
           loadMoreContainer.classList.remove('hidden');
 
+          if (!schedule.isActive) {
+            triggerFreeTooltips(turnId);
+          }
+
           if (!state.hasGeneratedOnce && (schedule.isActive || state.results.length >= MAX_FREE_NAMES)) {
             state.hasGeneratedOnce = true;
             appendNewSearchTurn();
@@ -1759,6 +1842,11 @@
       let cleanDesc = (item.meaning || item.rationale || "Artisanal coined name crafted for memorable acoustic rhythm and category recall.")
         .replace(/^(Concept:\s*|Description:\s*)/i, '');
 
+      const isFirstCardInTurn = containerEl.children.length === 0;
+      const untakenTooltipHtml = isFirstCardInTurn
+        ? `<div class="bt-tooltip bt-tooltip-bottom js-untaken-tooltip" style="display: none;">Here you always get names nobody has thought of or taken yet</div>`
+        : "";
+
       card.innerHTML = `
         <!-- Name & Copy -->
         <div class="flex items-center justify-between gap-4">
@@ -1797,35 +1885,95 @@
         </div>
 
         <!-- Phone Action Buttons (Below description, aligned right) -->
-        <div class="flex sm:hidden items-center justify-end gap-2 pt-1">
+        <div class="phone-check-actions flex sm:hidden items-center justify-end gap-2 pt-1">
           <a 
             href="${googleSearchUrl}" 
             target="_blank" 
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center text-xs font-semibold text-ink-800 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3 py-1.5 rounded-xl transition">
+            class="phone-check-btn inline-flex items-center justify-center text-xs font-semibold text-ink-800 hover:text-ink-950 bg-white hover:bg-ink-100 border border-ink-200 px-3 py-1.5 rounded-xl transition">
             Google Check
           </a>
           <a 
             href="${domainSearchUrl}" 
             target="_blank" 
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center text-xs font-semibold text-white bg-azure-600 hover:bg-azure-700 px-3.5 py-1.5 rounded-xl transition">
+            class="phone-check-btn inline-flex items-center justify-center text-xs font-semibold text-white bg-azure-600 hover:bg-azure-700 px-3.5 py-1.5 rounded-xl transition">
             Domain Check
           </a>
         </div>
 
         <!-- Bottom Untaken Status Check -->
         <div class="pt-4 border-t border-ink-100 flex items-center justify-start gap-2.5 text-xs sm:text-sm">
-          <div class="flex items-center gap-2 text-mint-800 font-semibold">
-            <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-            </svg>
-            <span>Untaken across all domain extensions</span>
+          <div class="bt-tip-anchor">
+            <div class="flex items-center gap-2 text-mint-800 font-semibold">
+              <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Untaken across all domain extensions</span>
+            </div>
+            ${untakenTooltipHtml}
           </div>
         </div>
       `;
 
       containerEl.appendChild(card);
+    }
+
+    function triggerFreeTooltips(turnId) {
+      if (isPassActive) return;
+
+      const resultsList = document.getElementById(`resultsList-${turnId}`);
+      const tipUntaken = resultsList ? resultsList.querySelector('.js-untaken-tooltip') : null;
+
+      // 1. Tooltip pointing from downside on "Untaken across all domain extensions"
+      try {
+        if (tipUntaken && localStorage.getItem(LS_SEEN_UNTAKEN_TOOLTIP) !== "true") {
+          tipUntaken.style.display = 'block';
+          localStorage.setItem(LS_SEEN_UNTAKEN_TOOLTIP, "true");
+
+          const hideUntaken = () => { tipUntaken.style.display = 'none'; };
+          tipUntaken.addEventListener('click', hideUntaken, { once: true });
+          setTimeout(hideUntaken, 6000);
+        }
+      } catch (e) { }
+
+      // 2. Tooltip from top on Load More link (1s after entering viewport)
+      const tipLoadMore = document.getElementById(`btTipLoadMore-${turnId}`);
+      const loadMoreBtn = document.getElementById(`loadMoreBtn-${turnId}`);
+      try {
+        if (!tipLoadMore || !loadMoreBtn || localStorage.getItem(LS_SEEN_LOADMORE_TOOLTIP) === "true") {
+          return;
+        }
+      } catch (e) {
+        return;
+      }
+
+      let loadMoreTimer = null;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!loadMoreTimer) {
+              loadMoreTimer = setTimeout(() => {
+                if (tipUntaken) tipUntaken.style.display = 'none';
+                tipLoadMore.style.display = 'block';
+                try {
+                  localStorage.setItem(LS_SEEN_LOADMORE_TOOLTIP, "true");
+                } catch (e) { }
+                observer.disconnect();
+              }, 1000);
+            }
+          } else if (loadMoreTimer) {
+            clearTimeout(loadMoreTimer);
+            loadMoreTimer = null;
+          }
+        });
+      }, { threshold: 0.6 });
+
+      observer.observe(loadMoreBtn);
+
+      const hideLoadMore = () => { tipLoadMore.style.display = 'none'; };
+      tipLoadMore.addEventListener('click', hideLoadMore, { once: true });
+      loadMoreBtn.addEventListener('click', hideLoadMore, { once: true });
     }
 
     /**
@@ -1885,6 +2033,10 @@
 
           const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
           if (loadMoreContainer) loadMoreContainer.classList.remove("hidden");
+
+          if (!isPassActive) {
+            triggerFreeTooltips(turnId);
+          }
 
           const btnText = document.getElementById(`btnText-${turnId}`);
           if (btnText) btnText.textContent = "Update Names";
