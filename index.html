@@ -130,18 +130,42 @@
     .bt-tooltip {
       position: absolute;
       width: max-content;
-      max-width: 250px;
-      padding: 8px 12px;
+      max-width: 260px;
+      padding: 10px 30px 10px 12px;
       background: #0f172a;
       color: #ffffff;
       font-size: 0.78rem;
       font-weight: 500;
-      line-height: 1.38;
-      text-align: center;
+      line-height: 1.4;
+      text-align: left;
       border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
       z-index: 25;
+      cursor: default;
+    }
+
+    .bt-tooltip-close {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      line-height: 1;
+      border-radius: 4px;
       cursor: pointer;
+      padding: 0;
+    }
+
+    .bt-tooltip-close:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
     }
 
     /* Downside tooltip (sits below target, arrow points UP) */
@@ -1360,7 +1384,8 @@
           <div id="loadMoreContainer-${turnId}" class="hidden pt-4 pb-2 border-t border-ink-200/80 text-center">
             <div class="bt-tip-anchor">
               <div id="btTipLoadMore-${turnId}" class="bt-tooltip bt-tooltip-top" style="display: none;">
-                Get 100+ more unique names nobody has thought of or taken yet
+                <span>Get 100+ more unique names nobody has thought of or taken yet</span>
+                <button type="button" class="bt-tooltip-close js-close-tooltip" aria-label="Close tooltip">×</button>
               </div>
               <button type="button" id="loadMoreBtn-${turnId}" onclick="handleTurnLoadMoreClick(${turnId})"
                 class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-azure-700 hover:underline transition py-2 px-4 rounded-xl">
@@ -1842,11 +1867,6 @@
       let cleanDesc = (item.meaning || item.rationale || "Artisanal coined name crafted for memorable acoustic rhythm and category recall.")
         .replace(/^(Concept:\s*|Description:\s*)/i, '');
 
-      const isFirstCardInTurn = containerEl.children.length === 0;
-      const untakenTooltipHtml = isFirstCardInTurn
-        ? `<div class="bt-tooltip bt-tooltip-bottom js-untaken-tooltip" style="display: none;">Here you always get names nobody has thought of or taken yet</div>`
-        : "";
-
       card.innerHTML = `
         <!-- Name & Copy -->
         <div class="flex items-center justify-between gap-4">
@@ -1904,14 +1924,13 @@
 
         <!-- Bottom Untaken Status Check -->
         <div class="pt-4 border-t border-ink-100 flex items-center justify-start gap-2.5 text-xs sm:text-sm">
-          <div class="bt-tip-anchor">
+          <div class="bt-tip-anchor js-untaken-anchor">
             <div class="flex items-center gap-2 text-mint-800 font-semibold">
               <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
               </svg>
               <span>Untaken across all domain extensions</span>
             </div>
-            ${untakenTooltipHtml}
           </div>
         </div>
       `;
@@ -1922,43 +1941,172 @@
     function triggerFreeTooltips(turnId) {
       if (isPassActive) return;
 
-      const resultsList = document.getElementById(`resultsList-${turnId}`);
-      const tipUntaken = resultsList ? resultsList.querySelector('.js-untaken-tooltip') : null;
+      // Helper: track 2-second continuous viewport visibility to mark a tooltip as seen
+      function attachSeenAfter2s(tooltipEl, storageKey, shouldTrackFn) {
+        let seenTimer = null;
+        let markedSeen = false;
+        try {
+          markedSeen = localStorage.getItem(storageKey) === "true";
+        } catch (e) { }
 
-      // 1. Tooltip pointing from downside on "Untaken across all domain extensions"
-      try {
-        if (tipUntaken && localStorage.getItem(LS_SEEN_UNTAKEN_TOOLTIP) !== "true") {
-          tipUntaken.style.display = 'block';
-          localStorage.setItem(LS_SEEN_UNTAKEN_TOOLTIP, "true");
+        const markSeen = () => {
+          if (markedSeen) return;
+          markedSeen = true;
+          if (seenTimer) {
+            clearTimeout(seenTimer);
+            seenTimer = null;
+          }
+          try {
+            localStorage.setItem(storageKey, "true");
+          } catch (e) { }
+          seenObserver.disconnect();
+        };
 
-          const hideUntaken = () => { tipUntaken.style.display = 'none'; };
-          tipUntaken.addEventListener('click', hideUntaken, { once: true });
-          setTimeout(hideUntaken, 6000);
-        }
-      } catch (e) { }
+        const seenObserver = new IntersectionObserver((entries) => {
+          if (markedSeen) return;
+          const entry = entries[0];
+          const active = shouldTrackFn();
+          if (entry && entry.isIntersecting && active) {
+            if (!seenTimer) {
+              seenTimer = setTimeout(markSeen, 2000);
+            }
+          } else if (seenTimer) {
+            clearTimeout(seenTimer);
+            seenTimer = null;
+          }
+        }, { threshold: 0.6 });
 
-      // 2. Tooltip from top on Load More link (1s after entering viewport)
-      const tipLoadMore = document.getElementById(`btTipLoadMore-${turnId}`);
-      const loadMoreBtn = document.getElementById(`loadMoreBtn-${turnId}`);
-      try {
-        if (!tipLoadMore || !loadMoreBtn || localStorage.getItem(LS_SEEN_LOADMORE_TOOLTIP) === "true") {
-          return;
-        }
-      } catch (e) {
-        return;
+        seenObserver.observe(tooltipEl);
+        return { markSeen, disconnect: () => seenObserver.disconnect() };
       }
 
-      let loadMoreTimer = null;
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
+      // 1. UNTAKEN TOOLTIP (1st card label -> 1s delay -> moves to 2nd card if 1st leaves viewport)
+      let untakenSeen = false;
+      try {
+        untakenSeen = localStorage.getItem(LS_SEEN_UNTAKEN_TOOLTIP) === "true";
+      } catch (e) { }
+
+      if (!untakenSeen) {
+        const resultsList = document.getElementById(`resultsList-${turnId}`);
+        const anchors = resultsList ? Array.from(resultsList.querySelectorAll('.js-untaken-anchor')) : [];
+        const firstAnchor = anchors[0];
+        const secondAnchor = anchors[1] || null;
+
+        if (firstAnchor) {
+          const tipUntaken = document.createElement('div');
+          tipUntaken.className = 'bt-tooltip bt-tooltip-bottom';
+          tipUntaken.style.display = 'none';
+          tipUntaken.innerHTML = `
+            <span>Here you always get names nobody has thought of or taken yet</span>
+            <button type="button" class="bt-tooltip-close" aria-label="Close tooltip">×</button>
+          `;
+
+          firstAnchor.appendChild(tipUntaken);
+
+          let untakenClosed = false;
+          let untakenShown = false;
+          let untakenShowTimer = null;
+
+          const seenTracker = attachSeenAfter2s(
+            tipUntaken,
+            LS_SEEN_UNTAKEN_TOOLTIP,
+            () => !untakenClosed && tipUntaken.style.display === 'block'
+          );
+
+          const closeBtn = tipUntaken.querySelector('.bt-tooltip-close');
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            untakenClosed = true;
+            if (untakenShowTimer) {
+              clearTimeout(untakenShowTimer);
+              untakenShowTimer = null;
+            }
+            tipUntaken.style.display = 'none';
+            seenTracker.markSeen();
+            firstObserver.disconnect();
+            scrollHandlerCleanup();
+          });
+
+          // Show 1 second after 1st card's untaken label enters viewport
+          const firstObserver = new IntersectionObserver((entries) => {
+            if (untakenClosed || untakenShown) return;
+            const entry = entries[0];
+            if (entry.isIntersecting) {
+              if (!untakenShowTimer) {
+                untakenShowTimer = setTimeout(() => {
+                  if (untakenClosed) return;
+                  untakenShown = true;
+                  tipUntaken.style.display = 'block';
+                  firstObserver.disconnect();
+                }, 1000);
+              }
+            } else if (untakenShowTimer) {
+              clearTimeout(untakenShowTimer);
+              untakenShowTimer = null;
+            }
+          }, { threshold: 0.6 });
+
+          firstObserver.observe(firstAnchor);
+
+          // Move tooltip to 2nd card's untaken label if 1st leaves viewport
+          const onScrollMove = () => {
+            if (untakenClosed || !untakenShown || !secondAnchor) return;
+            const firstRect = firstAnchor.getBoundingClientRect();
+            const firstOutOfView = firstRect.bottom < 0 || firstRect.top > window.innerHeight;
+            if (firstOutOfView && tipUntaken.parentElement !== secondAnchor) {
+              secondAnchor.appendChild(tipUntaken);
+            } else if (!firstOutOfView && tipUntaken.parentElement !== firstAnchor) {
+              firstAnchor.appendChild(tipUntaken);
+            }
+          };
+
+          window.addEventListener('scroll', onScrollMove, { passive: true });
+          const scrollHandlerCleanup = () => window.removeEventListener('scroll', onScrollMove);
+        }
+      }
+
+      // 2. LOAD MORE TOOLTIP (1s delay after Load More enters viewport -> closes only on × click)
+      let loadMoreSeen = false;
+      try {
+        loadMoreSeen = localStorage.getItem(LS_SEEN_LOADMORE_TOOLTIP) === "true";
+      } catch (e) { }
+
+      const tipLoadMore = document.getElementById(`btTipLoadMore-${turnId}`);
+      const loadMoreBtn = document.getElementById(`loadMoreBtn-${turnId}`);
+
+      if (!loadMoreSeen && tipLoadMore && loadMoreBtn) {
+        let loadMoreClosed = false;
+        let loadMoreTimer = null;
+
+        const loadSeenTracker = attachSeenAfter2s(
+          tipLoadMore,
+          LS_SEEN_LOADMORE_TOOLTIP,
+          () => !loadMoreClosed && tipLoadMore.style.display === 'block'
+        );
+
+        const closeBtn = tipLoadMore.querySelector('.js-close-tooltip');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            loadMoreClosed = true;
+            if (loadMoreTimer) {
+              clearTimeout(loadMoreTimer);
+              loadMoreTimer = null;
+            }
+            tipLoadMore.style.display = 'none';
+            loadSeenTracker.markSeen();
+            observer.disconnect();
+          });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+          if (loadMoreClosed) return;
+          const entry = entries[0];
           if (entry.isIntersecting) {
             if (!loadMoreTimer) {
               loadMoreTimer = setTimeout(() => {
-                if (tipUntaken) tipUntaken.style.display = 'none';
+                if (loadMoreClosed) return;
                 tipLoadMore.style.display = 'block';
-                try {
-                  localStorage.setItem(LS_SEEN_LOADMORE_TOOLTIP, "true");
-                } catch (e) { }
                 observer.disconnect();
               }, 1000);
             }
@@ -1966,14 +2114,10 @@
             clearTimeout(loadMoreTimer);
             loadMoreTimer = null;
           }
-        });
-      }, { threshold: 0.6 });
+        }, { threshold: 0.6 });
 
-      observer.observe(loadMoreBtn);
-
-      const hideLoadMore = () => { tipLoadMore.style.display = 'none'; };
-      tipLoadMore.addEventListener('click', hideLoadMore, { once: true });
-      loadMoreBtn.addEventListener('click', hideLoadMore, { once: true });
+        observer.observe(loadMoreBtn);
+      }
     }
 
     /**
