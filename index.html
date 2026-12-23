@@ -275,8 +275,8 @@
           </div>
 
           <p id="upgradeModalSubtitle" class="text-base sm:text-lg font-bold text-ink-900 leading-snug">
-            Get <span class="text-azure-600">24-hour access</span> to load unlimited unique, untaken names and choose
-            the best one.
+            Get <span class="text-azure-600">24-hour access</span> to generate hundreds of unique, untaken names and
+            choose the best one.
           </p>
 
           <!-- 2-Column Pass Dates Strip (Active Pass Only) -->
@@ -367,7 +367,7 @@
         <div class="pr-4">
           <h3 class="font-display text-2xl font-bold text-ink-950 tracking-tight">Groq AI API Key</h3>
           <p id="settingsModalSubtitle" class="text-xs sm:text-sm text-ink-600 mt-1 leading-relaxed">
-            Run unlimited fast naming searches (14,400 free requests/day with zero queueing).
+            Paste your free Groq key to generate hundreds of unique, untaken names quickly.
           </p>
         </div>
         <button type="button" onclick="closeModal('settingsModal')"
@@ -603,7 +603,7 @@
         }
         if (upgradeModalSubtitle) {
           upgradeModalSubtitle.innerHTML =
-            `Get <span class="text-azure-600">24-hour access</span> to load unlimited unique, untaken names and choose the best one.`;
+            `Get <span class="text-azure-600">24-hour access</span> to generate hundreds of unique, untaken names and choose the best one.`;
         }
         if (proPlanDatesBox) {
           proPlanDatesBox.classList.add("hidden");
@@ -1039,7 +1039,7 @@
       const schedule = getPassScheduleInfo();
       const noticeText = schedule.isExpired
         ? getExpiredLicenseMessage(schedule.expiryLabel)
-        : `You've got your ${MAX_FREE_NAMES} free unique names. Unlock 24-hour access for unlimited more.`;
+        : `You've got your ${MAX_FREE_NAMES} free unique names. Unlock 24-hour access to load hundreds more.`;
 
       container.innerHTML = `
         <div class="bg-white border border-ink-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
@@ -2106,7 +2106,7 @@
 
       openSettingsBtn.addEventListener('click', () => {
         if (!isPassActive) return;
-        settingsModalSubtitle.textContent = "Run unlimited fast naming searches (14,400 free requests/day with zero queueing).";
+        settingsModalSubtitle.textContent = "Paste your free Groq key to generate hundreds of unique, untaken names quickly.";
         openModal('settingsModal');
       });
 
