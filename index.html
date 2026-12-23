@@ -338,6 +338,21 @@
           <div class="border-t border-ink-200 flex-grow"></div>
         </div>
 
+        <!-- Layer 1 Free Coupon Alert (Visible only for redirectFrom=pinterest|youtube|instagram) -->
+        <div id="modalFreeCouponCard"
+          class="hidden px-4 py-3.5 rounded-xl bg-azure-50 border border-azure-200 text-sm sm:text-base text-ink-800 text-center"
+          style="line-height: 1.9;">
+          Get <strong>100% free access</strong> to the 1-Day Plan — contact us on
+          <a href="https://facebook.com/biztarting" target="_blank" rel="noopener noreferrer"
+            class="font-semibold underline underline-offset-2 hover:opacity-80 transition"
+            style="color: #1877F2;">Facebook</a>
+          or
+          <a href="https://instagram.com/biztarting" target="_blank" rel="noopener noreferrer"
+            class="font-semibold underline underline-offset-2 hover:opacity-80 transition"
+            style="color: #E1306C;">Instagram</a>
+          with <strong class="text-ink-950">"Need Coupon"</strong> message.
+        </div>
+
         <!-- Minimalist 1-Day Pass Card (Below) -->
         <div class="p-5 sm:p-6 rounded-2xl border-2 border-azure-600/85 bg-azure-50/35 text-center space-y-4">
           <div class="space-y-1">
@@ -458,6 +473,10 @@
     const MAX_FREE_SEARCHES_TOTAL = 1;
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
+    // Layer 1 social sources allowed to see the free coupon alert
+    const COUPON_ALLOWED_SOURCES = new Set(["pinterest", "youtube", "instagram"]);
+    let showFreeCouponOffer = false;
+
     // Two-Key License Storage + App Preferences
     const LS_LICENSE = "biztarting_license_key";
     const LS_LICENSE_STARTED_AT = "biztarting_license_started_at";
@@ -482,6 +501,7 @@
     const upgradeModalTitle = document.getElementById('upgradeModalTitle');
     const upgradeModalNotice = document.getElementById('upgradeModalNotice');
     const upgradeModalSubtitle = document.getElementById('upgradeModalSubtitle');
+    const modalFreeCouponCard = document.getElementById('modalFreeCouponCard');
     const proPlanDatesBox = document.getElementById('proPlanDatesBox');
     const planStartValue = document.getElementById('planStartValue');
     const planExpiryValue = document.getElementById('planExpiryValue');
@@ -509,6 +529,47 @@
       localStorage.removeItem("biztarting_license_status");
       localStorage.removeItem("biztarting_license_timestamp");
     } catch (e) { }
+
+    function captureRedirectFromSource() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromParam = (params.get("redirectFrom") || "").trim().toLowerCase();
+        if (COUPON_ALLOWED_SOURCES.has(fromParam)) {
+          showFreeCouponOffer = true;
+          sessionStorage.setItem("biztarting_redirect_from", fromParam);
+        } else {
+          const saved = (sessionStorage.getItem("biztarting_redirect_from") || "").trim().toLowerCase();
+          showFreeCouponOffer = COUPON_ALLOWED_SOURCES.has(saved);
+        }
+      } catch (e) { }
+    }
+
+
+    function getFreeCouponCardHtml() {
+      if (!showFreeCouponOffer || isPassActive) return "";
+      return `
+        <div class="px-4 py-3.5 rounded-xl bg-azure-50 border border-azure-200 text-sm sm:text-base text-ink-800 text-center"
+          style="line-height: 1.75;">
+          Get <strong>100% free access</strong> to the 1-Day Plan — contact us on
+          <a href="https://www.facebook.com/biztarting/" target="_blank" rel="noopener noreferrer"
+            class="font-semibold underline underline-offset-2 hover:opacity-80 transition" style="color: #1877F2;">Facebook</a>
+          or
+          <a href="https://www.instagram.com/biztarting/" target="_blank" rel="noopener noreferrer"
+            class="font-semibold underline underline-offset-2 hover:opacity-80 transition" style="color: #E1306C;">Instagram</a>
+          with <strong class="text-ink-950">"Need Coupon"</strong> message.
+        </div>
+      `;
+    }
+
+
+    function syncModalFreeCouponVisibility() {
+      if (!modalFreeCouponCard) return;
+      if (showFreeCouponOffer && !isPassActive) {
+        modalFreeCouponCard.classList.remove("hidden");
+      } else {
+        modalFreeCouponCard.classList.add("hidden");
+      }
+    }
 
     function formatShortDateTime(ms) {
       return new Date(ms).toLocaleString("en-US", {
@@ -609,6 +670,8 @@
           proPlanDatesBox.classList.add("hidden");
         }
       }
+
+      syncModalFreeCouponVisibility();
     }
 
     function showPassActivatedBanner() {
@@ -1076,6 +1139,8 @@
             </span>
             <div class="border-t border-ink-200 flex-grow"></div>
           </div>
+
+          ${getFreeCouponCardHtml()}
 
           <!-- Minimalist 1-Day Pass Card (Exact Modal Copy) -->
           <div class="p-5 sm:p-6 rounded-2xl border-2 border-azure-600/85 bg-azure-50/35 text-center space-y-4">
@@ -2073,6 +2138,7 @@
     }
 
     async function init() {
+      captureRedirectFromSource();
       handleUrlActivationParams();
 
       // Render search turn & prefill URL prompt immediately before network awaits
