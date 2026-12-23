@@ -73,6 +73,7 @@
         radial-gradient(circle at 100% 100%, #eefbf4 0%, rgba(238, 251, 244, 0) 38%);
       background-attachment: fixed;
       color: #0a111f;
+      font-family: 'DM Sans', sans-serif;
     }
 
     ::selection {
@@ -116,88 +117,79 @@
         inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
     }
 
-    /* ============================================================
-       3 DEDICATED DEVICE VIEWPORT MEDIA QUERIES
-       1. Phone   : max-width: 639px
-       2. Tablet  : 640px to 1023px
-       3. Desktop : min-width: 1024px
-       ============================================================ */
+    /* Collapsible Segment Preview with Soft Blue Fade-Out */
+    .segment-collapsible {
+      position: relative;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-    /* 1. PHONE VIEW (<= 639px) */
+    .segment-collapsible.is-collapsed {
+      max-height: 220px;
+    }
+
+    .segment-collapsible.is-expanded {
+      max-height: 4000px;
+    }
+
+    .segment-fade-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 110px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(239, 246, 255, 0.85) 55%, #ffffff 100%);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .segment-collapsible.is-expanded .segment-fade-overlay {
+      opacity: 0;
+    }
+
+    /* Color Swatch Active Ring */
+    .tint-swatch.is-active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2563eb;
+    }
+
+    /* Responsive Spacing Tokens */
     @media (max-width: 639px) {
       .vp-main { max-width: 100%; padding: 28px 16px; }
       .vp-badge { font-size: 11px; padding: 5px 12px; }
       .vp-hero-title { font-size: 30px; line-height: 1.15; }
       .vp-hero-sub { font-size: 15px; line-height: 1.6; }
       .vp-card { padding: 18px; border-radius: 16px; }
-      .vp-card-title { font-size: 13px; }
-      .vp-step-list { font-size: 15px; }
-      .vp-step-num { width: 22px; height: 22px; font-size: 12px; }
-      .vp-segment { padding: 16px; border-radius: 14px; }
-      .vp-label { font-size: 13px; }
-      .vp-input { font-size: 15px; padding: 12px 14px; }
-      .vp-hint { font-size: 13px; }
+      .vp-input { font-size: 14px; padding: 10px 12px; }
       .vp-btn { font-size: 13px; padding: 9px 14px; }
       .vp-code { font-size: 12px; padding: 14px; }
-      .vp-preview-title { font-size: 20px; }
-      .vp-preview-sub { font-size: 14px; }
     }
 
-    /* 2. TABLET VIEW (640px - 1023px) */
     @media (min-width: 640px) and (max-width: 1023px) {
-      .vp-main { max-width: 660px; padding: 40px 24px; }
+      .vp-main { max-width: 680px; padding: 40px 24px; }
       .vp-badge { font-size: 12px; padding: 6px 14px; }
       .vp-hero-title { font-size: 36px; line-height: 1.15; }
       .vp-hero-sub { font-size: 16px; line-height: 1.6; }
       .vp-card { padding: 24px; border-radius: 18px; }
-      .vp-card-title { font-size: 14px; }
-      .vp-step-list { font-size: 16px; }
-      .vp-step-num { width: 24px; height: 24px; font-size: 12px; }
-      .vp-segment { padding: 18px; border-radius: 14px; }
-      .vp-label { font-size: 13px; }
-      .vp-input { font-size: 15px; padding: 12px 16px; }
-      .vp-hint { font-size: 13.5px; }
+      .vp-input { font-size: 14.5px; padding: 11px 14px; }
       .vp-btn { font-size: 14px; padding: 9px 16px; }
       .vp-code { font-size: 12.5px; padding: 14px; }
-      .vp-preview-title { font-size: 22px; }
-      .vp-preview-sub { font-size: 15px; }
       .vp-ipad-wrap { max-width: 540px; }
       .vp-ipad-screen { height: 560px; }
       .vp-widget-tagline { display: none; }
     }
 
-    /* 3. DESKTOP VIEW (>= 1024px) */
     @media (min-width: 1024px) {
-      .vp-main { max-width: 680px; padding: 44px 24px; }
+      .vp-main { max-width: 720px; padding: 44px 24px; }
       .vp-badge { font-size: 11px; padding: 5px 13px; }
       .vp-hero-title { font-size: 38px; line-height: 1.15; }
       .vp-hero-sub { font-size: 16px; line-height: 1.6; }
-      .vp-card { padding: 24px; border-radius: 18px; }
-      .vp-card-title { font-size: 13px; }
-      .vp-step-list { font-size: 15.5px; }
-      .vp-step-num { width: 23px; height: 23px; font-size: 12px; }
-      .vp-segment { padding: 18px; border-radius: 14px; }
-      .vp-label { font-size: 13px; }
+      .vp-card { padding: 26px; border-radius: 20px; }
       .vp-input { font-size: 14.5px; padding: 11px 14px; }
-      .vp-hint { font-size: 13px; }
       .vp-btn { font-size: 13.5px; padding: 8px 15px; }
       .vp-code { font-size: 12.5px; padding: 14px; }
-      .vp-preview-title { font-size: 23px; }
-      .vp-preview-sub { font-size: 15px; }
       .vp-ipad-wrap { max-width: 560px; }
       .vp-ipad-screen { height: 550px; }
       .vp-widget-tagline { display: none; }
     }
   </style>
-
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zmlmxifyc1");
-  </script>
-  
 </head>
 
 <body class="min-h-screen font-sans antialiased flex flex-col justify-between">
@@ -221,427 +213,735 @@
   <!-- Main Content -->
   <main class="vp-main mx-auto flex-grow w-full space-y-8">
 
-    <!-- A. Short Focused Hero -->
+    <!-- Focused Hero -->
     <div class="text-center max-w-xl mx-auto space-y-3.5">
       <div class="vp-badge inline-flex items-center gap-1.5 rounded-full bg-mint-50 border border-mint-200/80 font-bold text-mint-800 uppercase tracking-wider">
         <span>50% Partner Commission</span>
       </div>
 
       <h1 class="vp-hero-title font-display font-extrabold tracking-tight text-ink-950">
-        Monetize Your <span class="biz-gradient-text">Blog</span>
+        Monetize Your <span class="biz-gradient-text">Audience</span>
       </h1>
 
       <p class="vp-hero-sub text-ink-700">
-        Embed our untaken name finder inside your articles and earn 50% ($4.50) on every $9 pass your readers unlock.
+        Earn 50% ($4.50) on every $9 pass sold. Pick the partnership option below that fits your website, blog, or YouTube channel.
       </p>
     </div>
 
-    <!-- B. Clean Vertical 3-Step List -->
-    <section class="vp-card bg-white border border-ink-200 shadow-sm space-y-4">
-      <div class="pb-2.5 border-b border-ink-100">
-        <h2 class="vp-card-title font-display font-extrabold uppercase tracking-wider text-ink-950">
-          3 Quick Steps
-        </h2>
-      </div>
+    <!-- Container for Reorderable Partner Segments (?type=...) -->
+    <div id="segmentsContainer" class="space-y-8">
 
-      <ol class="vp-step-list space-y-3 text-ink-900 font-medium">
-        <li class="flex items-start gap-3">
-          <span class="vp-step-num font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
-          <span>
-            <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
-              class="text-azure-600 font-bold underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad
-          </span>
-        </li>
-
-        <li class="flex items-start gap-3">
-          <span class="vp-step-num font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
-          <span>After approval, paste your link below & copy the code</span>
-        </li>
-
-        <li class="flex items-start gap-3">
-          <span class="vp-step-num font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
-          <span>Paste the code anywhere in your blog</span>
-        </li>
-      </ol>
-    </section>
-
-    <!-- C. Clean Embed Builder -->
-    <section class="vp-card bg-white border border-ink-200 shadow-sm space-y-5">
-      <!-- Segment 1: Gumroad Affiliate URL Input -->
-      <div class="vp-segment bg-azure-50/60 border border-azure-200/90 space-y-2.5">
-        <div>
-          <label for="affInput" class="vp-label block font-extrabold uppercase tracking-wider text-ink-950">
-            1. Your Gumroad Affiliate URL
-          </label>
+      <!-- ============================================================
+           SEGMENT 1: DIRECT AFFILIATE LINK (ALWAYS FULLY VISIBLE)
+           ============================================================ -->
+      <section id="seg-direct-affiliate-partner" class="vp-card bg-white border border-ink-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-ink-100">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-azure-600">Option 1</span>
+            <h2 class="font-sans text-lg sm:text-xl font-semibold text-ink-950">Direct Affiliate Link</h2>
+          </div>
+          <span class="text-xs font-semibold text-mint-700 bg-mint-50 border border-mint-200 px-2.5 py-1 rounded-full shrink-0">Simplest</span>
         </div>
-        <input type="url" id="affInput"
-          placeholder="https://gumroad.com/a/725064035/fzstp"
-          class="vp-input w-full bg-white border-2 border-azure-500/70 rounded-xl text-ink-950 placeholder-ink-500 shadow-xs focus:outline-none focus:border-azure-600 focus:ring-4 focus:ring-azure-600/15 transition font-mono">
-        <p id="affStatusHint" class="vp-hint text-ink-700 leading-relaxed">
-          Paste your <code class="font-mono text-azure-900 bg-white border border-azure-200 px-1.5 py-0.5 rounded font-semibold">gumroad.com/a/...</code> link to attach tracking automatically.
-        </p>
-      </div>
 
-      <!-- Segment 2: Embed Code Snippet -->
-      <div class="vp-segment bg-ink-100/80 border border-ink-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <label for="embedCodeOutput" class="vp-label block font-extrabold uppercase tracking-wider text-ink-950">
-            2. Embed Code
-          </label>
-          <button type="button" onclick="copyEmbedCode()"
-            class="vp-btn rounded-xl biz-gradient-btn text-white font-bold transition shadow-sm active:scale-95">
-            Copy Code
+        <p class="text-sm text-ink-600 leading-relaxed">
+          Best for newsletters, social posts, resource lists, or simple links on your website. No code required.
+        </p>
+
+        <ol class="list-none text-sm sm:text-base space-y-3 text-ink-900 font-medium bg-ink-50/80 border border-ink-200/80 rounded-2xl p-4 sm:p-5">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span>
+              <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
+                class="text-azure-600 font-bold underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span>Once approved, copy your unique <code class="font-mono text-azure-900 bg-white border border-azure-200 px-1.5 py-0.5 rounded font-semibold">gumroad.com/a/...</code> link from your Gumroad dashboard.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span>Share or link it anywhere on your website, newsletter, or social media and earn 50% on every sale.</span>
+          </li>
+        </ol>
+
+        <div class="pt-1 flex justify-end">
+          <a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 vp-btn rounded-xl biz-gradient-btn text-white font-bold transition shadow-sm active:scale-95">
+            <span>Apply on Gumroad</span>
+            <span>→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SEGMENT 2: BLOG EMBED WIDGET (WITH AUTO-SCROLL MOCKUP)
+           ============================================================ -->
+      <section id="seg-blog-partner" class="vp-card bg-white border border-ink-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-ink-100">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-azure-600">Option 2</span>
+            <h2 class="font-sans text-lg sm:text-xl font-semibold text-ink-950">Embed in Blog Page</h2>
+          </div>
+          <span class="text-xs font-semibold text-azure-700 bg-azure-50 border border-azure-200 px-2.5 py-1 rounded-full shrink-0">Iframe Widget</span>
+        </div>
+
+        <div id="collapse-blog" class="segment-collapsible is-collapsed space-y-5">
+          <ol class="list-none text-sm sm:text-base space-y-2.5 text-ink-900 font-medium bg-ink-50/80 border border-ink-200/80 rounded-2xl p-4 sm:p-5">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer" class="text-azure-600 font-bold underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>After approval, paste your link below &amp; copy the embed code.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Paste the code anywhere inside your blog article.</span>
+            </li>
+          </ol>
+
+          <!-- Gumroad Input -->
+          <div class="bg-azure-50/60 border border-azure-200/90 rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <label for="affInput" class="block text-xs font-extrabold uppercase tracking-wider text-ink-950">
+              Your Gumroad Affiliate URL
+            </label>
+            <input type="url" id="affInput" placeholder="https://gumroad.com/a/725064035/fzstp"
+              class="vp-input w-full bg-white border-2 border-azure-500/70 rounded-xl text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 transition font-mono">
+            <p id="affStatusHint" class="text-xs text-ink-700 leading-relaxed">
+              Paste your <code class="font-mono text-azure-900 bg-white border border-azure-200 px-1.5 py-0.5 rounded font-semibold">gumroad.com/a/...</code> link to attach tracking automatically.
+            </p>
+          </div>
+
+          <!-- Embed Code Output -->
+          <div class="bg-ink-100/80 border border-ink-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="embedCodeOutput" class="block text-xs font-extrabold uppercase tracking-wider text-ink-950">
+                Embed Code
+              </label>
+              <button type="button" onclick="copyEmbedCode()"
+                class="vp-btn rounded-xl biz-gradient-btn text-white font-bold transition shadow-sm active:scale-95">
+                Copy Code
+              </button>
+            </div>
+            <textarea id="embedCodeOutput" rows="5" readonly
+              class="vp-code w-full bg-ink-950 text-mint-200 border-2 border-ink-800 rounded-xl font-mono leading-relaxed focus:outline-none resize-none"></textarea>
+          </div>
+
+          <!-- Live Blog Device Mockup (Original iPad & iPhone Logic with Auto-Scroll) -->
+          <div class="pt-2 space-y-3">
+            <h3 class="text-center text-xs font-bold uppercase tracking-wider text-ink-500">Live Blog Preview</h3>
+
+            <!-- DESKTOP & TABLET VIEW: Vertical iPad Frame -->
+            <div class="hidden sm:block">
+              <div id="tabletDeviceWrapper" class="vp-ipad-wrap ipad-frame mx-auto">
+                <div class="flex justify-center pb-2">
+                  <span class="w-2 h-2 rounded-full bg-ink-700"></span>
+                </div>
+                <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200 flex flex-col">
+                  <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-mint-400"></span>
+                    </div>
+                    <div class="flex-1 max-w-xs mx-auto bg-white border border-ink-200/80 rounded-lg px-3 py-1 text-center text-xs font-mono text-ink-600 truncate">
+                      🔒 founderplaybook.co/how-to-start-a-saas-startup
+                    </div>
+                    <div class="w-8"></div>
+                  </div>
+                  <article id="tabletBlogScroll" class="vp-ipad-screen relative bg-white overflow-hidden">
+                    <nav class="px-6 py-3.5 border-b border-ink-100 flex items-center justify-between bg-white">
+                      <span class="font-display text-base font-extrabold text-ink-950 tracking-tight">FounderPlaybook</span>
+                      <div class="flex items-center gap-4 text-xs font-medium text-ink-600">
+                        <span>Articles</span>
+                        <span>Guides</span>
+                        <span class="text-azure-600 font-semibold">Newsletter</span>
+                      </div>
+                    </nav>
+                    <div class="px-6 py-6 space-y-6">
+                      <header class="space-y-2.5 border-b border-ink-100 pb-5">
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-azure-600">
+                          <span>SaaS Guide</span>
+                          <span class="text-ink-300">•</span>
+                          <span class="text-ink-500">5 Min Read</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-ink-950 leading-tight">
+                          How to Start a SaaS Startup From Scratch
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-relaxed">
+                          Starting a software business doesn't mean spending months coding alone in the dark. Make sure people want the product first, give it a clear name, and get a basic version into customers' hands quickly.
+                        </p>
+                      </header>
+                      <div class="space-y-2 text-sm text-ink-700 leading-relaxed">
+                        <h4 class="font-display text-lg font-bold text-ink-950">1. Find a Real Everyday Problem</h4>
+                        <p>Talk to a few people in one line of work—like store owners, recruiters, or small agencies—and ask what slows them down every week.</p>
+                      </div>
+                      <div class="space-y-2 text-sm text-ink-700 leading-relaxed">
+                        <h4 class="font-display text-lg font-bold text-ink-950">2. Make Sure People Will Pay Before You Build</h4>
+                        <p>Write a short, clear description of what your tool will do and ask if they would pay a monthly fee to use it.</p>
+                      </div>
+                      <div id="tabletWidgetTarget" class="space-y-3 pt-1">
+                        <div class="space-y-1.5 text-sm text-ink-700 leading-relaxed">
+                          <h4 class="font-display text-lg font-bold text-ink-950">3. Pick a Clean, Untaken Name for Your SaaS</h4>
+                          <p>Use the tool below to find an untaken, unique name around what your product does in seconds:</p>
+                        </div>
+                        <div id="tabletWidgetCard" class="rounded-2xl overflow-hidden">
+                          <div class="bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden select-none">
+                            <div class="px-5 py-3.5 border-b border-ink-100 flex items-center justify-between gap-3 bg-white">
+                              <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-display text-lg font-extrabold tracking-tight biz-gradient-text">Biztarting</span>
+                                <span class="vp-widget-tagline text-xs text-ink-400">·</span>
+                                <span class="vp-widget-tagline text-xs font-medium text-ink-500">Unique Untaken Brand &amp; Product Name AI</span>
+                              </div>
+                              <div class="flex items-center gap-3.5 shrink-0">
+                                <span class="pb-0.5 text-xs font-bold border-b-2 border-azure-600 text-azure-700">Brand Name</span>
+                                <span class="pb-0.5 text-xs font-medium border-b-2 border-transparent text-ink-500">Product Name</span>
+                              </div>
+                            </div>
+                            <div class="p-5 space-y-3.5">
+                              <div class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3.5 text-xs text-ink-400 leading-relaxed">
+                                e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.
+                              </div>
+                              <div class="w-full py-3 px-5 rounded-xl biz-gradient-btn text-white text-sm font-semibold text-center">
+                                → Suggest Unique Names
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="space-y-2 text-sm text-ink-700 leading-relaxed pt-1 pb-8">
+                        <h4 class="font-display text-lg font-bold text-ink-950">4. Launch a Simple First Version</h4>
+                        <p>With your name ready, build only the one main feature your customers care about most and share your link with early users.</p>
+                      </div>
+                    </div>
+                  </article>
+                  <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+                    <div class="w-28 h-1 bg-ink-900/80 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PHONE VIEW: Realistic iPhone Frame -->
+            <div class="block sm:hidden">
+              <div id="mobileDeviceWrapper" class="iphone-frame mx-auto max-w-[345px]">
+                <div class="bg-white rounded-[32px] overflow-hidden border border-ink-200 flex flex-col">
+                  <div class="bg-white px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-ink-900 shrink-0">
+                    <span>9:41</span>
+                    <div class="w-20 h-4 bg-ink-950 rounded-full"></div>
+                    <span>5G</span>
+                  </div>
+                  <div class="px-3 pb-2 border-b border-ink-100 shrink-0">
+                    <div class="bg-ink-100 rounded-lg px-2.5 py-1 text-center text-[11px] font-mono text-ink-600 truncate">
+                      🔒 founderplaybook.co/start-saas
+                    </div>
+                  </div>
+                  <article id="mobileBlogScroll" class="relative bg-white h-[545px] overflow-hidden">
+                    <nav class="px-4 py-2.5 border-b border-ink-100 flex items-center justify-between bg-white">
+                      <span class="font-display text-sm font-extrabold text-ink-950 tracking-tight">FounderPlaybook</span>
+                      <div class="flex items-center gap-3 text-[11px] font-medium text-ink-600">
+                        <span>Articles</span>
+                        <span class="text-azure-600 font-semibold">Guides</span>
+                      </div>
+                    </nav>
+                    <div class="p-4 space-y-5">
+                      <header class="space-y-1.5 border-b border-ink-100 pb-4">
+                        <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-azure-600">
+                          <span>SaaS Guide</span>
+                          <span class="text-ink-300">•</span>
+                          <span class="text-ink-500">5 Min Read</span>
+                        </div>
+                        <h3 class="font-display text-lg font-extrabold text-ink-950 leading-snug">
+                          How to Start a SaaS Startup From Scratch
+                        </h3>
+                        <p class="text-xs text-ink-600 leading-relaxed">
+                          Make sure people want the product first, give it a clear name, and get a basic version into customers' hands quickly.
+                        </p>
+                      </header>
+                      <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed">
+                        <h4 class="font-display text-sm font-bold text-ink-950">1. Find a Real Everyday Problem</h4>
+                        <p>Talk to a few people in one line of work and ask what slows them down every week.</p>
+                      </div>
+                      <div id="mobileWidgetCard" class="rounded-xl overflow-hidden">
+                        <div class="bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden select-none">
+                          <div class="px-3.5 py-2.5 border-b border-ink-100 flex items-center justify-between gap-2 bg-white">
+                            <span class="font-display text-base font-extrabold tracking-tight biz-gradient-text">Biztarting</span>
+                            <span class="pb-0.5 text-[11px] font-bold border-b-2 border-azure-600 text-azure-700">Brand Name</span>
+                          </div>
+                          <div class="p-3.5 space-y-3">
+                            <div class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3 text-xs text-ink-400">
+                              Describe what the business does...
+                            </div>
+                            <div class="w-full py-2.5 px-4 rounded-xl biz-gradient-btn text-white text-xs font-semibold text-center">
+                              → Suggest Unique Names
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed pb-8">
+                        <h4 class="font-display text-sm font-bold text-ink-950">2. Launch a Simple First Version</h4>
+                        <p>Build only the one main feature your customers care about most and share your link with early users.</p>
+                      </div>
+                    </div>
+                  </article>
+                  <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+                    <div class="w-24 h-1 bg-ink-900/80 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="segment-fade-overlay"></div>
+        </div>
+
+        <div class="pt-1 text-center">
+          <button type="button" onclick="toggleSegment('collapse-blog', this)"
+            class="text-sm font-bold text-azure-600 hover:text-azure-700 hover:underline transition">
+            View more ↓
           </button>
         </div>
+      </section>
 
-        <textarea id="embedCodeOutput" rows="5" readonly
-          class="vp-code w-full bg-ink-950 text-mint-200 border-2 border-ink-800 rounded-xl font-mono leading-relaxed focus:outline-none resize-none">&lt;iframe id="biztarting-widget" src="https://biztarting.xyz/embed.html" title="Biztarting Brand &amp; Product Name AI" style="width:100%;max-width:720px;min-height:360px;border:0;border-radius:16px;overflow:hidden;" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;script&gt;window.addEventListener("message",function(e){if(e.data&amp;&amp;e.data.type==="biztarting-embed-resize"&amp;&amp;e.data.height){var f=document.getElementById("biztarting-widget");if(f)f.style.height=e.data.height+"px";}});&lt;/script&gt;</textarea>
-      </div>
-    </section>
-
-    <!-- D. Realistic Blog Device Preview (How to Start a SaaS Startup Guide) -->
-    <section class="space-y-5 pt-2">
-      <div class="text-center space-y-1.5 max-w-xl mx-auto px-1">
-        <h2 class="vp-preview-title font-display font-extrabold tracking-tight text-ink-950 leading-snug">
-          Live Blog Preview
-        </h2>
-        <p class="vp-preview-sub text-ink-700 leading-relaxed">
-          Readers use the tool right inside your article, and you earn 50% when they unlock more names.
-        </p>
-      </div>
-
-      <!-- DESKTOP & TABLET VIEW: Vertical iPad Frame (Realistic iPad Portrait Dimensions) -->
-      <div class="hidden sm:block">
-        <div id="tabletDeviceWrapper" class="vp-ipad-wrap ipad-frame mx-auto">
-          <!-- iPad Top Camera Dot -->
-          <div class="flex justify-center pb-2">
-            <span class="w-2 h-2 rounded-full bg-ink-700"></span>
+      <!-- ============================================================
+           SEGMENT 3: TOOLS WEBSITE PARTNER (BUILDER + DOWNLOAD)
+           ============================================================ -->
+      <section id="seg-tool-partner" class="vp-card bg-white border border-ink-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-ink-100">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-azure-600">Option 3</span>
+            <h2 class="font-sans text-lg sm:text-xl font-semibold text-ink-950">Tools Website Partner</h2>
           </div>
+          <span class="text-xs font-semibold text-azure-700 bg-azure-50 border border-azure-200 px-2.5 py-1 rounded-full shrink-0">Co-Branded HTML</span>
+        </div>
 
-          <!-- iPad Portrait Screen (Fixed Realistic Viewport Height, Manual Scroll Locked) -->
-          <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200 flex flex-col">
-            <!-- Safari Browser Bar -->
-            <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-mint-400"></span>
+        <div id="collapse-tools" class="segment-collapsible is-collapsed space-y-5">
+          <ol class="list-none text-sm sm:text-base space-y-2.5 text-ink-900 font-medium bg-ink-50/80 border border-ink-200/80 rounded-2xl p-4 sm:p-5">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer" class="text-azure-600 font-bold underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad and copy your approved link.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Enter your Gumroad link, brand name, logo URL, website link &amp; light theme below.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Click <strong>Download HTML File</strong> and host it on your own domain.</span>
+            </li>
+          </ol>
+
+          <div class="bg-azure-50/50 border border-azure-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="toolsAffInput" class="block text-xs font-bold uppercase tracking-wider text-ink-800 mb-1.5">Approved Gumroad Link</label>
+                <input type="url" id="toolsAffInput" placeholder="https://gumroad.com/a/..." class="vp-input w-full bg-white border border-ink-200 rounded-xl font-mono focus:outline-none focus:border-azure-600">
               </div>
-              <div class="flex-1 max-w-xs mx-auto bg-white border border-ink-200/80 rounded-lg px-3 py-1 text-center text-xs font-mono text-ink-600 truncate">
-                🔒 founderplaybook.co/how-to-start-a-saas-startup
+              <div>
+                <label for="toolsNameInput" class="block text-xs font-bold uppercase tracking-wider text-ink-800 mb-1.5">Brand Name</label>
+                <input type="text" id="toolsNameInput" value="NameForge" placeholder="e.g. DomainPulse" class="vp-input w-full bg-white border border-ink-200 rounded-xl focus:outline-none focus:border-azure-600">
               </div>
-              <div class="w-8"></div>
+              <div>
+                <label for="toolsLogoInput" class="block text-xs font-bold uppercase tracking-wider text-ink-800 mb-1.5">Logo URL (optional)</label>
+                <input type="url" id="toolsLogoInput" placeholder="https://yoursite.com/logo.png" class="vp-input w-full bg-white border border-ink-200 rounded-xl font-mono focus:outline-none focus:border-azure-600">
+              </div>
+              <div>
+                <label for="toolsHomeInput" class="block text-xs font-bold uppercase tracking-wider text-ink-800 mb-1.5">Website Link</label>
+                <input type="url" id="toolsHomeInput" value="https://nameforge.co" placeholder="https://yoursite.com" class="vp-input w-full bg-white border border-ink-200 rounded-xl font-mono focus:outline-none focus:border-azure-600">
+              </div>
             </div>
 
-            <!-- Complete Blog Post Inside iPad Viewport (Manual Scroll Disabled) -->
-            <article id="tabletBlogScroll" class="vp-ipad-screen relative bg-white overflow-hidden">
-              <!-- Blog Navbar -->
-              <nav class="px-6 py-3.5 border-b border-ink-100 flex items-center justify-between bg-white">
-                <span class="font-display text-base font-extrabold text-ink-950 tracking-tight">
-                  FounderPlaybook
-                </span>
-                <div class="flex items-center gap-4 text-xs font-medium text-ink-600">
-                  <span>Articles</span>
-                  <span>Guides</span>
-                  <span class="text-azure-600 font-semibold">Newsletter</span>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="space-y-1.5">
+                <span class="block text-xs font-bold uppercase tracking-wider text-ink-800">Background Light Color</span>
+                <div class="flex items-center gap-2.5" id="toolsTintGroup">
+                  <button type="button" data-tint="blue" onclick="setToolsTint('blue', this)" title="Blue" class="tint-swatch is-active w-7 h-7 rounded-full border border-ink-300" style="background:#f0f7ff;"></button>
+                  <button type="button" data-tint="red" onclick="setToolsTint('red', this)" title="Red" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#fff1f2;"></button>
+                  <button type="button" data-tint="orange" onclick="setToolsTint('orange', this)" title="Orange" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#fff7ed;"></button>
+                  <button type="button" data-tint="purple" onclick="setToolsTint('purple', this)" title="Purple" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#f5f3ff;"></button>
+                  <button type="button" data-tint="green" onclick="setToolsTint('green', this)" title="Green" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#ecfdf5;"></button>
                 </div>
-              </nav>
+              </div>
+              <button type="button" onclick="downloadToolsHtml()" class="vp-btn rounded-xl biz-gradient-btn text-white font-bold transition shadow-sm active:scale-95">
+                ↓ Download HTML File
+              </button>
+            </div>
+          </div>
 
-              <div class="px-6 py-6 space-y-6">
-                <!-- Blog Top Header & Intro -->
-                <header class="space-y-2.5 border-b border-ink-100 pb-5">
-                  <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-azure-600">
-                    <span>SaaS Guide</span>
-                    <span class="text-ink-300">•</span>
-                    <span class="text-ink-500">5 Min Read</span>
+          <!-- Single Live Device Mockup (iPad on tablet/desktop, iPhone on mobile) -->
+          <div class="pt-2 space-y-3">
+            <h3 class="text-center text-xs font-bold uppercase tracking-wider text-ink-500">Live Preview</h3>
+
+            <!-- DESKTOP & TABLET VIEW: Vertical iPad Frame -->
+            <div class="hidden sm:block">
+              <div class="vp-ipad-wrap ipad-frame mx-auto">
+                <div class="flex justify-center pb-2">
+                  <span class="w-2 h-2 rounded-full bg-ink-700"></span>
+                </div>
+                <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200 flex flex-col">
+                  <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-mint-400"></span>
+                    </div>
+                    <div id="toolsPrevUrlD" class="flex-1 max-w-xs mx-auto bg-white border border-ink-200/80 rounded-lg px-3 py-1 text-center text-xs font-mono text-ink-600 truncate">
+                      🔒 nameforge.co/name-finder
+                    </div>
+                    <div class="w-8"></div>
                   </div>
-                  <h3 class="font-display text-2xl font-extrabold text-ink-950 leading-tight">
-                    How to Start a SaaS Startup From Scratch
-                  </h3>
-                  <p class="text-sm text-ink-600 leading-relaxed">
-                    Starting a software business doesn't mean spending months coding alone in the dark. The founders who actually succeed keep things simple—they make sure people want the product first, give it a clear name, and get a basic version into customers' hands quickly.
-                  </p>
-                  <p class="text-sm text-ink-600 leading-relaxed">
-                    Here is a simple way to go from an idea to your first paying users.
-                  </p>
-                </header>
-
-                <!-- Section 1 -->
-                <div class="space-y-2 text-sm text-ink-700 leading-relaxed">
-                  <h4 class="font-display text-lg font-bold text-ink-950">
-                    1. Find a Real Everyday Problem
-                  </h4>
-                  <p>
-                    Don't start by thinking about fancy technology. Start by looking at boring, repetitive work people hate doing. Talk to a few people in one line of work—like store owners, recruiters, or small agencies—and ask what slows them down every week.
-                  </p>
-                  <p>
-                    If several people complain about the exact same task and are already paying for messy workarounds, you have a great idea.
-                  </p>
-                </div>
-
-                <!-- Section 2 -->
-                <div class="space-y-2 text-sm text-ink-700 leading-relaxed">
-                  <h4 class="font-display text-lg font-bold text-ink-950">
-                    2. Make Sure People Will Pay Before You Build
-                  </h4>
-                  <p>
-                    Before you write any code, write a short, clear description of what your tool will do and how it helps. Show it to the people you spoke with and ask if they would pay a monthly fee to use it.
-                  </p>
-                  <p>
-                    Getting even a few people to say yes gives you confidence that you are building something people actually value.
-                  </p>
-                </div>
-
-                <!-- Section 3 (Middle of Blog): Biztarting Embedded Form -->
-                <div id="tabletWidgetTarget" class="space-y-3 pt-1">
-                  <div class="space-y-1.5 text-sm text-ink-700 leading-relaxed">
-                    <h4 class="font-display text-lg font-bold text-ink-950">
-                      3. Pick a Clean, Untaken Name for Your SaaS
-                    </h4>
-                    <p>
-                      Once you know people want your tool, you need a simple website to share what you are building and sign up early users. This is where many founders lose days—coming up with a new, unique name around what your product actually does is hard, and even when you think of one, it is usually already taken.
-                    </p>
-                    <p>
-                      Instead of spending days brainstorming on your own, use the tool below to find an untaken, unique name around what your product does in seconds:
-                    </p>
-                  </div>
-
-                  <!-- Live Embedded Biztarting Widget Inside Middle of Blog Post -->
-                  <div id="tabletWidgetCard" class="rounded-2xl overflow-hidden">
-                    <div class="bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden select-none">
-                      <!-- Compact Widget Header -->
-                      <div class="px-5 py-3.5 border-b border-ink-100 flex items-center justify-between gap-3 bg-white">
-                        <div class="flex items-center gap-2.5 shrink-0">
-                          <span class="font-display text-lg font-extrabold tracking-tight biz-gradient-text">
-                            Biztarting
-                          </span>
-                          <span class="vp-widget-tagline text-xs text-ink-400">·</span>
-                          <span class="vp-widget-tagline text-xs font-medium text-ink-500">
-                            Unique Untaken Brand & Product Name AI
-                          </span>
-                        </div>
-                        <div class="flex items-center gap-3.5 shrink-0">
-                          <span class="pb-0.5 text-xs font-bold border-b-2 border-azure-600 text-azure-700">
-                            Brand Name
-                          </span>
-                          <span class="pb-0.5 text-xs font-medium border-b-2 border-transparent text-ink-500">
-                            Product Name
-                          </span>
-                        </div>
+                  <div id="toolsPreviewBgDesktop" class="vp-ipad-screen overflow-y-auto transition-colors duration-300" style="background-color:#f8fbff;background-image:radial-gradient(circle at 0% 0%, #eefbf4 0%, rgba(238,251,244,0) 36%),radial-gradient(circle at 100% 100%, #eefbf4 0%, rgba(238,251,244,0) 38%);">
+                    <div class="bg-white/95 backdrop-blur-md border-b border-ink-200/70 px-5 py-3 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <img id="toolsPrevLogoImgD" src="" alt="" class="hidden h-6 w-auto max-w-[110px] object-contain shrink-0">
+                        <span id="toolsPrevMonoD" class="w-6 h-6 rounded-lg bg-[#203666] text-white font-display font-extrabold text-[10px] flex items-center justify-center shrink-0">NF</span>
+                        <span id="toolsPrevNavNameD" class="font-display font-extrabold text-sm text-ink-950 tracking-tight truncate">NameForge</span>
                       </div>
-
-                      <!-- Input Form Section -->
-                      <div class="p-5 space-y-3.5">
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="text-xs font-semibold uppercase tracking-wider text-ink-800">
-                            Describe what the business does
-                          </span>
-                          <span class="text-xs text-azure-600 font-semibold">
-                            Try an example
-                          </span>
+                      <span class="text-[11px] font-semibold text-white bg-[#203666] px-3 py-1.5 rounded-xl shrink-0"><span class="text-azure-200 font-bold">★</span> 1 Day Plan</span>
+                    </div>
+                    <div class="px-5 py-6 text-center">
+                      <div class="inline-flex items-center justify-center gap-2 mb-3.5">
+                        <span id="toolsPrevHeroNameD" class="font-display text-sm font-bold text-ink-950 tracking-tight">NameForge</span>
+                        <span class="font-display text-sm font-normal biz-gradient-text tracking-tight">Biztarting</span>
+                      </div>
+                      <h4 class="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-ink-950" style="line-height: 1.3;">
+                        Unique Untaken <span class="biz-gradient-text">Brand &amp;<br>Product</span> Name AI
+                      </h4>
+                      <p class="mt-3 text-xs text-ink-600 leading-relaxed max-w-[300px] mx-auto">
+                        Suggests coined, unique names where no one has taken the name across any domain extension.
+                      </p>
+                      <p class="mt-2.5 text-[11px] font-semibold text-[#203666] tracking-tight">
+                        For founders, developers &amp; solopreneurs naming a new business or project
+                      </p>
+                      <div class="mt-5 text-left space-y-3">
+                        <div class="flex items-center gap-5 border-b border-ink-200/80 pb-2">
+                          <span class="pb-1 px-1 text-xs font-bold border-b-2 border-azure-600 text-azure-600">Brand Name</span>
+                          <span class="pb-1 px-1 text-xs font-medium border-b-2 border-transparent text-ink-500">Product Name</span>
                         </div>
-
-                        <div class="space-y-3">
+                        <div class="bg-white border border-ink-200/80 rounded-2xl p-4 space-y-3">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-800">Describe what the business does</span>
+                            <span class="text-[11px] text-azure-600 font-semibold">Try an example</span>
+                          </div>
                           <div>
-                            <div class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3.5 text-xs text-ink-400 leading-relaxed">
+                            <div class="w-full bg-ink-50/60 border border-ink-200 rounded-xl p-3 text-xs text-ink-400 leading-relaxed min-h-[68px]">
                               e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.
                             </div>
-                            <div class="mt-1.5 flex items-center justify-between text-xs">
+                            <div class="mt-2 flex items-center justify-between text-[10px]">
                               <span class="text-ink-500 font-medium">0 words (minimum 8 required)</span>
+                              <span class="text-ink-500 font-medium">1 free search remaining</span>
                             </div>
                           </div>
-
-                          <div class="w-full py-3 px-5 rounded-xl biz-gradient-btn text-white text-sm font-semibold tracking-wide shadow-xs flex items-center justify-center gap-2">
-                            <span class="text-white/90 font-bold">→</span>
-                            <span>Suggest Unique Names</span>
+                          <div class="w-full py-2.5 px-4 rounded-xl bg-azure-600 text-white text-xs font-semibold text-center">
+                            → Suggest Unique Names
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-
-                <!-- Section 4 & Footer -->
-                <div class="space-y-2 text-sm text-ink-700 leading-relaxed pt-1 pb-8">
-                  <h4 class="font-display text-lg font-bold text-ink-950">
-                    4. Launch a Simple First Version
-                  </h4>
-                  <p>
-                    With your name ready, build only the one main feature your customers care about most. Leave out extra settings and fancy add-ons for now.
-                  </p>
-                  <p>
-                    Share your link with the people you talked to earlier, help your first few customers get started, and improve the product based on what they tell you.
-                  </p>
-                  <div class="pt-4 mt-4 border-t border-ink-100 flex items-center justify-between text-xs text-ink-400">
-                    <span>Published by FounderPlaybook</span>
-                    <span>End of Article</span>
+                  <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+                    <div class="w-28 h-1 bg-ink-900/80 rounded-full"></div>
                   </div>
                 </div>
               </div>
-            </article>
-
-            <!-- iPad Home Indicator Bar -->
-            <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
-              <div class="w-28 h-1 bg-ink-900/80 rounded-full"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PHONE VIEW: Realistic iPhone Frame (Balanced Portrait Viewport) -->
-      <div class="block sm:hidden">
-        <div id="mobileDeviceWrapper" class="iphone-frame mx-auto max-w-[345px]">
-          <!-- iPhone Screen -->
-          <div class="bg-white rounded-[32px] overflow-hidden border border-ink-200 flex flex-col">
-            <!-- Dynamic Island + Status Bar -->
-            <div class="bg-white px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-ink-900 shrink-0">
-              <span>9:41</span>
-              <div class="w-20 h-4 bg-ink-950 rounded-full"></div>
-              <span>5G</span>
             </div>
 
-            <!-- Mobile Safari URL Pill -->
-            <div class="px-3 pb-2 border-b border-ink-100 shrink-0">
-              <div class="bg-ink-100 rounded-lg px-2.5 py-1 text-center text-[11px] font-mono text-ink-600 truncate">
-                🔒 founderplaybook.co/start-saas
-              </div>
-            </div>
-
-            <!-- Complete Blog Post Inside Phone Viewport (Manual Scroll Disabled) -->
-            <article id="mobileBlogScroll" class="relative bg-white h-[545px] overflow-hidden">
-              <!-- Blog Navbar -->
-              <nav class="px-4 py-2.5 border-b border-ink-100 flex items-center justify-between bg-white">
-                <span class="font-display text-sm font-extrabold text-ink-950 tracking-tight">
-                  FounderPlaybook
-                </span>
-                <div class="flex items-center gap-3 text-[11px] font-medium text-ink-600">
-                  <span>Articles</span>
-                  <span>Guides</span>
-                  <span class="text-azure-600 font-semibold">Newsletter</span>
-                </div>
-              </nav>
-
-              <div class="p-4 space-y-5">
-                <!-- Blog Top Header & Intro -->
-                <header class="space-y-1.5 border-b border-ink-100 pb-4">
-                  <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-azure-600">
-                    <span>SaaS Guide</span>
-                    <span class="text-ink-300">•</span>
-                    <span class="text-ink-500">5 Min Read</span>
+            <!-- PHONE VIEW: Realistic iPhone Frame -->
+            <div class="block sm:hidden">
+              <div class="iphone-frame mx-auto max-w-[345px]">
+                <div class="bg-white rounded-[32px] overflow-hidden border border-ink-200 flex flex-col">
+                  <div class="bg-white px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-ink-900 shrink-0">
+                    <span>9:41</span>
+                    <div class="w-20 h-4 bg-ink-950 rounded-full"></div>
+                    <span>5G</span>
                   </div>
-                  <h3 class="font-display text-lg font-extrabold text-ink-950 leading-snug">
-                    How to Start a SaaS Startup From Scratch
-                  </h3>
-                  <p class="text-xs text-ink-600 leading-relaxed">
-                    Starting a software business doesn't mean spending months coding alone in the dark. Make sure people want the product first, give it a clear name, and get a basic version into customers' hands quickly.
-                  </p>
-                </header>
-
-                <!-- Section 1 -->
-                <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed">
-                  <h4 class="font-display text-sm font-bold text-ink-950">
-                    1. Find a Real Everyday Problem
-                  </h4>
-                  <p>
-                    Don't start by thinking about fancy technology. Talk to a few people in one line of work—like store owners, recruiters, or small agencies—and ask what slows them down every week.
-                  </p>
-                </div>
-
-                <!-- Section 2 -->
-                <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed">
-                  <h4 class="font-display text-sm font-bold text-ink-950">
-                    2. Make Sure People Will Pay Before You Build
-                  </h4>
-                  <p>
-                    Write a short, clear description of what your tool will do and ask the people you spoke with if they would pay a monthly fee to use it.
-                  </p>
-                </div>
-
-                <!-- Section 3 (Middle of Blog): Biztarting Embedded Form -->
-                <div id="mobileWidgetTarget" class="space-y-2.5 pt-0.5">
-                  <div class="space-y-1 text-xs text-ink-700 leading-relaxed">
-                    <h4 class="font-display text-sm font-bold text-ink-950">
-                      3. Pick a Clean, Untaken Name for Your SaaS
-                    </h4>
-                    <p>
-                      Coming up with a new, unique name around what your product actually does is hard, and even when you think of one, it is usually already taken. Use the tool below to find an untaken, unique name around what your product does in seconds:
-                    </p>
+                  <div class="px-3 pb-2 border-b border-ink-100 shrink-0">
+                    <div id="toolsPrevUrlM" class="bg-ink-100 rounded-lg px-2.5 py-1 text-center text-[11px] font-mono text-ink-600 truncate">
+                      🔒 nameforge.co
+                    </div>
                   </div>
-
-                  <!-- Live Embedded Biztarting Widget Inside Middle of Mobile Blog -->
-                  <div id="mobileWidgetCard" class="rounded-xl overflow-hidden">
-                    <div class="bg-white border border-ink-200/90 rounded-2xl shadow-sm overflow-hidden select-none">
-                      <!-- Compact Widget Header -->
-                      <div class="px-3.5 py-2.5 border-b border-ink-100 flex items-center justify-between gap-2 bg-white">
-                        <span class="font-display text-base font-extrabold tracking-tight biz-gradient-text">
-                          Biztarting
-                        </span>
-                        <div class="flex items-center gap-3 shrink-0">
-                          <span class="pb-0.5 text-[11px] font-bold border-b-2 border-azure-600 text-azure-700">
-                            Brand Name
-                          </span>
-                          <span class="pb-0.5 text-[11px] font-medium border-b-2 border-transparent text-ink-500">
-                            Product Name
-                          </span>
-                        </div>
+                  <div id="toolsPreviewBgMobile" class="h-[545px] overflow-y-auto transition-colors duration-300" style="background-color:#f8fbff;background-image:radial-gradient(circle at 0% 0%, #eefbf4 0%, rgba(238,251,244,0) 36%),radial-gradient(circle at 100% 100%, #eefbf4 0%, rgba(238,251,244,0) 38%);">
+                    <div class="bg-white/95 backdrop-blur-md border-b border-ink-200/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <img id="toolsPrevLogoImgM" src="" alt="" class="hidden h-5 w-auto max-w-[80px] object-contain shrink-0">
+                        <span id="toolsPrevMonoM" class="w-5 h-5 rounded-md bg-[#203666] text-white font-display font-extrabold text-[9px] flex items-center justify-center shrink-0">NF</span>
+                        <span id="toolsPrevNavNameM" class="font-display font-extrabold text-xs text-ink-950 tracking-tight truncate">NameForge</span>
                       </div>
-
-                      <!-- Input Form Section -->
-                      <div class="p-3.5 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-800">
-                            Describe what the business does
-                          </span>
-                          <span class="text-[11px] text-azure-600 font-semibold shrink-0">
-                            Try an example
-                          </span>
+                      <span class="text-[10px] font-semibold text-white bg-[#203666] px-2.5 py-1 rounded-lg shrink-0"><span class="text-azure-200 font-bold">★</span> 1 Day Plan</span>
+                    </div>
+                    <div class="px-4 py-5 text-center">
+                      <div class="inline-flex items-center justify-center gap-1.5 mb-3">
+                        <span id="toolsPrevHeroNameM" class="font-display text-xs font-bold text-ink-950 tracking-tight">NameForge</span>
+                        <span class="font-display text-xs font-normal biz-gradient-text tracking-tight">Biztarting</span>
+                      </div>
+                      <h4 class="font-display text-xl font-extrabold tracking-tight text-ink-950 leading-snug">
+                        Unique Untaken <span class="biz-gradient-text">Brand &amp; Product</span> Name AI
+                      </h4>
+                      <p class="mt-2 text-[11px] text-ink-600 leading-relaxed">
+                        Suggests coined, unique names where no one has taken the name across any domain extension.
+                      </p>
+                      <p class="mt-2 text-[10px] font-semibold text-[#203666]">
+                        For founders, developers &amp; solopreneurs naming a new business or project
+                      </p>
+                      <div class="mt-4 text-left space-y-2.5">
+                        <div class="flex items-center gap-4 border-b border-ink-200/80 pb-1.5">
+                          <span class="pb-1 text-[11px] font-bold border-b-2 border-azure-600 text-azure-600">Brand Name</span>
+                          <span class="pb-1 text-[11px] font-medium text-ink-500">Product Name</span>
                         </div>
-
-                        <div class="space-y-2.5">
-                          <div>
-                            <div class="w-full bg-ink-50/70 border border-ink-200 rounded-xl p-3 text-xs text-ink-400 leading-relaxed">
-                              e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.
-                            </div>
-                            <div class="mt-1.5 flex items-center justify-between text-[11px]">
-                              <span class="text-ink-500 font-medium">0 words (minimum 8 required)</span>
-                            </div>
+                        <div class="bg-white border border-ink-200/80 rounded-2xl p-3.5 space-y-2.5">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-800">Describe what the business does</span>
+                            <span class="text-[10px] text-azure-600 font-semibold shrink-0">Try an example</span>
                           </div>
-
-                          <div class="w-full py-2.5 px-4 rounded-xl biz-gradient-btn text-white text-xs font-semibold tracking-wide shadow-xs flex items-center justify-center gap-1.5">
-                            <span class="text-white/90 font-bold">→</span>
-                            <span>Suggest Unique Names</span>
+                          <div class="bg-ink-50/60 border border-ink-200 rounded-xl p-2.5 text-[11px] text-ink-400 leading-relaxed">
+                            e.g. An ecommerce platform that finds and curates creative decor items from suppliers...
+                          </div>
+                          <div class="flex items-center justify-between text-[10px]">
+                            <span class="text-ink-500">0 words (min 8)</span>
+                            <span class="text-ink-500">1 free left</span>
+                          </div>
+                          <div class="w-full py-2.5 rounded-xl bg-azure-600 text-white text-xs font-semibold text-center">
+                            → Suggest Unique Names
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-
-                <!-- Section 4 & Footer -->
-                <div class="space-y-1.5 text-xs text-ink-700 leading-relaxed pb-8">
-                  <h4 class="font-display text-sm font-bold text-ink-950">
-                    4. Launch a Simple First Version
-                  </h4>
-                  <p>
-                    With your name ready, build only the one main feature your customers care about most. Share your link with the people you talked to earlier, help your first few customers get started, and improve the product based on what they tell you.
-                  </p>
-                  <div class="pt-3 mt-3 border-t border-ink-100 text-[11px] text-ink-400 text-center">
-                    End of Article · FounderPlaybook
+                  <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+                    <div class="w-24 h-1 bg-ink-900/80 rounded-full"></div>
                   </div>
                 </div>
               </div>
-            </article>
-
-            <!-- iPhone Home Indicator Bar -->
-            <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
-              <div class="w-24 h-1 bg-ink-900/80 rounded-full"></div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
+          <div class="segment-fade-overlay"></div>
+        </div>
+
+        <div class="pt-1 text-center">
+          <button type="button" onclick="toggleSegment('collapse-tools', this)"
+            class="text-sm font-bold text-azure-600 hover:text-azure-700 hover:underline transition">
+            View more ↓
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SEGMENT 4: YOUTUBE CHANNEL PARTNER (BUILDER + DOWNLOAD)
+           ============================================================ -->
+      <section id="seg-youtube-partner" class="vp-card bg-white border border-ink-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-ink-100">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-azure-600">Option 4</span>
+            <h2 class="font-sans text-lg sm:text-xl font-semibold text-ink-950">YouTube Channel Partner</h2>
+          </div>
+          <span class="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full shrink-0">Creator Layout</span>
+        </div>
+
+        <div id="collapse-youtube" class="segment-collapsible is-collapsed space-y-5">
+          <ol class="list-none text-sm sm:text-base space-y-2.5 text-ink-900 font-medium bg-ink-50/80 border border-ink-200/80 rounded-2xl p-4 sm:p-5">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><a href="https://biztart.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer" class="text-azure-600 font-bold underline underline-offset-4 hover:text-azure-700">Apply to become an affiliate</a> on Gumroad and copy your approved link.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Enter your Gumroad link, channel name, avatar URL &amp; light theme below.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 text-xs font-mono font-bold text-azure-700 bg-azure-50 border border-azure-200 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Click <strong>Download HTML File</strong> and link it in your video descriptions.</span>
+            </li>
+          </ol>
+
+          <div class="bg-azure-50/50 border border-azure-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="ytAffInput" class="block text-xs font-bold uppercase tracking-wider text-ink-800 mb-1.5">Approved Gumroad Link</label>
+                <input type="url" id="ytAffInput" placeholder="https://gumroad.com/a/..." class="vp-input w-full bg-white border border-ink-200 rounded-xl font-mono focus:outline-none focus:border-azure-600">
+              </div>
+              <div>
+                <label for="ytNameInput" class="block text-xs font-bold uppercase tracking-wider text-ink-800 mb-1.5">Channel Name</label>
+                <input type="text" id="ytNameInput" value="NameForge" placeholder="e.g. Ali Abdaal" class="vp-input w-full bg-white border border-ink-200 rounded-xl focus:outline-none focus:border-azure-600">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="ytLogoInput" class="block text-xs font-bold uppercase tracking-wider text-ink-800 mb-1.5">Circular Avatar / Logo URL (optional)</label>
+                <input type="url" id="ytLogoInput" placeholder="https://yt3.googleusercontent.com/..." class="vp-input w-full bg-white border border-ink-200 rounded-xl font-mono focus:outline-none focus:border-azure-600">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="space-y-1.5">
+                <span class="block text-xs font-bold uppercase tracking-wider text-ink-800">Background Light Color</span>
+                <div class="flex items-center gap-2.5" id="ytTintGroup">
+                  <button type="button" data-tint="red" onclick="setYtTint('red', this)" title="Red" class="tint-swatch is-active w-7 h-7 rounded-full border border-ink-300" style="background:#fff1f2;"></button>
+                  <button type="button" data-tint="blue" onclick="setYtTint('blue', this)" title="Blue" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#f0f7ff;"></button>
+                  <button type="button" data-tint="orange" onclick="setYtTint('orange', this)" title="Orange" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#fff7ed;"></button>
+                  <button type="button" data-tint="purple" onclick="setYtTint('purple', this)" title="Purple" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#f5f3ff;"></button>
+                  <button type="button" data-tint="green" onclick="setYtTint('green', this)" title="Green" class="tint-swatch w-7 h-7 rounded-full border border-ink-300" style="background:#ecfdf5;"></button>
+                </div>
+              </div>
+              <button type="button" onclick="downloadYtHtml()" class="vp-btn rounded-xl biz-gradient-btn text-white font-bold transition shadow-sm active:scale-95">
+                ↓ Download HTML File
+              </button>
+            </div>
+          </div>
+
+          <!-- Single Live Device Mockup (iPad on tablet/desktop, iPhone on mobile) -->
+          <div class="pt-2 space-y-3">
+            <h3 class="text-center text-xs font-bold uppercase tracking-wider text-ink-500">Live Preview</h3>
+
+            <!-- DESKTOP & TABLET VIEW: Vertical iPad Frame -->
+            <div class="hidden sm:block">
+              <div class="vp-ipad-wrap ipad-frame mx-auto">
+                <div class="flex justify-center pb-2">
+                  <span class="w-2 h-2 rounded-full bg-ink-700"></span>
+                </div>
+                <div class="bg-white rounded-[20px] overflow-hidden border border-ink-200 flex flex-col">
+                  <div class="bg-ink-100/90 border-b border-ink-200/80 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-mint-400"></span>
+                    </div>
+                    <div class="flex-1 max-w-xs mx-auto bg-white border border-ink-200/80 rounded-lg px-3 py-1 text-center text-xs font-mono text-ink-600 truncate">
+                      🔒 biztarting.xyz/creator
+                    </div>
+                    <div class="w-8"></div>
+                  </div>
+                  <div id="ytPreviewBgDesktop" class="vp-ipad-screen overflow-y-auto transition-colors duration-300" style="background-color:#fff9f9;background-image:radial-gradient(circle at 0% 0%, #fff1f2 0%, rgba(255,241,242,0) 36%),radial-gradient(circle at 100% 100%, #fff1f2 0%, rgba(255,241,242,0) 38%);">
+                    <div class="px-5 pt-3 flex justify-end">
+                      <span class="text-[11px] font-semibold text-white bg-[#203666] px-3 py-1.5 rounded-xl shadow-sm"><span class="text-azure-200 font-bold">★</span> 1 Day Plan</span>
+                    </div>
+                    <div class="px-5 pt-3 pb-6 text-center">
+                      <div class="inline-flex items-center justify-center gap-3.5 mb-4">
+                        <img id="ytPrevAvatarD" src="" alt="" class="hidden w-14 h-14 rounded-full object-cover border border-ink-200/80 shadow-xs shrink-0">
+                        <span id="ytPrevMonoD" class="w-14 h-14 rounded-full bg-[#203666] text-white font-display font-extrabold text-lg flex items-center justify-center shadow-xs shrink-0">NF</span>
+                        <span aria-hidden="true" class="w-px h-8 bg-ink-300/90 shrink-0"></span>
+                        <span class="font-display text-2xl font-normal biz-gradient-text tracking-tight">Biztarting</span>
+                      </div>
+                      <h4 class="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-ink-950" style="line-height: 1.3;">
+                        Unique Untaken <span class="biz-gradient-text">Brand &amp;<br>Product</span> Name AI
+                      </h4>
+                      <p class="mt-3 text-xs text-ink-600 leading-relaxed max-w-[300px] mx-auto">
+                        Suggests coined, unique names where no one has taken the name across any domain extension.
+                      </p>
+                      <p class="mt-2.5 text-[11px] font-semibold text-[#203666] tracking-tight">
+                        For founders, developers &amp; solopreneurs naming a new business or project
+                      </p>
+                      <div class="mt-5 text-left space-y-3">
+                        <div class="flex items-center gap-5 border-b border-ink-200/80 pb-2">
+                          <span class="pb-1 px-1 text-xs font-bold border-b-2 border-azure-600 text-azure-600">Brand Name</span>
+                          <span class="pb-1 px-1 text-xs font-medium border-b-2 border-transparent text-ink-500">Product Name</span>
+                        </div>
+                        <div class="bg-white border border-ink-200/80 rounded-2xl p-4 space-y-3">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-800">Describe what the business does</span>
+                            <span class="text-[11px] text-azure-600 font-semibold">Try an example</span>
+                          </div>
+                          <div>
+                            <div class="w-full bg-ink-50/60 border border-ink-200 rounded-xl p-3 text-xs text-ink-400 leading-relaxed min-h-[68px]">
+                              e.g. An ecommerce platform that finds and curates creative decor items from suppliers and lists them on the site for customers to buy.
+                            </div>
+                            <div class="mt-2 flex items-center justify-between text-[10px]">
+                              <span class="text-ink-500 font-medium">0 words (minimum 8 required)</span>
+                              <span class="text-ink-500 font-medium">1 free search remaining</span>
+                            </div>
+                          </div>
+                          <div class="w-full py-2.5 px-4 rounded-xl bg-azure-600 text-white text-xs font-semibold text-center">
+                            → Suggest Unique Names
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+                    <div class="w-28 h-1 bg-ink-900/80 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PHONE VIEW: Realistic iPhone Frame -->
+            <div class="block sm:hidden">
+              <div class="iphone-frame mx-auto max-w-[345px]">
+                <div class="bg-white rounded-[32px] overflow-hidden border border-ink-200 flex flex-col">
+                  <div class="bg-white px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-ink-900 shrink-0">
+                    <span>9:41</span>
+                    <div class="w-20 h-4 bg-ink-950 rounded-full"></div>
+                    <span>5G</span>
+                  </div>
+                  <div class="px-3 pb-2 border-b border-ink-100 shrink-0">
+                    <div class="bg-ink-100 rounded-lg px-2.5 py-1 text-center text-[11px] font-mono text-ink-600 truncate">
+                      🔒 biztarting.xyz/creator
+                    </div>
+                  </div>
+                  <div id="ytPreviewBgMobile" class="h-[545px] overflow-y-auto transition-colors duration-300" style="background-color:#fff9f9;background-image:radial-gradient(circle at 0% 0%, #fff1f2 0%, rgba(255,241,242,0) 36%),radial-gradient(circle at 100% 100%, #fff1f2 0%, rgba(255,241,242,0) 38%);">
+                    <div class="px-4 pt-3 flex justify-end">
+                      <span class="text-[10px] font-semibold text-white bg-[#203666] px-2.5 py-1 rounded-lg shadow-sm"><span class="text-azure-200 font-bold">★</span> 1 Day Plan</span>
+                    </div>
+                    <div class="px-4 pt-3 pb-5 text-center">
+                      <div class="inline-flex items-center justify-center gap-3 mb-3.5">
+                        <img id="ytPrevAvatarM" src="" alt="" class="hidden w-12 h-12 rounded-full object-cover border border-ink-200/80 shadow-xs shrink-0">
+                        <span id="ytPrevMonoM" class="w-12 h-12 rounded-full bg-[#203666] text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs shrink-0">NF</span>
+                        <span aria-hidden="true" class="w-px h-7 bg-ink-300/90 shrink-0"></span>
+                        <span class="font-display text-xl font-normal biz-gradient-text tracking-tight">Biztarting</span>
+                      </div>
+                      <h4 class="font-display text-xl font-extrabold tracking-tight text-ink-950 leading-snug">
+                        Unique Untaken <span class="biz-gradient-text">Brand &amp; Product</span> Name AI
+                      </h4>
+                      <p class="mt-2 text-[11px] text-ink-600 leading-relaxed">
+                        Suggests coined, unique names where no one has taken the name across any domain extension.
+                      </p>
+                      <p class="mt-2 text-[10px] font-semibold text-[#203666]">
+                        For founders, developers &amp; solopreneurs naming a new business or project
+                      </p>
+                      <div class="mt-4 text-left space-y-2.5">
+                        <div class="flex items-center gap-4 border-b border-ink-200/80 pb-1.5">
+                          <span class="pb-1 text-[11px] font-bold border-b-2 border-azure-600 text-azure-600">Brand Name</span>
+                          <span class="pb-1 text-[11px] font-medium text-ink-500">Product Name</span>
+                        </div>
+                        <div class="bg-white border border-ink-200/80 rounded-2xl p-3.5 space-y-2.5">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-800">Describe what the business does</span>
+                            <span class="text-[10px] text-azure-600 font-semibold shrink-0">Try an example</span>
+                          </div>
+                          <div class="bg-ink-50/60 border border-ink-200 rounded-xl p-2.5 text-[11px] text-ink-400 leading-relaxed">
+                            e.g. An ecommerce platform that finds and curates creative decor items from suppliers...
+                          </div>
+                          <div class="flex items-center justify-between text-[10px]">
+                            <span class="text-ink-500">0 words (min 8)</span>
+                            <span class="text-ink-500">1 free left</span>
+                          </div>
+                          <div class="w-full py-2.5 rounded-xl bg-azure-600 text-white text-xs font-semibold text-center">
+                            → Suggest Unique Names
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="py-2 flex justify-center bg-white border-t border-ink-100/70 shrink-0">
+                    <div class="w-24 h-1 bg-ink-900/80 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="segment-fade-overlay"></div>
+        </div>
+
+        <div class="pt-1 text-center">
+          <button type="button" onclick="toggleSegment('collapse-youtube', this)"
+            class="text-sm font-bold text-azure-600 hover:text-azure-700 hover:underline transition">
+            View more ↓
+          </button>
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <!-- Footer -->
@@ -654,9 +954,7 @@
         <a href="contact.html" class="hover:text-ink-900 transition">Contact</a>
         <a href="partnership.html" class="font-bold biz-gradient-text hover:opacity-80 transition">Partners (50%)</a>
       </div>
-      <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-end">
-        <span>Biztarting © 2026. All rights reserved.</span>
-      </div>
+      <div><span>Biztarting © 2026. All rights reserved.</span></div>
     </div>
   </footer>
 
@@ -664,56 +962,112 @@
   <div id="toast"
     class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-ink-950 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 border border-ink-800">
     <span class="w-2 h-2 rounded-full bg-mint-500"></span>
-    <span id="toastMessage">Embed code copied</span>
+    <span id="toastMessage">Copied</span>
   </div>
 
   <script>
     const EMBED_BASE_URL = "https://biztarting.xyz/embed.html";
+    let toolsTint = "blue";
+    let ytTint = "red";
+
+    const OFF_WHITE_GRADIENTS = {
+      blue:   { base: "#f8fbff", glow: "#eefbf4", rgba: "238, 251, 244" },
+      red:    { base: "#fff9f9", glow: "#fff1f2", rgba: "255, 241, 242" },
+      orange: { base: "#fffaf5", glow: "#fff2e6", rgba: "255, 242, 230" },
+      purple: { base: "#faf8ff", glow: "#f3eeff", rgba: "243, 238, 255" },
+      green:  { base: "#f6fcf9", glow: "#e9f9f0", rgba: "233, 249, 240" }
+    };
+
+    function applyMockupGradient(el, tintKey) {
+      if (!el) return;
+      const preset = OFF_WHITE_GRADIENTS[tintKey] || OFF_WHITE_GRADIENTS.blue;
+      el.style.backgroundColor = preset.base;
+      el.style.backgroundImage =
+        `radial-gradient(circle at 0% 0%, ${preset.glow} 0%, rgba(${preset.rgba}, 0) 36%), ` +
+        `radial-gradient(circle at 100% 100%, ${preset.glow} 0%, rgba(${preset.rgba}, 0) 38%)`;
+    }
+
+    function getInitials(name) {
+      const clean = (name || "NF").trim();
+      const parts = clean.split(/\s+/);
+      return parts.length > 1
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : clean.slice(0, 2).toUpperCase();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMessage = document.getElementById("toastMessage");
+      if (!toast || !toastMessage) return;
+      toastMessage.textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2200);
+    }
+
+    window.toggleSegment = function (id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const collapsed = el.classList.contains("is-collapsed");
+      el.classList.toggle("is-collapsed", !collapsed);
+      el.classList.toggle("is-expanded", collapsed);
+      btn.textContent = collapsed ? "Show less ↑" : "View more ↓";
+    };
+
+    // --- URL PARAMETER REORDERING (?type=...) ---
+    function applyTypeParamOrdering() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const type = (params.get("type") || "").trim().toLowerCase();
+        const container = document.getElementById("segmentsContainer");
+        const target = document.getElementById(`seg-${type}`);
+        if (container && target) {
+          container.prepend(target);
+          const collapsible = target.querySelector(".segment-collapsible");
+          const btn = target.querySelector("button[onclick^='toggleSegment']");
+          if (collapsible && collapsible.classList.contains("is-collapsed")) {
+            collapsible.classList.remove("is-collapsed");
+            collapsible.classList.add("is-expanded");
+            if (btn) btn.textContent = "Show less ↑";
+          }
+        }
+      } catch (e) { }
+    }
+
+    // --- SEGMENT 2: BLOG EMBED ---
     const affInput = document.getElementById("affInput");
     const affStatusHint = document.getElementById("affStatusHint");
     const embedCodeOutput = document.getElementById("embedCodeOutput");
 
     function isValidGumroadUrl(raw) {
-      if (!raw) return false;
       try {
-        const parsed = new URL(raw.trim());
-        const host = parsed.hostname.toLowerCase();
-        return (
-          parsed.protocol === "https:" &&
-          (host === "gumroad.com" || host.endsWith(".gumroad.com"))
-        );
-      } catch (e) {
+        const u = new URL(raw.trim());
+        return u.protocol === "https:" && (u.hostname === "gumroad.com" || u.hostname.endsWith(".gumroad.com"));
+      } catch {
         return false;
       }
     }
 
-    function buildSnippet(affUrl) {
-      const srcUrl = affUrl
-        ? `${EMBED_BASE_URL}?aff=${encodeURIComponent(affUrl)}`
+    function updateBlogGenerator() {
+      const raw = affInput.value.trim();
+      const src = isValidGumroadUrl(raw)
+        ? `${EMBED_BASE_URL}?aff=${encodeURIComponent(raw)}`
         : EMBED_BASE_URL;
 
-      return `<iframe id="biztarting-widget" src="${srcUrl}" title="Biztarting Brand & Product Name AI" style="width:100%;max-width:720px;min-height:360px;border:0;border-radius:16px;overflow:hidden;" loading="lazy"></iframe>
-<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="biztarting-embed-resize"&&e.data.height){var f=document.getElementById("biztarting-widget");if(f)f.style.height=e.data.height+"px";}});<\/script>`;
-    }
-
-    function updateGenerator() {
-      const raw = affInput.value.trim();
+      embedCodeOutput.value = `<iframe id="biztarting-widget" src="${src}" title="Biztarting Brand & Product Name AI" style="width:100%;max-width:720px;min-height:360px;border:0;border-radius:16px;overflow:hidden;" loading="lazy"></iframe>\n<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="biztarting-embed-resize"&&e.data.height){var f=document.getElementById("biztarting-widget");if(f)f.style.height=e.data.height+"px";}});<\/script>`;
 
       if (!raw) {
-        affStatusHint.innerHTML = `Paste your <code class="font-mono text-azure-900 bg-white border border-azure-200 px-1.5 py-0.5 rounded font-semibold">gumroad.com/a/...</code> link to attach tracking automatically.`;
-        affStatusHint.className = "vp-hint text-ink-700 leading-relaxed";
-        embedCodeOutput.value = buildSnippet("");
-        return;
-      }
-
-      if (isValidGumroadUrl(raw)) {
-        affStatusHint.textContent = "✓ Valid Gumroad affiliate link attached to your embed snippet.";
-        affStatusHint.className = "vp-hint text-mint-700 font-semibold leading-relaxed";
-        embedCodeOutput.value = buildSnippet(raw);
+        affStatusHint.innerHTML = 'Paste your <code class="font-mono text-azure-900 bg-white border border-azure-200 px-1.5 py-0.5 rounded font-semibold">gumroad.com/a/...</code> link to attach tracking automatically.';
+        affStatusHint.className = "text-xs text-ink-700 leading-relaxed";
+      } else if (isValidGumroadUrl(raw)) {
+        affStatusHint.textContent = "✓ Valid Gumroad affiliate link attached.";
+        affStatusHint.className = "text-xs text-mint-700 font-semibold";
       } else {
-        affStatusHint.textContent = "Please enter a valid https://gumroad.com/... affiliate URL.";
-        affStatusHint.className = "vp-hint text-rose-600 font-semibold leading-relaxed";
-        embedCodeOutput.value = buildSnippet("");
+        affStatusHint.textContent = "Please enter a valid https://gumroad.com/... URL.";
+        affStatusHint.className = "text-xs text-rose-600 font-semibold";
       }
     }
 
@@ -721,18 +1075,11 @@
       embedCodeOutput.select();
       try {
         document.execCommand("copy");
-        const toast = document.getElementById("toast");
-        document.getElementById("toastMessage").textContent = "Embed snippet copied to clipboard";
-        toast.classList.remove("translate-y-20", "opacity-0");
-        toast.classList.add("translate-y-0", "opacity-100");
-        setTimeout(() => {
-          toast.classList.remove("translate-y-0", "opacity-100");
-          toast.classList.add("translate-y-20", "opacity-0");
-        }, 2200);
-      } catch (e) {}
+        showToast("Embed snippet copied");
+      } catch { }
     };
 
-    // One-time smooth scroll animation to center the embedded Biztarting form when >=30% of device enters viewport
+    // One-time smooth scroll animation to center the embedded Biztarting form when device enters viewport
     function setupOneTimeDeviceScroll(deviceWrapperId, scrollContainerId, targetElementId) {
       const deviceEl = document.getElementById(deviceWrapperId);
       const scrollContainer = document.getElementById(scrollContainerId);
@@ -793,11 +1140,127 @@
       observer.observe(deviceEl);
     }
 
+    // --- SEGMENT 3: TOOLS WEBSITE PARTNER ---
+    const toolsAffInput = document.getElementById("toolsAffInput");
+    const toolsNameInput = document.getElementById("toolsNameInput");
+    const toolsLogoInput = document.getElementById("toolsLogoInput");
+    const toolsHomeInput = document.getElementById("toolsHomeInput");
+
+    window.setToolsTint = function (tint, btn) {
+      toolsTint = tint;
+      document.querySelectorAll("#toolsTintGroup .tint-swatch").forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      updateToolsPreview();
+    };
+
+    function updateToolsPreview() {
+      const name = toolsNameInput.value.trim() || "NameForge";
+      const logo = toolsLogoInput.value.trim();
+      const home = toolsHomeInput.value.trim() || "https://nameforge.co";
+      const mono = getInitials(name);
+
+      ["D", "M"].forEach(s => {
+        document.getElementById(`toolsPrevNavName${s}`).textContent = name;
+        document.getElementById(`toolsPrevHeroName${s}`).textContent = name;
+        const badge = document.getElementById(`toolsPrevMono${s}`);
+        const img = document.getElementById(`toolsPrevLogoImg${s}`);
+        badge.textContent = mono;
+        if (logo) {
+          img.src = logo;
+          img.onload = () => { img.classList.remove("hidden"); badge.classList.add("hidden"); };
+          img.onerror = () => { img.classList.add("hidden"); badge.classList.remove("hidden"); };
+        } else {
+          img.classList.add("hidden");
+          badge.classList.remove("hidden");
+        }
+      });
+
+      applyMockupGradient(document.getElementById("toolsPreviewBgDesktop"), toolsTint);
+      applyMockupGradient(document.getElementById("toolsPreviewBgMobile"), toolsTint);
+      const host = home.replace(/^https?:\/\//, "").replace(/\/$/, "") || "nameforge.co";
+      const urlD = document.getElementById("toolsPrevUrlD");
+      const urlM = document.getElementById("toolsPrevUrlM");
+      if (urlD) urlD.textContent = `🔒 ${host}/name-finder`;
+      if (urlM) urlM.textContent = `🔒 ${host}`;
+    }
+
+    [toolsNameInput, toolsLogoInput, toolsHomeInput].forEach(el => el.addEventListener("input", updateToolsPreview));
+
+    window.downloadToolsHtml = function () {
+      const aff = toolsAffInput.value.trim() || "https://biztart.gumroad.com/l/biztarting-1-day-plan";
+      const name = toolsNameInput.value.trim() || "NameForge";
+      const logo = toolsLogoInput.value.trim();
+      const home = toolsHomeInput.value.trim() || "/";
+      const bg = (OFF_WHITE_GRADIENTS[toolsTint] || OFF_WHITE_GRADIENTS.blue).base;
+      const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${name} — Unique Untaken Brand & Product Name AI</title><style>body,html{margin:0;padding:0;height:100%;background:${bg};}</style></head><body><iframe src="https://biztarting.xyz/blue.html?partner=${encodeURIComponent(name)}&logo=${encodeURIComponent(logo)}&home=${encodeURIComponent(home)}&aff=${encodeURIComponent(aff)}&tint=${encodeURIComponent(toolsTint)}" style="width:100%;height:100vh;border:0;" title="${name} Name Finder"></iframe></body></html>`;
+      triggerDownload(html, `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-name-finder.html`);
+    };
+
+    // --- SEGMENT 4: YOUTUBE CHANNEL PARTNER ---
+    const ytAffInput = document.getElementById("ytAffInput");
+    const ytNameInput = document.getElementById("ytNameInput");
+    const ytLogoInput = document.getElementById("ytLogoInput");
+
+    window.setYtTint = function (tint, btn) {
+      ytTint = tint;
+      document.querySelectorAll("#ytTintGroup .tint-swatch").forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      updateYtPreview();
+    };
+
+    function updateYtPreview() {
+      const name = ytNameInput.value.trim() || "NameForge";
+      const logo = ytLogoInput.value.trim();
+      const mono = getInitials(name);
+
+      ["D", "M"].forEach(s => {
+        const badge = document.getElementById(`ytPrevMono${s}`);
+        const img = document.getElementById(`ytPrevAvatar${s}`);
+        badge.textContent = mono;
+        if (logo) {
+          img.src = logo;
+          img.onload = () => { img.classList.remove("hidden"); badge.classList.add("hidden"); };
+          img.onerror = () => { img.classList.add("hidden"); badge.classList.remove("hidden"); };
+        } else {
+          img.classList.add("hidden");
+          badge.classList.remove("hidden");
+        }
+      });
+
+      applyMockupGradient(document.getElementById("ytPreviewBgDesktop"), ytTint);
+      applyMockupGradient(document.getElementById("ytPreviewBgMobile"), ytTint);
+    }
+
+    [ytNameInput, ytLogoInput].forEach(el => el.addEventListener("input", updateYtPreview));
+
+    window.downloadYtHtml = function () {
+      const aff = ytAffInput.value.trim() || "https://biztart.gumroad.com/l/biztarting-1-day-plan";
+      const name = ytNameInput.value.trim() || "NameForge";
+      const logo = ytLogoInput.value.trim();
+      const bg = (OFF_WHITE_GRADIENTS[ytTint] || OFF_WHITE_GRADIENTS.red).base;
+      const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${name} — Unique Untaken Brand & Product Name AI</title><style>body,html{margin:0;padding:0;height:100%;background:${bg};}</style></head><body><iframe src="https://biztarting.xyz/youtuber.html?partner=${encodeURIComponent(name)}&logo=${encodeURIComponent(logo)}&aff=${encodeURIComponent(aff)}&tint=${encodeURIComponent(ytTint)}" style="width:100%;height:100vh;border:0;" title="${name} Name Finder"></iframe></body></html>`;
+      triggerDownload(html, `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-creator-name-finder.html`);
+    };
+
+    function triggerDownload(content, filename) {
+      const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    // Init
+    applyTypeParamOrdering();
+    affInput.addEventListener("input", updateBlogGenerator);
+    updateBlogGenerator();
     setupOneTimeDeviceScroll("tabletDeviceWrapper", "tabletBlogScroll", "tabletWidgetCard");
     setupOneTimeDeviceScroll("mobileDeviceWrapper", "mobileBlogScroll", "mobileWidgetCard");
-
-    affInput.addEventListener("input", updateGenerator);
-    updateGenerator();
   </script>
 </body>
 
