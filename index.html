@@ -889,7 +889,7 @@
           modalPriceSummary.classList.add("hidden");
           modalPriceSummary.innerHTML = "";
         } else {
-          modalPriceSummary.innerHTML = `For <span class="text-azure-600">${PASS_PRICE_TEXT}</span> one-time payment, get up to 100 more unique names.`;
+          modalPriceSummary.innerHTML = `For ${PASS_PRICE_TEXT} one-time payment, get up to 100 more unique names.`;
           modalPriceSummary.classList.remove("hidden");
         }
       }
@@ -1399,7 +1399,7 @@
       const buySectionHtml = `
         <div class="space-y-4">
           <p class="text-base font-bold text-ink-950 leading-snug text-center">
-            For <span class="text-azure-600">${PASS_PRICE_TEXT}</span> one-time payment, get up to 100 more unique names.
+            For ${PASS_PRICE_TEXT} one-time payment, get up to 100 more unique names.
           </p>
 
           <a href="${GUMROAD_CHECKOUT_URL}" target="_blank" rel="noopener"
@@ -1438,7 +1438,7 @@
             <div class="w-full max-w-md mx-auto space-y-5">
               ${noticeHtml}
               <h3 class="text-lg sm:text-xl font-bold text-ink-950 leading-snug text-center">
-                Get up to 100 more unique, untaken names nobody has thought of or taken yet.
+                Get up to 100 more unique, untaken names nobody has thought of &amp; taken yet.
               </h3>
               ${getComparisonTableHtml()}
               ${getFreeCouponCardHtml()}
@@ -1448,7 +1448,6 @@
         </div>
       `;
       container.classList.remove('hidden');
-      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     window.verifyInlineLicense = function (turnId) {
