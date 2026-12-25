@@ -527,6 +527,7 @@
       <div
         class="sticky top-0 z-20 bg-white px-6 sm:px-8 pt-6 sm:pt-7 pb-4 border-b border-ink-100/80 flex items-start justify-between">
         <div class="pr-4">
+          <div class="text-xs sm:text-sm font-bold biz-gradient-text mb-0.5">Just Last Step -</div>
           <h3 class="font-display text-2xl font-bold text-ink-950 tracking-tight">Groq AI API Key</h3>
           <p id="settingsModalSubtitle" class="text-xs sm:text-sm text-ink-600 mt-1 leading-relaxed">
             Paste your free Groq key to generate hundreds of unique, untaken names quickly.
@@ -1732,7 +1733,7 @@
       if (schedule.isActive) {
         if (!userKey || !userKey.startsWith("gsk_")) {
           showErrorAlert("Pro mode requires your free Groq API key.");
-          settingsModalSubtitle.textContent = "Please enter your free Groq API key to run unlimited Pro searches.";
+          settingsModalSubtitle.textContent = "Please enter your free Groq API key to run Pro searches.";
           openModal('settingsModal');
           return;
         }
