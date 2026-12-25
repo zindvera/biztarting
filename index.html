@@ -1434,9 +1434,12 @@
       container.innerHTML = `
         <div class="relative">
           ${teaserHtml}
-          <div class="relative z-10 bg-white border border-ink-200/90 rounded-3xl p-5 sm:p-7 shadow-sm">
+          <div class="relative z-10 bg-white border border-ink-200/90 -mx-4 rounded-none border-x-0 px-4 py-6 sm:mx-0 sm:rounded-3xl sm:border-x sm:p-7 shadow-sm">
             <div class="w-full max-w-md mx-auto space-y-5">
               ${noticeHtml}
+              <h3 class="text-lg sm:text-xl font-bold text-ink-950 leading-snug text-center">
+                Get up to 100 more unique, untaken names nobody has thought of or taken yet.
+              </h3>
               ${getComparisonTableHtml()}
               ${getFreeCouponCardHtml()}
               ${actionFlowHtml}
