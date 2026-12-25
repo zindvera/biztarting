@@ -15,6 +15,57 @@
   <meta name="theme-color" content="#f8fbff">
 
   <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: {
+              950: '#0a111f',
+              900: '#111827',
+              800: '#1f2937',
+              700: '#374151',
+              600: '#4b5563',
+              500: '#6b7280',
+              400: '#9ca3af',
+              300: '#d1d5db',
+              200: '#e2e8f0',
+              100: '#f1f5f9',
+              50: '#f8fafc'
+            },
+            midnight: {
+              900: '#152547',
+              800: '#203666'
+            },
+            azure: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <link rel="canonical" href="https://biztarting.xyz/">
   <meta property="og:site_name" content="Biztarting">
   <script type="application/ld+json">
@@ -25,7 +76,6 @@
     "url": "https://biztarting.xyz/"
   }
   </script>
-
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +400,7 @@
   <div id="upgradeModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 modal-backdrop">
     <div
       class="bg-white border border-ink-200/90 rounded-3xl max-w-md w-full shadow-2xl relative max-h-[94vh] flex flex-col overflow-hidden">
-      <!-- Sticky Top Bar: Only Unlock Biztarting + Close Button -->
+      <!-- Sticky Top Bar -->
       <div
         class="px-6 sm:px-8 pt-6 sm:pt-7 pb-4 border-b border-ink-100 flex items-center justify-between gap-4 shrink-0 bg-white">
         <h3 id="upgradeModalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
@@ -364,16 +414,16 @@
 
       <!-- Single Scrollable Body Below Header -->
       <div class="px-6 sm:px-8 py-5 overflow-y-auto no-scrollbar space-y-5">
+        <!-- Layer 1 Free Offer Card (Top-most, visible only for redirectFrom=pinterest|youtube|instagram) -->
+        <div id="modalFreeCouponCard" class="hidden"></div>
+
         <div class="space-y-3">
           <!-- Top Limit / Expiration Notice Pill (Light Red) -->
           <div id="upgradeModalNotice"
             class="hidden px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
           </div>
 
-          <p id="upgradeModalSubtitle" class="text-base sm:text-lg font-bold text-ink-900 leading-snug">
-            Get <span class="text-azure-600">24-hour access</span> to generate hundreds of unique, untaken names and
-            choose the best one.
-          </p>
+          <p id="upgradeModalSubtitle" class="text-base sm:text-lg font-bold text-ink-900 leading-snug text-center"></p>
 
           <!-- 2-Column Pass Dates Strip (Active Pass Only) -->
           <div id="proPlanDatesBox"
@@ -389,19 +439,33 @@
           </div>
         </div>
 
-        <!-- License Input Section (Top) -->
-        <div class="space-y-2 !my-7">
+        <!-- One-time 3-Row Comparison Table (hidden after first successful license activation) -->
+        <div id="modalComparisonContainer"></div>
+
+        <!-- Price/Value Summary directly above Buy Button -->
+        <p id="modalPriceSummary" class="text-sm sm:text-base font-bold text-ink-950 leading-snug text-center"></p>
+
+        <!-- Primary Buy Button -->
+        <a id="gumroadCheckoutLink" href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank"
+          rel="noopener"
+          class="w-full py-3.5 px-5 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-sm sm:text-base font-bold transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
+          <span id="modalBuyBtnText">Buy $9 License Code</span>
+          <span>→</span>
+        </a>
+
+        <!-- License Input Section (Light Bluish Input Field) -->
+        <div class="space-y-2 pt-1">
           <label for="licenseInput" class="block text-xs font-bold uppercase tracking-wider text-ink-700">
-            Already Have a License Code?
+            Already have a license code?
           </label>
           <div class="flex gap-2.5 items-center">
             <div class="relative flex-grow flex items-center">
-              <input type="text" id="licenseInput" name="biz_access_code" placeholder="Paste your license key"
+              <input type="text" id="licenseInput" name="biz_access_code" placeholder="Paste your license code"
                 autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"
                 data-1p-ignore="true" data-bwignore="true"
-                class="masked-key-input w-full bg-ink-50 border border-ink-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
+                class="masked-key-input w-full bg-azure-50 border border-azure-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-azure-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
               <button type="button" id="toggleLicenseBtn" onclick="toggleLicenseVisibility()"
-                class="absolute right-3.5 p-1 text-ink-400 hover:text-ink-700 transition flex items-center justify-center"
+                class="absolute right-3.5 p-1 text-azure-500 hover:text-azure-700 transition flex items-center justify-center"
                 title="Show/Hide License Key">
                 <svg id="eyeIconShow" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -423,45 +487,6 @@
             </button>
           </div>
           <p id="licenseFeedback" class="text-xs mt-2 hidden"></p>
-        </div>
-
-        <!-- Single-Line Horizontal Divider -->
-        <div class="relative flex items-center justify-center">
-          <div class="border-t border-ink-200 flex-grow"></div>
-          <span class="px-3.5 text-[11px] text-ink-500 font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
-            Get License Code
-          </span>
-          <div class="border-t border-ink-200 flex-grow"></div>
-        </div>
-
-        <!-- Layer 1 Free Coupon Alert (Visible only for redirectFrom=pinterest|youtube|instagram) -->
-        <div id="modalFreeCouponCard"
-          class="hidden px-4 py-3.5 rounded-xl bg-azure-50 border border-azure-200 text-sm sm:text-base text-ink-800 text-center"
-          style="line-height: 1.9;">
-          Get <strong>100% free access</strong> to the 1-Day Plan — contact us on
-          <a href="https://facebook.com/biztarting" target="_blank" rel="noopener noreferrer"
-            class="font-semibold underline underline-offset-2 hover:opacity-80 transition"
-            style="color: #1877F2;">Facebook</a>
-          or
-          <a href="https://instagram.com/biztarting" target="_blank" rel="noopener noreferrer"
-            class="font-semibold underline underline-offset-2 hover:opacity-80 transition"
-            style="color: #E1306C;">Instagram</a>
-          with <strong class="text-ink-950">"Need Coupon"</strong> message.
-        </div>
-
-        <!-- Minimalist 1-Day Pass Card (Below) -->
-        <div class="p-5 sm:p-6 rounded-2xl border-2 border-azure-600/85 bg-azure-50/35 text-center space-y-4">
-          <div class="space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wider text-azure-700">1-Day Pass</div>
-            <div class="font-display text-4xl sm:text-5xl font-extrabold text-ink-950 font-mono tracking-tight">$9</div>
-          </div>
-
-          <a id="gumroadCheckoutLink" href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank"
-            rel="noopener"
-            class="w-full py-3.5 px-5 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-sm sm:text-base font-bold transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
-            <span>Get License Code</span>
-            <span>→</span>
-          </a>
         </div>
       </div>
     </div>
@@ -554,7 +579,14 @@
   </div>
 
   <script>
+    // =========================================================================
+    // SINGLE PRICE VARIABLE — Change this one number to update price everywhere
+    // =========================================================================
+    const PASS_PRICE_USD = 9;
+    const PASS_PRICE_TEXT = `$${PASS_PRICE_USD}`;
+
     const BACKEND_URL = "https://biztarting-ai.biztarting.workers.dev";
+    const GUMROAD_CHECKOUT_URL = "https://biztart.gumroad.com/l/biztarting-1-day-plan";
 
     const ALL_EXTENSIONS = [
       'com', 'net', 'org', 'io', 'co', 'ai',
@@ -562,7 +594,7 @@
       'online', 'site', 'tech'
     ];
 
-    const MAX_FREE_NAMES = 3;
+    const MAX_FREE_NAMES = 2; // 2 clear free names + 1 blurred 3rd teaser card (3 total)
     const MAX_PRO_NAMES = 5;
     const MAX_SEARCH_LOOPS = 10;
     const MIN_WORD_COUNT = 8;
@@ -583,6 +615,7 @@
     const LS_SEEN_EXAMPLE_PRODUCT = "biztarting_seen_example_product";
     const LS_SEEN_UNTAKEN_TOOLTIP = "biztarting_seen_untaken_tooltip";
     const LS_SEEN_LOADMORE_TOOLTIP = "biztarting_seen_loadmore_tooltip";
+    const LS_SEEN_COMPARISON = "biztarting_seen_comparison";
     const LS_HANDOFF_PAYLOAD = "biztarting_handoff";
 
     let isPassActive = false;
@@ -600,6 +633,9 @@
     const upgradeModalNotice = document.getElementById('upgradeModalNotice');
     const upgradeModalSubtitle = document.getElementById('upgradeModalSubtitle');
     const modalFreeCouponCard = document.getElementById('modalFreeCouponCard');
+    const modalComparisonContainer = document.getElementById('modalComparisonContainer');
+    const modalPriceSummary = document.getElementById('modalPriceSummary');
+    const modalBuyBtnText = document.getElementById('modalBuyBtnText');
     const proPlanDatesBox = document.getElementById('proPlanDatesBox');
     const planStartValue = document.getElementById('planStartValue');
     const planExpiryValue = document.getElementById('planExpiryValue');
@@ -628,6 +664,20 @@
       localStorage.removeItem("biztarting_license_timestamp");
     } catch (e) { }
 
+    function hasSeenComparison() {
+      try {
+        return localStorage.getItem(LS_SEEN_COMPARISON) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markComparisonSeen() {
+      try {
+        localStorage.setItem(LS_SEEN_COMPARISON, "true");
+      } catch (e) { }
+    }
+
     function captureRedirectFromSource() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -642,30 +692,97 @@
       } catch (e) { }
     }
 
-
+    /**
+     * Reusable Free Offer alert card (light off-white green) shown only for
+     * Layer 1 social sources (pinterest, youtube, instagram) when pass is inactive.
+     */
     function getFreeCouponCardHtml() {
       if (!showFreeCouponOffer || isPassActive) return "";
       return `
-        <div class="px-4 py-3.5 rounded-xl bg-azure-50 border border-azure-200 text-sm sm:text-base text-ink-800 text-center"
-          style="line-height: 1.75;">
-          Get <strong>100% free access</strong> to the 1-Day Plan — contact us on
-          <a href="https://www.facebook.com/biztarting/" target="_blank" rel="noopener noreferrer"
-            class="font-semibold underline underline-offset-2 hover:opacity-80 transition" style="color: #1877F2;">Facebook</a>
-          or
-          <a href="https://www.instagram.com/biztarting/" target="_blank" rel="noopener noreferrer"
-            class="font-semibold underline underline-offset-2 hover:opacity-80 transition" style="color: #E1306C;">Instagram</a>
-          with <strong class="text-ink-950">"Need Coupon"</strong> message.
+        <div class="relative p-4 sm:p-5 rounded-2xl bg-mint-50/70 border border-mint-200 space-y-3 text-left">
+          <span class="absolute top-3.5 right-3.5 px-2.5 py-0.5 rounded-full bg-mint-600 text-white text-[10px] font-bold uppercase tracking-wider">
+            FREE OFFER
+          </span>
+
+          <div class="flex items-baseline gap-2.5 pr-24">
+            <span class="font-mono text-2xl sm:text-3xl font-semibold text-ink-400 line-through">${PASS_PRICE_TEXT}</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold text-mint-700 tracking-tight">FREE</span>
+          </div>
+
+          <p class="text-base sm:text-lg font-bold text-ink-950 leading-snug">
+            Get a free license code for the 1-Day Plan — just DM
+            <span class="text-mint-800">"Free License"</span> on Instagram or Facebook.
+          </p>
+
+          <div class="flex flex-col gap-2 pt-1">
+            <a href="https://ig.me/m/biztarting" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-rose-50 border border-ink-200 text-xs sm:text-sm font-semibold text-ink-900 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+              <svg class="w-4 h-4 shrink-0" style="color: #E1306C;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span>Message on Instagram</span>
+            </a>
+
+            <a href="https://m.me/biztarting" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-azure-50 border border-ink-200 text-xs sm:text-sm font-semibold text-ink-900 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+              <svg class="w-4 h-4 shrink-0" style="color: #1877F2;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              <span>Message on Facebook</span>
+            </a>
+          </div>
         </div>
       `;
     }
 
+    /**
+     * Reusable 3-row comparison table (hidden permanently after first successful license activation)
+     */
+    function getComparisonTableHtml() {
+      if (hasSeenComparison() || isPassActive) return "";
+      return `
+        <div class="rounded-2xl border border-ink-200 overflow-hidden text-xs sm:text-sm text-left">
+          <div class="grid grid-cols-2 bg-ink-50 border-b border-ink-200 font-bold">
+            <div class="px-3.5 py-2.5 text-ink-500 border-r border-ink-200">Freelancer / Agency</div>
+            <div class="px-3.5 py-2.5 text-azure-700 bg-azure-50/70">Biztarting</div>
+          </div>
+          <div class="grid grid-cols-2 border-b border-ink-200">
+            <div class="px-3.5 py-2.5 text-ink-600 border-r border-ink-200">$100+ for a few names</div>
+            <div class="px-3.5 py-2.5 font-semibold text-ink-950 bg-azure-50/30">${PASS_PRICE_TEXT} for up to 100 unique names</div>
+          </div>
+          <div class="grid grid-cols-2 border-b border-ink-200">
+            <div class="px-3.5 py-2.5 text-ink-600 border-r border-ink-200">Takes days or weeks for names</div>
+            <div class="px-3.5 py-2.5 font-semibold text-ink-950 bg-azure-50/30">Few seconds for unique untaken names</div>
+          </div>
+          <div class="grid grid-cols-2">
+            <div class="px-3.5 py-2.5 text-ink-600 border-r border-ink-200">May be taken on some domains</div>
+            <div class="px-3.5 py-2.5 font-semibold text-mint-700 bg-azure-50/30">Untaken across all domains</div>
+          </div>
+        </div>
+      `;
+    }
 
     function syncModalFreeCouponVisibility() {
       if (!modalFreeCouponCard) return;
-      if (showFreeCouponOffer && !isPassActive) {
+      const html = getFreeCouponCardHtml();
+      if (html) {
+        modalFreeCouponCard.innerHTML = html;
         modalFreeCouponCard.classList.remove("hidden");
       } else {
+        modalFreeCouponCard.innerHTML = "";
         modalFreeCouponCard.classList.add("hidden");
+      }
+    }
+
+    function syncModalComparisonVisibility() {
+      if (!modalComparisonContainer) return;
+      const html = getComparisonTableHtml();
+      if (html) {
+        modalComparisonContainer.innerHTML = html;
+        modalComparisonContainer.classList.remove("hidden");
+      } else {
+        modalComparisonContainer.innerHTML = "";
+        modalComparisonContainer.classList.add("hidden");
       }
     }
 
@@ -736,6 +853,20 @@
         }
       }
 
+      if (modalBuyBtnText) {
+        modalBuyBtnText.textContent = `Buy ${PASS_PRICE_TEXT} License Code`;
+      }
+
+      if (modalPriceSummary) {
+        if (isPassActive) {
+          modalPriceSummary.classList.add("hidden");
+          modalPriceSummary.innerHTML = "";
+        } else {
+          modalPriceSummary.innerHTML = `For ${PASS_PRICE_TEXT} one-time payment, get up to 100 more unique names.`;
+          modalPriceSummary.classList.remove("hidden");
+        }
+      }
+
       if (isPassActive) {
         if (upgradeModalTitle) {
           upgradeModalTitle.innerHTML = `<span class="biz-gradient-text">Biztarting</span> 1-Day Pass`;
@@ -745,6 +876,7 @@
 
         if (upgradeModalSubtitle) {
           upgradeModalSubtitle.textContent = "You have an active 1-Day Pass.";
+          upgradeModalSubtitle.classList.remove("hidden");
         }
 
         if (proPlanDatesBox && planStartValue && planExpiryValue) {
@@ -761,8 +893,8 @@
           upgradeModalTitle.innerHTML = `Unlock <span class="biz-gradient-text">Biztarting</span>`;
         }
         if (upgradeModalSubtitle) {
-          upgradeModalSubtitle.innerHTML =
-            `Get <span class="text-azure-600">24-hour access</span> to generate hundreds of unique, untaken names and choose the best one.`;
+          upgradeModalSubtitle.textContent = "";
+          upgradeModalSubtitle.classList.add("hidden");
         }
         if (proPlanDatesBox) {
           proPlanDatesBox.classList.add("hidden");
@@ -770,6 +902,7 @@
       }
 
       syncModalFreeCouponVisibility();
+      syncModalComparisonVisibility();
     }
 
     function showPassActivatedBanner() {
@@ -799,6 +932,7 @@
             localStorage.setItem(LS_LICENSE_STARTED_AT, nowIso);
           }
           localStorage.removeItem(LS_LIMIT_LOCKED);
+          markComparisonSeen();
         }
 
         if (activated) {
@@ -980,7 +1114,6 @@
       const style = window.getComputedStyle(el);
       const rect = el.getBoundingClientRect();
 
-      // Calculate exact height of 3 lines + vertical padding & border
       const fontSize = parseFloat(style.fontSize) || 16;
       const lineHeight = parseFloat(style.lineHeight) || fontSize * 1.625;
       const padTop = parseFloat(style.paddingTop) || 0;
@@ -1193,65 +1326,73 @@
       showToast("Generation stopped");
     };
 
-    function renderInlineUpgradeCard(turnId) {
+    /**
+     * Inline upgrade card appended directly below the blurred 3rd teaser card for free users
+     * (no "Load More" link needed after 2 clear free names).
+     */
+    function renderInlineUpgradeCard(turnId, teaserItem = null) {
       const container = document.getElementById(`inlineUpgradeContainer-${turnId}`);
       if (!container) return;
 
       const schedule = getPassScheduleInfo();
-      const noticeText = schedule.isExpired
-        ? getExpiredLicenseMessage(schedule.expiryLabel)
-        : `You've got your ${MAX_FREE_NAMES} free unique names. Unlock 24-hour access to load hundreds more.`;
+      const noticeHtml = schedule.isExpired
+        ? `<div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700 text-center">
+            ${getExpiredLicenseMessage(schedule.expiryLabel)}
+          </div>`
+        : "";
+
+      const teaserHtml = teaserItem ? `
+        <div class="relative overflow-hidden rounded-t-2xl border border-b-0 border-ink-200 bg-white px-5 sm:px-7 pt-5 sm:pt-6 pb-8 -mb-5 select-none pointer-events-none" aria-hidden="true">
+          <div class="space-y-3" style="filter: blur(4px); opacity: 0.72;">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">${teaserItem.name}</h4>
+                <span class="text-xs font-semibold text-ink-700 bg-ink-100 px-2.5 py-1 rounded-md">Copy</span>
+              </div>
+            </div>
+            <div class="w-full text-sm sm:text-base text-ink-700 leading-relaxed pt-1 line-clamp-2">
+              ${(teaserItem.meaning || teaserItem.rationale || "Artisanal coined name crafted for memorable acoustic rhythm and category recall.").replace(/^(Concept:\s*|Description:\s*)/i, '')}
+            </div>
+          </div>
+          <!-- Pure white fade blending the blurred 3rd card into the plan card below -->
+          <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-white/0 via-white/80 to-white"></div>
+        </div>
+      ` : "";
 
       container.innerHTML = `
-        <div class="bg-white border border-ink-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
-          <div class="space-y-3 text-center">
-            <div class="inline-block px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
-              ${noticeText}
-            </div>
-            <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
-              Unlock <span class="biz-gradient-text">Biztarting</span>
-            </h4>
-          </div>
+        <div class="relative">
+          ${teaserHtml}
+          <div class="relative z-10 bg-white border border-ink-200/90 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+            ${getFreeCouponCardHtml()}
+            ${noticeHtml}
 
-          <!-- License Input Section (Same as Modal) -->
-          <div class="space-y-2 pt-1">
-            <label for="inlineLicenseInput-${turnId}" class="block text-xs font-bold uppercase tracking-wider text-ink-700">
-              Already Have a License Code?
-            </label>
-            <div class="flex gap-2.5 items-center">
-              <input type="text" id="inlineLicenseInput-${turnId}" placeholder="Paste your license key"
-                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                class="masked-key-input flex-grow bg-ink-50 border border-ink-200 rounded-xl px-4 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
-              <button type="button" onclick="verifyInlineLicense(${turnId})"
-                class="px-5 py-3 rounded-xl bg-midnight-800 hover:bg-midnight-900 text-white text-sm font-semibold transition active:scale-95 shrink-0">
-                Activate
-              </button>
-            </div>
-          </div>
+            ${getComparisonTableHtml()}
 
-          <!-- Divider (Same as Modal) -->
-          <div class="relative flex items-center justify-center">
-            <div class="border-t border-ink-200 flex-grow"></div>
-            <span class="px-3.5 text-[11px] text-ink-500 font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
-              Get License Code
-            </span>
-            <div class="border-t border-ink-200 flex-grow"></div>
-          </div>
+            <p class="text-sm sm:text-base font-bold text-ink-950 leading-snug text-center">
+              For <span class="text-azure-600">${PASS_PRICE_TEXT}</span> one-time payment, get up to 100 more unique names.
+            </p>
 
-          ${getFreeCouponCardHtml()}
-
-          <!-- Minimalist 1-Day Pass Card (Exact Modal Copy) -->
-          <div class="p-5 sm:p-6 rounded-2xl border-2 border-azure-600/85 bg-azure-50/35 text-center space-y-4">
-            <div class="space-y-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-azure-700">1-Day Pass</div>
-              <div class="font-display text-4xl sm:text-5xl font-extrabold text-ink-950 font-mono tracking-tight">$9</div>
-            </div>
-
-            <a href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank" rel="noopener"
+            <a href="${GUMROAD_CHECKOUT_URL}" target="_blank" rel="noopener"
               class="w-full py-3.5 px-5 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-sm sm:text-base font-bold transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
-              <span>Get License Code</span>
+              <span>Buy ${PASS_PRICE_TEXT} License Code</span>
               <span>→</span>
             </a>
+
+            <!-- Light Bluish License Input Row -->
+            <div class="space-y-2 pt-1">
+              <label for="inlineLicenseInput-${turnId}" class="block text-xs font-bold uppercase tracking-wider text-ink-700">
+                Already have a license code?
+              </label>
+              <div class="flex gap-2.5 items-center">
+                <input type="text" id="inlineLicenseInput-${turnId}" placeholder="Paste your license code"
+                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                  class="masked-key-input flex-grow bg-azure-50 border border-azure-200 rounded-xl px-4 py-3 text-sm text-ink-950 placeholder-azure-400 focus:outline-none focus:border-azure-600 focus:bg-white transition font-mono">
+                <button type="button" onclick="verifyInlineLicense(${turnId})"
+                  class="px-5 py-3 rounded-xl bg-midnight-800 hover:bg-midnight-900 text-white text-sm font-semibold transition active:scale-95 shrink-0">
+                  Activate
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -1613,7 +1754,7 @@
       let batchAdded = initialSeedCount;
       let round = 1;
       let quotaConsumedForThisTurn = false;
-
+      let freeTeaserItem = null;
       try {
         const deviceId = await getDeviceId();
         const route = state.mode === 'brand' ? 'brand-name' : 'product-name';
@@ -1714,7 +1855,6 @@
                 lowerErr.includes("incorrect api key") ||
                 lowerErr.includes("unauthorized");
 
-              // 1. Daily limit reached -> open Settings so they can swap keys (keep current key)
               if (res.status === 429 && isDailyLimit) {
                 const msg = "Your Groq API key's daily limit has been reached. You can switch to a different Groq API key in Settings to continue.";
                 settingsModalSubtitle.textContent = msg;
@@ -1722,12 +1862,10 @@
                 throw new Error(msg);
               }
 
-              // 2. Per-minute burst limit -> keep key, don't open Settings, tell them to pause briefly
               if (res.status === 429 && (isMinuteLimit || !isDailyLimit)) {
                 throw new Error("You're searching a little too fast for your Groq API key. Please wait 30–60 seconds and try again.");
               }
 
-              // 3. Invalid or revoked key -> clear key & open Settings
               if (isInvalidKey) {
                 localStorage.removeItem(LS_PACKED_KEY);
                 if (groqKeyInput) groqKeyInput.value = "";
@@ -1740,12 +1878,10 @@
                 throw new Error(msg);
               }
 
-              // 4. Groq service temporarily down / overloaded (5xx)
               if (res.status >= 500) {
                 throw new Error("The naming engine is temporarily busy. Please try again in a moment.");
               }
             } else {
-              // Free trial users never see Groq/API-key details
               if (res.status === 429 || res.status === 401 || res.status >= 500 || lowerErr.includes("api key") || lowerErr.includes("groq")) {
                 throw new Error("The naming service is temporarily busy. Please try again in a moment.");
               }
@@ -1781,6 +1917,13 @@
 
             if (noneTakenAtAll) {
               const entry = { ...item, cleanName, domainChecks, allExtensionsUntaken: true };
+
+              // For free users: after 2 visible names, capture the 3rd untaken name from this batch as a blurred teaser
+              if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES) {
+                freeTeaserItem = entry;
+                break;
+              }
+
               state.results.push(entry);
               renderCardIntoTurn(entry, resultsList);
               batchAdded++;
@@ -1790,10 +1933,12 @@
                 consumeFreeQuotaInBackground(deviceId);
               }
 
-              if (batchAdded >= targetForThisClick) break;
+              // For active Pro users, stop right after hitting targetForThisClick
+              if (schedule.isActive && batchAdded >= targetForThisClick) break;
             }
           }
 
+          if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES) break;
           round++;
         }
 
@@ -1815,7 +1960,13 @@
   </div>`;
           loadMoreContainer.classList.add('hidden');
         } else if (state.results.length > 0) {
-          loadMoreContainer.classList.remove('hidden');
+          if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES) {
+            // Free trial hit 2 clear names: hide "Load More" and directly append blurred 3rd teaser + plan card
+            loadMoreContainer.classList.add('hidden');
+            renderInlineUpgradeCard(turnId, freeTeaserItem);
+          } else {
+            loadMoreContainer.classList.remove('hidden');
+          }
 
           if (!schedule.isActive) {
             triggerFreeTooltips(turnId);
@@ -1941,7 +2092,6 @@
     function triggerFreeTooltips(turnId) {
       if (isPassActive) return;
 
-      // Helper: track 2-second continuous viewport visibility to mark a tooltip as seen
       function attachSeenAfter2s(tooltipEl, storageKey, shouldTrackFn) {
         let seenTimer = null;
         let markedSeen = false;
@@ -1980,7 +2130,6 @@
         return { markSeen, disconnect: () => seenObserver.disconnect() };
       }
 
-      // 1. UNTAKEN TOOLTIP (1st card label -> 1s delay -> moves to 2nd card if 1st leaves viewport)
       let untakenSeen = false;
       try {
         untakenSeen = localStorage.getItem(LS_SEEN_UNTAKEN_TOOLTIP) === "true";
@@ -2027,7 +2176,6 @@
             scrollHandlerCleanup();
           });
 
-          // Show 1 second after 1st card's untaken label enters viewport
           const firstObserver = new IntersectionObserver((entries) => {
             if (untakenClosed || untakenShown) return;
             const entry = entries[0];
@@ -2048,7 +2196,6 @@
 
           firstObserver.observe(firstAnchor);
 
-          // Move tooltip to 2nd card's untaken label if 1st leaves viewport
           const onScrollMove = () => {
             if (untakenClosed || !untakenShown || !secondAnchor) return;
             const firstRect = firstAnchor.getBoundingClientRect();
@@ -2065,7 +2212,6 @@
         }
       }
 
-      // 2. LOAD MORE TOOLTIP (1s delay after Load More enters viewport -> closes only on × click)
       let loadMoreSeen = false;
       try {
         loadMoreSeen = localStorage.getItem(LS_SEEN_LOADMORE_TOOLTIP) === "true";
@@ -2120,11 +2266,6 @@
       }
     }
 
-    /**
-     * Restore partner-widget search handoff saved by go.html in localStorage.
-     * Renders the 3 generated names immediately with "+ Load More Unique Names"
-     * below them (which appends the inline 1-Day Pass card when clicked).
-     */
     function restorePartnerHandoffIfPresent() {
       try {
         const rawHandoff = localStorage.getItem(LS_HANDOFF_PAYLOAD);
@@ -2202,9 +2343,6 @@
       }
     }
 
-    /**
-     * Accept URL parameters forwarded from pin-redirect.html (?mode=brand|product&idea=...&autorun=1)
-     */
     function applyUrlPromptParamsIfPresent(shouldAutorun = false) {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -2227,7 +2365,6 @@
           if (wordCountLabel) updateWordCountDisplay(textarea, wordCountLabel);
         }
 
-        // Clean query string from address bar
         window.history.replaceState({}, document.title, window.location.pathname);
 
         if (shouldAutorun && autorun && idea && countWords(idea) >= MIN_WORD_COUNT) {
@@ -2305,6 +2442,7 @@
           localStorage.setItem(LS_LICENSE, key);
           localStorage.setItem(LS_LICENSE_STARTED_AT, startedAtIso);
           localStorage.removeItem(LS_LIMIT_LOCKED);
+          markComparisonSeen(); // Hide 2-row comparison permanently after first successful activation
 
           licenseFeedback.className = "text-xs mt-2 text-mint-700 font-semibold";
           licenseFeedback.textContent = "License activated successfully! (24 hours active)";
@@ -2437,7 +2575,6 @@
       captureRedirectFromSource();
       handleUrlActivationParams();
 
-      // Render search turn & prefill URL prompt immediately before network awaits
       appendNewSearchTurn();
       restorePartnerHandoffIfPresent();
       const pendingUrlPrompt = applyUrlPromptParamsIfPresent(false);
