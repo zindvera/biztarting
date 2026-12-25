@@ -199,42 +199,42 @@
     .bt-tooltip {
       position: absolute;
       width: max-content;
-      max-width: 260px;
-      padding: 10px 30px 10px 12px;
-      background: #0f172a;
+      max-width: 320px;
+      padding: 12px 38px 12px 15px;
+      background: #152547;
       color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.45;
       text-align: left;
-      border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(21, 37, 71, 0.28);
       z-index: 25;
       cursor: default;
     }
 
     .bt-tooltip-close {
       position: absolute;
-      top: 6px;
-      right: 7px;
-      width: 18px;
-      height: 18px;
+      top: 7px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: none;
       background: transparent;
-      color: #cbd5e1;
-      font-size: 0.85rem;
+      color: #dbeafe;
+      font-size: 1.15rem;
       line-height: 1;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
       padding: 0;
     }
 
     .bt-tooltip-close:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* Downside tooltip (sits below target, arrow points UP) */
@@ -251,7 +251,7 @@
       left: 50%;
       transform: translateX(-50%);
       border: 6px solid transparent;
-      border-bottom-color: #0f172a;
+      border-bottom-color: #152547;
     }
 
     /* Top tooltip (sits above target, arrow points DOWN) */
@@ -268,7 +268,7 @@
       left: 50%;
       transform: translateX(-50%);
       border: 6px solid transparent;
-      border-top-color: #0f172a;
+      border-top-color: #152547;
     }
 
     /* Increase Google & Domain Check button size on phone screens */
@@ -1434,11 +1434,13 @@
       container.innerHTML = `
         <div class="relative">
           ${teaserHtml}
-          <div class="relative z-10 bg-white border border-ink-200/90 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
-            ${noticeHtml}
-            ${getComparisonTableHtml()}
-            ${getFreeCouponCardHtml()}
-            ${actionFlowHtml}
+          <div class="relative z-10 bg-white border border-ink-200/90 rounded-3xl p-5 sm:p-7 shadow-sm">
+            <div class="w-full max-w-md mx-auto space-y-5">
+              ${noticeHtml}
+              ${getComparisonTableHtml()}
+              ${getFreeCouponCardHtml()}
+              ${actionFlowHtml}
+            </div>
           </div>
         </div>
       `;
