@@ -537,7 +537,7 @@
       'online', 'site', 'tech'
     ];
 
-    const MAX_FREE_NAMES = 2; // 2 clear free names + 1 blurred 3rd teaser card (3 total)
+    const MAX_FREE_NAMES = 2; // 2 clear free names + 1 real blurred 3rd teaser card (3 total)
     const MAX_PRO_NAMES = 5;
     const MAX_SEARCH_LOOPS = 10;
     const MIN_WORD_COUNT = 8;
@@ -1249,8 +1249,7 @@
     };
 
     /**
-     * Inline upgrade card appended directly below the blurred 3rd teaser card for free users
-     * (no "Load More" link needed after 2 clear free names).
+     * Inline upgrade card appended directly below the blurred 3rd real teaser card for free users.
      */
     function renderInlineUpgradeCard(turnId, teaserItem = null) {
       const container = document.getElementById(`inlineUpgradeContainer-${turnId}`);
@@ -1359,6 +1358,7 @@
         id: turnId,
         mode: "brand",
         results: [],
+        teaserItem: null,
         evaluatedNames: new Set(),
         isProcessing: false,
         hasGeneratedOnce: false,
@@ -1560,13 +1560,13 @@
       const userKey = unpackKey(localStorage.getItem(LS_PACKED_KEY) || "");
 
       if (!isPassActive) {
-        if (state.results.length < MAX_FREE_NAMES) {
+        if (state.results.length < MAX_FREE_NAMES || !state.teaserItem) {
           runTurnGeneration(turnId, true);
           return;
         }
         const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
         if (loadMoreContainer) loadMoreContainer.classList.add('hidden');
-        renderInlineUpgradeCard(turnId);
+        renderInlineUpgradeCard(turnId, state.teaserItem);
         return;
       }
 
@@ -1617,7 +1617,7 @@
           return;
         }
       } else {
-        const isPartialTopUp = isAppend && state.results.length > 0 && state.results.length < MAX_FREE_NAMES;
+        const isPartialTopUp = isAppend && state.results.length > 0 && (state.results.length < MAX_FREE_NAMES || !state.teaserItem);
         const lockedUntil = parseInt(localStorage.getItem(LS_LIMIT_LOCKED) || "0", 10);
         if (!isPartialTopUp && Date.now() < lockedUntil) {
           if (licenseFeedback) licenseFeedback.classList.add('hidden');
@@ -1655,6 +1655,7 @@
         resultsList.innerHTML = "";
         state.evaluatedNames.clear();
         state.results = [];
+        state.teaserItem = null;
         resultsSection.classList.remove('hidden');
         loadMoreContainer.classList.add('hidden');
         resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1684,7 +1685,6 @@
       let batchAdded = initialSeedCount;
       let round = 1;
       let quotaConsumedForThisTurn = false;
-      let freeTeaserItem = null;
       try {
         const deviceId = await getDeviceId();
         const route = state.mode === 'brand' ? 'brand-name' : 'product-name';
@@ -1701,7 +1701,12 @@
           }
         }
 
-        while (batchAdded < targetForThisClick && round <= MAX_SEARCH_LOOPS) {
+        while (
+          (schedule.isActive
+            ? batchAdded < targetForThisClick
+            : (state.results.length < MAX_FREE_NAMES || !state.teaserItem)) &&
+          round <= MAX_SEARCH_LOOPS
+        ) {
           if (state.isAborted) break;
 
           replenishBox.classList.remove('hidden');
@@ -1831,7 +1836,7 @@
           for (const item of candidates) {
             if (state.isAborted) break;
             if (schedule.isActive && batchAdded >= targetForThisClick) break;
-            if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES && freeTeaserItem) break;
+            if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES && state.teaserItem) break;
 
             const cleanName = item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
             if (!cleanName || state.evaluatedNames.has(cleanName)) continue;
@@ -1850,9 +1855,9 @@
             if (noneTakenAtAll) {
               const entry = { ...item, cleanName, domainChecks, allExtensionsUntaken: true };
 
-              // For free users: after 2 visible names, capture the 3rd untaken name from this batch as a teaser
+              // For free users: after 2 visible names, capture the 3rd real untaken name as the teaser
               if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES) {
-                freeTeaserItem = entry;
+                state.teaserItem = entry;
                 break;
               }
 
@@ -1860,17 +1865,12 @@
               renderCardIntoTurn(entry, resultsList);
               batchAdded++;
 
-              if (!schedule.isActive && !quotaConsumedForThisTurn && state.results.length >= MAX_FREE_NAMES) {
-                quotaConsumedForThisTurn = true;
-                consumeFreeQuotaInBackground(deviceId);
-              }
-
               // For active Pro users, stop right after hitting targetForThisClick
               if (schedule.isActive && batchAdded >= targetForThisClick) break;
             }
           }
 
-          if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES) break;
+          if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES && state.teaserItem) break;
           round++;
         }
 
@@ -1892,11 +1892,16 @@
   </div>`;
           loadMoreContainer.classList.add('hidden');
         } else if (state.results.length > 0) {
-          if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES) {
-            // Free trial hit 2 clear names: hide "Load More" and directly append blurred 3rd teaser + plan card
+          if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES && state.teaserItem) {
+            // All 3 real free-trial names arrived (2 clear + 1 blurred teaser): show plan card & burn free search
             loadMoreContainer.classList.add('hidden');
-            renderInlineUpgradeCard(turnId, freeTeaserItem);
+            renderInlineUpgradeCard(turnId, state.teaserItem);
+            if (!quotaConsumedForThisTurn) {
+              quotaConsumedForThisTurn = true;
+              consumeFreeQuotaInBackground(deviceId);
+            }
           } else {
+            // Fewer than 3 real free-trial names (or Pro): show Load More to fill remaining names
             loadMoreContainer.classList.remove('hidden');
           }
 
