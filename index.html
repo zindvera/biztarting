@@ -189,88 +189,6 @@
       pointer-events: none;
     }
 
-    /* One-time onboarding tooltips */
-    .bt-tip-anchor {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .bt-tooltip {
-      position: absolute;
-      width: max-content;
-      max-width: 320px;
-      padding: 12px 38px 12px 15px;
-      background: #152547;
-      color: #ffffff;
-      font-size: 0.875rem;
-      font-weight: 500;
-      line-height: 1.45;
-      text-align: left;
-      border-radius: 12px;
-      box-shadow: 0 8px 22px rgba(21, 37, 71, 0.28);
-      z-index: 25;
-      cursor: default;
-    }
-
-    .bt-tooltip-close {
-      position: absolute;
-      top: 7px;
-      right: 8px;
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      background: transparent;
-      color: #dbeafe;
-      font-size: 1.15rem;
-      line-height: 1;
-      border-radius: 6px;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .bt-tooltip-close:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Downside tooltip (sits below target, arrow points UP) */
-    .bt-tooltip-bottom {
-      top: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .bt-tooltip-bottom::after {
-      content: "";
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 6px solid transparent;
-      border-bottom-color: #152547;
-    }
-
-    /* Top tooltip (sits above target, arrow points DOWN) */
-    .bt-tooltip-top {
-      bottom: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .bt-tooltip-top::after {
-      content: "";
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 6px solid transparent;
-      border-top-color: #152547;
-    }
-
     /* Increase Google & Domain Check button size on phone screens */
     @media (max-width: 639px) {
       .phone-check-actions {
@@ -377,7 +295,7 @@
       </h1>
 
       <p class="mt-4 sm:mt-5 text-base sm:text-lg text-ink-600 leading-relaxed max-w-lg mx-auto font-normal">
-        Suggests coined, unique names where no one has taken the name across any domain extension.
+        Suggests unique names nobody has thought of or taken yet.
       </p>
 
       <div class="mt-5">
@@ -455,7 +373,7 @@
           </div>
         </div>
 
-        <!-- One-time 3-Row Comparison Table (hidden after first successful license activation) -->
+        <!-- One-time 3-Row Comparison Table (hidden after first successful license activation or when Free Offer card is active) -->
         <div id="modalComparisonContainer"></div>
 
         <!-- Layer 1 Free Offer Card (visible only for redirectFrom=pinterest|youtube|instagram) -->
@@ -639,8 +557,6 @@
     const LS_SEEN_HIGHLIGHT = "biztarting_seen_highlight_anim";
     const LS_SEEN_EXAMPLE_BRAND = "biztarting_seen_example_brand";
     const LS_SEEN_EXAMPLE_PRODUCT = "biztarting_seen_example_product";
-    const LS_SEEN_UNTAKEN_TOOLTIP = "biztarting_seen_untaken_tooltip";
-    const LS_SEEN_LOADMORE_TOOLTIP = "biztarting_seen_loadmore_tooltip";
     const LS_SEEN_COMPARISON = "biztarting_seen_comparison";
     const LS_HANDOFF_PAYLOAD = "biztarting_handoff";
 
@@ -689,6 +605,8 @@
       localStorage.removeItem("biztarting_pass_active");
       localStorage.removeItem("biztarting_license_status");
       localStorage.removeItem("biztarting_license_timestamp");
+      localStorage.removeItem("biztarting_seen_untaken_tooltip");
+      localStorage.removeItem("biztarting_seen_loadmore_tooltip");
     } catch (e) { }
 
     function hasSeenComparison() {
@@ -803,6 +721,12 @@
 
     function syncModalComparisonVisibility() {
       if (!modalComparisonContainer) return;
+      // Hide comparison table inside modal when the Free Offer card is active to reduce vertical height
+      if (showFreeCouponOffer && !isPassActive) {
+        modalComparisonContainer.innerHTML = "";
+        modalComparisonContainer.classList.add("hidden");
+        return;
+      }
       const html = getComparisonTableHtml();
       if (html) {
         modalComparisonContainer.innerHTML = html;
@@ -1573,21 +1497,15 @@
           <div id="inlineUpgradeContainer-${turnId}" class="hidden pt-2"></div>
 
           <div id="loadMoreContainer-${turnId}" class="hidden pt-4 pb-2 border-t border-ink-200/80 text-center">
-            <div class="bt-tip-anchor">
-              <div id="btTipLoadMore-${turnId}" class="bt-tooltip bt-tooltip-top" style="display: none;">
-                <span>Get 100+ more unique names nobody has thought of or taken yet</span>
-                <button type="button" class="bt-tooltip-close js-close-tooltip" aria-label="Close tooltip">×</button>
-              </div>
-              <button type="button" id="loadMoreBtn-${turnId}" onclick="handleTurnLoadMoreClick(${turnId})"
-                class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-azure-700 hover:underline transition py-2 px-4 rounded-xl">
-                <svg id="loadMoreSpinner-${turnId}" class="hidden animate-spin h-5 w-5 text-azure-600 shrink-0"
-                  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                </svg>
-                <span id="loadMoreText-${turnId}">+ Load More Unique Names</span>
-              </button>
-            </div>
+            <button type="button" id="loadMoreBtn-${turnId}" onclick="handleTurnLoadMoreClick(${turnId})"
+              class="inline-flex items-center justify-center gap-2 text-base font-bold text-azure-600 hover:text-azure-700 hover:underline transition py-2 px-4 rounded-xl">
+              <svg id="loadMoreSpinner-${turnId}" class="hidden animate-spin h-5 w-5 text-azure-600 shrink-0"
+                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              <span id="loadMoreText-${turnId}">+ Load More Unique Names</span>
+            </button>
           </div>
         </section>
       `;
@@ -2020,13 +1938,11 @@
             loadMoreContainer.classList.remove('hidden');
           }
 
-          if (!schedule.isActive) {
-            triggerFreeTooltips(turnId);
-          }
-
-          if (!state.hasGeneratedOnce && (schedule.isActive || state.results.length >= MAX_FREE_NAMES)) {
+          if (!state.hasGeneratedOnce && schedule.isActive) {
             state.hasGeneratedOnce = true;
             appendNewSearchTurn();
+          } else if (!state.hasGeneratedOnce) {
+            state.hasGeneratedOnce = true;
           }
         }
 
@@ -2127,195 +2043,16 @@
 
         <!-- Bottom Untaken Status Check -->
         <div class="pt-4 border-t border-ink-100 flex items-center justify-start gap-2.5 text-xs sm:text-sm">
-          <div class="bt-tip-anchor js-untaken-anchor">
-            <div class="flex items-center gap-2 text-mint-800 font-semibold">
-              <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-              </svg>
-              <span>Untaken across all domain extensions</span>
-            </div>
+          <div class="flex items-center gap-2 text-mint-800 font-semibold">
+            <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Untaken across all domain extensions</span>
           </div>
         </div>
       `;
 
       containerEl.appendChild(card);
-    }
-
-    function triggerFreeTooltips(turnId) {
-      if (isPassActive) return;
-
-      function attachSeenAfter2s(tooltipEl, storageKey, shouldTrackFn) {
-        let seenTimer = null;
-        let markedSeen = false;
-        try {
-          markedSeen = localStorage.getItem(storageKey) === "true";
-        } catch (e) { }
-
-        const markSeen = () => {
-          if (markedSeen) return;
-          markedSeen = true;
-          if (seenTimer) {
-            clearTimeout(seenTimer);
-            seenTimer = null;
-          }
-          try {
-            localStorage.setItem(storageKey, "true");
-          } catch (e) { }
-          seenObserver.disconnect();
-        };
-
-        const seenObserver = new IntersectionObserver((entries) => {
-          if (markedSeen) return;
-          const entry = entries[0];
-          const active = shouldTrackFn();
-          if (entry && entry.isIntersecting && active) {
-            if (!seenTimer) {
-              seenTimer = setTimeout(markSeen, 2000);
-            }
-          } else if (seenTimer) {
-            clearTimeout(seenTimer);
-            seenTimer = null;
-          }
-        }, { threshold: 0.6 });
-
-        seenObserver.observe(tooltipEl);
-        return { markSeen, disconnect: () => seenObserver.disconnect() };
-      }
-
-      let untakenSeen = false;
-      try {
-        untakenSeen = localStorage.getItem(LS_SEEN_UNTAKEN_TOOLTIP) === "true";
-      } catch (e) { }
-
-      if (!untakenSeen) {
-        const resultsList = document.getElementById(`resultsList-${turnId}`);
-        const anchors = resultsList ? Array.from(resultsList.querySelectorAll('.js-untaken-anchor')) : [];
-        const firstAnchor = anchors[0];
-        const secondAnchor = anchors[1] || null;
-
-        if (firstAnchor) {
-          const tipUntaken = document.createElement('div');
-          tipUntaken.className = 'bt-tooltip bt-tooltip-bottom';
-          tipUntaken.style.display = 'none';
-          tipUntaken.innerHTML = `
-            <span>Here you always get names nobody has thought of or taken yet</span>
-            <button type="button" class="bt-tooltip-close" aria-label="Close tooltip">×</button>
-          `;
-
-          firstAnchor.appendChild(tipUntaken);
-
-          let untakenClosed = false;
-          let untakenShown = false;
-          let untakenShowTimer = null;
-
-          const seenTracker = attachSeenAfter2s(
-            tipUntaken,
-            LS_SEEN_UNTAKEN_TOOLTIP,
-            () => !untakenClosed && tipUntaken.style.display === 'block'
-          );
-
-          const closeBtn = tipUntaken.querySelector('.bt-tooltip-close');
-          closeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            untakenClosed = true;
-            if (untakenShowTimer) {
-              clearTimeout(untakenShowTimer);
-              untakenShowTimer = null;
-            }
-            tipUntaken.style.display = 'none';
-            seenTracker.markSeen();
-            firstObserver.disconnect();
-            scrollHandlerCleanup();
-          });
-
-          const firstObserver = new IntersectionObserver((entries) => {
-            if (untakenClosed || untakenShown) return;
-            const entry = entries[0];
-            if (entry.isIntersecting) {
-              if (!untakenShowTimer) {
-                untakenShowTimer = setTimeout(() => {
-                  if (untakenClosed) return;
-                  untakenShown = true;
-                  tipUntaken.style.display = 'block';
-                  firstObserver.disconnect();
-                }, 1000);
-              }
-            } else if (untakenShowTimer) {
-              clearTimeout(untakenShowTimer);
-              untakenShowTimer = null;
-            }
-          }, { threshold: 0.6 });
-
-          firstObserver.observe(firstAnchor);
-
-          const onScrollMove = () => {
-            if (untakenClosed || !untakenShown || !secondAnchor) return;
-            const firstRect = firstAnchor.getBoundingClientRect();
-            const firstOutOfView = firstRect.bottom < 0 || firstRect.top > window.innerHeight;
-            if (firstOutOfView && tipUntaken.parentElement !== secondAnchor) {
-              secondAnchor.appendChild(tipUntaken);
-            } else if (!firstOutOfView && tipUntaken.parentElement !== firstAnchor) {
-              firstAnchor.appendChild(tipUntaken);
-            }
-          };
-
-          window.addEventListener('scroll', onScrollMove, { passive: true });
-          const scrollHandlerCleanup = () => window.removeEventListener('scroll', onScrollMove);
-        }
-      }
-
-      let loadMoreSeen = false;
-      try {
-        loadMoreSeen = localStorage.getItem(LS_SEEN_LOADMORE_TOOLTIP) === "true";
-      } catch (e) { }
-
-      const tipLoadMore = document.getElementById(`btTipLoadMore-${turnId}`);
-      const loadMoreBtn = document.getElementById(`loadMoreBtn-${turnId}`);
-
-      if (!loadMoreSeen && tipLoadMore && loadMoreBtn) {
-        let loadMoreClosed = false;
-        let loadMoreTimer = null;
-
-        const loadSeenTracker = attachSeenAfter2s(
-          tipLoadMore,
-          LS_SEEN_LOADMORE_TOOLTIP,
-          () => !loadMoreClosed && tipLoadMore.style.display === 'block'
-        );
-
-        const closeBtn = tipLoadMore.querySelector('.js-close-tooltip');
-        if (closeBtn) {
-          closeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            loadMoreClosed = true;
-            if (loadMoreTimer) {
-              clearTimeout(loadMoreTimer);
-              loadMoreTimer = null;
-            }
-            tipLoadMore.style.display = 'none';
-            loadSeenTracker.markSeen();
-            observer.disconnect();
-          });
-        }
-
-        const observer = new IntersectionObserver((entries) => {
-          if (loadMoreClosed) return;
-          const entry = entries[0];
-          if (entry.isIntersecting) {
-            if (!loadMoreTimer) {
-              loadMoreTimer = setTimeout(() => {
-                if (loadMoreClosed) return;
-                tipLoadMore.style.display = 'block';
-                observer.disconnect();
-              }, 1000);
-            }
-          } else if (loadMoreTimer) {
-            clearTimeout(loadMoreTimer);
-            loadMoreTimer = null;
-          }
-        }, { threshold: 0.6 });
-
-        observer.observe(loadMoreBtn);
-      }
     }
 
     function restorePartnerHandoffIfPresent() {
@@ -2371,16 +2108,14 @@
           const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
           if (loadMoreContainer) loadMoreContainer.classList.remove("hidden");
 
-          if (!isPassActive) {
-            triggerFreeTooltips(turnId);
-          }
-
           const btnText = document.getElementById(`btnText-${turnId}`);
           if (btnText) btnText.textContent = "Update Names";
 
-          if (!state.hasGeneratedOnce) {
+          if (!state.hasGeneratedOnce && isPassActive) {
             state.hasGeneratedOnce = true;
             appendNewSearchTurn();
+          } else if (!state.hasGeneratedOnce) {
+            state.hasGeneratedOnce = true;
           }
 
           resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2501,6 +2236,11 @@
 
           applyProUI();
           showPassActivatedBanner();
+
+          const firstTurn = turnBlocks.get(1);
+          if (firstTurn && firstTurn.hasGeneratedOnce && !turnBlocks.has(2)) {
+            appendNewSearchTurn();
+          }
 
           setTimeout(() => {
             closeModal('upgradeModal');
