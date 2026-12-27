@@ -1839,7 +1839,7 @@
             if (!schedule.isActive && state.results.length >= MAX_FREE_NAMES && state.teaserItem) break;
 
             const cleanName = item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-            if (!cleanName || state.evaluatedNames.has(cleanName)) continue;
+            if (!cleanName || cleanName.length < 7 || cleanName.length > 10 || state.evaluatedNames.has(cleanName)) continue;
             state.evaluatedNames.add(cleanName);
 
             statusMessage.textContent = `Checking ${cleanName} across all domain extensions...`;
@@ -1947,7 +1947,7 @@
       card.className = "bg-white border border-ink-200 rounded-2xl p-5 sm:p-7 transition hover:border-azure-300 space-y-4";
 
       const cleanName = item.cleanName || item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-      const domainSearchUrl = `https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(cleanName + '.com')}`;
+      const domainSearchUrl = `https://www.godaddy.com/domainsearch/find?domainToCheck=${encodeURIComponent(cleanName + '.com')}`;
       const googleSearchUrl = `https://www.google.com/search?q=allintitle:%22${encodeURIComponent(item.name)}%22`;
 
       let cleanDesc = (item.meaning || item.rationale || "Artisanal coined name crafted for memorable acoustic rhythm and category recall.")
@@ -2411,3 +2411,4 @@
 </body>
 
 </html>
+```[cite: 5]
