@@ -341,7 +341,7 @@
       <div
         class="px-6 sm:px-8 pt-6 sm:pt-7 pb-4 border-b border-ink-100 flex items-center justify-between gap-4 shrink-0 bg-white">
         <h3 id="upgradeModalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
-          Unlock <span class="biz-gradient-text">Biztarting</span>
+          <span class="biz-gradient-text">1-Day Plan</span>
         </h3>
         <button type="button" onclick="closeModal('upgradeModal')"
           class="text-ink-400 hover:text-ink-700 transition text-lg font-mono leading-none shrink-0 p-1">
@@ -357,7 +357,7 @@
             class="hidden px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
           </div>
 
-          <p id="upgradeModalSubtitle" class="text-base sm:text-lg font-bold text-ink-900 leading-snug text-center"></p>
+          <p id="upgradeModalSubtitle" class="text-sm sm:text-base font-semibold text-ink-700 leading-snug text-center"></p>
 
           <!-- 2-Column Pass Dates Strip (Active Pass Only) -->
           <div id="proPlanDatesBox"
@@ -373,18 +373,15 @@
           </div>
         </div>
 
-        <!-- One-time 3-Row Comparison Table (hidden after first successful license activation or when Free Offer card is active) -->
-        <div id="modalComparisonContainer"></div>
-
         <!-- Layer 1 Free Offer Card (visible only for redirectFrom=pinterest|youtube|instagram) -->
         <div id="modalFreeCouponCard" class="hidden"></div>
 
-        <!-- Dynamic order wrapper: flex-col when redirectFrom is valid (License Input above Buy), flex-col-reverse otherwise -->
-        <div id="modalActionFlow" class="flex flex-col-reverse gap-5">
+        <!-- Clean Vertical Flow: License Code Input first, then Get License Code + Buy CTA below -->
+        <div id="modalActionFlow" class="flex flex-col gap-5">
           <!-- License Input Section (Light Bluish Input Field) -->
           <div id="modalLicenseSection" class="space-y-2 pt-1">
             <label for="licenseInput" class="block text-xs font-bold uppercase tracking-wider text-ink-700">
-              Already have a license code?
+              Enter license code
             </label>
             <div class="flex gap-2.5 items-center">
               <div class="relative flex-grow flex items-center">
@@ -420,9 +417,11 @@
           <!-- Subtle divider between License Input and Buy section -->
           <div id="modalActionDivider" class="border-t border-ink-200/80 my-1"></div>
 
-          <!-- Price Summary + Primary Buy Button -->
-          <div id="modalBuySection" class="space-y-4">
-            <p id="modalPriceSummary" class="text-sm sm:text-base font-bold text-ink-950 leading-snug text-center"></p>
+          <!-- Get License Code + Primary Buy Button -->
+          <div id="modalBuySection" class="space-y-3">
+            <p id="modalBuyHeading" class="text-xs font-bold uppercase tracking-wider text-ink-700 text-left">
+              Get License Code
+            </p>
 
             <a id="gumroadCheckoutLink" href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank"
               rel="noopener"
@@ -575,9 +574,6 @@
     const upgradeModalNotice = document.getElementById('upgradeModalNotice');
     const upgradeModalSubtitle = document.getElementById('upgradeModalSubtitle');
     const modalFreeCouponCard = document.getElementById('modalFreeCouponCard');
-    const modalComparisonContainer = document.getElementById('modalComparisonContainer');
-    const modalActionFlow = document.getElementById('modalActionFlow');
-    const modalPriceSummary = document.getElementById('modalPriceSummary');
     const modalBuyBtnText = document.getElementById('modalBuyBtnText');
     const proPlanDatesBox = document.getElementById('proPlanDatesBox');
     const planStartValue = document.getElementById('planStartValue');
@@ -719,24 +715,6 @@
       }
     }
 
-    function syncModalComparisonVisibility() {
-      if (!modalComparisonContainer) return;
-      // Hide comparison table inside modal when the Free Offer card is active to reduce vertical height
-      if (showFreeCouponOffer && !isPassActive) {
-        modalComparisonContainer.innerHTML = "";
-        modalComparisonContainer.classList.add("hidden");
-        return;
-      }
-      const html = getComparisonTableHtml();
-      if (html) {
-        modalComparisonContainer.innerHTML = html;
-        modalComparisonContainer.classList.remove("hidden");
-      } else {
-        modalComparisonContainer.innerHTML = "";
-        modalComparisonContainer.classList.add("hidden");
-      }
-    }
-
     function formatShortDateTime(ms) {
       return new Date(ms).toLocaleString("en-US", {
         month: "short",
@@ -808,21 +786,11 @@
         modalBuyBtnText.textContent = `Buy ${PASS_PRICE_TEXT} License Code`;
       }
 
-      if (modalPriceSummary) {
-        if (isPassActive) {
-          modalPriceSummary.classList.add("hidden");
-          modalPriceSummary.innerHTML = "";
-        } else {
-          modalPriceSummary.innerHTML = `For ${PASS_PRICE_TEXT} one-time payment, get up to 100 more unique names.`;
-          modalPriceSummary.classList.remove("hidden");
-        }
+      if (upgradeModalTitle) {
+        upgradeModalTitle.innerHTML = `<span class="biz-gradient-text">1-Day Plan</span>`;
       }
 
       if (isPassActive) {
-        if (upgradeModalTitle) {
-          upgradeModalTitle.innerHTML = `<span class="biz-gradient-text">Biztarting</span> 1-Day Pass`;
-        }
-
         const { startLabel, expiryLabel } = getPassScheduleInfo();
 
         if (upgradeModalSubtitle) {
@@ -839,10 +807,7 @@
             proPlanDatesBox.classList.add("hidden");
           }
         }
-      } else {
-        if (upgradeModalTitle) {
-          upgradeModalTitle.innerHTML = `Unlock <span class="biz-gradient-text">Biztarting</span>`;
-        }
+      } else if (showFreeCouponOffer) {
         if (upgradeModalSubtitle) {
           upgradeModalSubtitle.textContent = "";
           upgradeModalSubtitle.classList.add("hidden");
@@ -850,20 +815,17 @@
         if (proPlanDatesBox) {
           proPlanDatesBox.classList.add("hidden");
         }
+      } else {
+        if (upgradeModalSubtitle) {
+          upgradeModalSubtitle.textContent = `${PASS_PRICE_TEXT} one-time for up to 100 unique names`;
+          upgradeModalSubtitle.classList.remove("hidden");
+        }
+        if (proPlanDatesBox) {
+          proPlanDatesBox.classList.add("hidden");
+        }
       }
 
       syncModalFreeCouponVisibility();
-      syncModalComparisonVisibility();
-
-      if (modalActionFlow) {
-        if (showFreeCouponOffer && !isPassActive) {
-          modalActionFlow.classList.remove("flex-col-reverse");
-          modalActionFlow.classList.add("flex-col");
-        } else {
-          modalActionFlow.classList.remove("flex-col");
-          modalActionFlow.classList.add("flex-col-reverse");
-        }
-      }
     }
 
     function showPassActivatedBanner() {
