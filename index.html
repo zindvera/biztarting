@@ -112,6 +112,27 @@
       color: transparent;
     }
 
+    /* Light-blue left-to-right marker highlight for hero USP phrases */
+    .usp-marker {
+      position: relative;
+      display: inline-block;
+      padding: 0.05em 0.32em;
+      border-radius: 5px;
+      font-size: 1.04em;
+      font-weight: 600;
+      color: #0f172a;
+      background-image: linear-gradient(to right, #dbeafe, #dbeafe);
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      background-position: left center;
+      transition: background-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    }
+
+    .usp-marker.is-highlighted {
+      background-size: 100% 100%;
+      color: #1e3a8a;
+    }
+
     .pen-underline-container {
       position: relative;
       display: inline-block;
@@ -182,7 +203,7 @@
       left: -8%;
       right: -8%;
       top: 50%;
-      height: 1px;
+      height: 2px;
       background-color: currentColor;
       transform: translateY(-50%) rotate(-14deg);
       border-radius: 9999px;
@@ -295,7 +316,7 @@
       </h1>
 
       <p class="mt-4 sm:mt-5 text-base sm:text-lg text-ink-600 leading-relaxed max-w-lg mx-auto font-normal">
-        Suggests unique names nobody has thought of or taken yet.
+        Most of the names we suggest have <span id="uspSearchHighlight" class="usp-marker">zero search results</span> &amp; <span id="uspDomainHighlight" class="usp-marker">aren't taken on any domain extension</span>.
       </p>
 
       <div class="mt-5">
@@ -341,7 +362,7 @@
       <div
         class="px-6 sm:px-8 pt-6 sm:pt-7 pb-4 border-b border-ink-100 flex items-center justify-between gap-4 shrink-0 bg-white">
         <h3 id="upgradeModalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
-          <span class="biz-gradient-text">1-Day Plan</span>
+          <span class="biz-gradient-text">1 Day Plan</span>
         </h3>
         <button type="button" onclick="closeModal('upgradeModal')"
           class="text-ink-400 hover:text-ink-700 transition text-lg font-mono leading-none shrink-0 p-1">
@@ -373,10 +394,10 @@
           </div>
         </div>
 
-        <!-- Layer 1 Free Offer Card (visible only for redirectFrom=pinterest|youtube|instagram) -->
-        <div id="modalFreeCouponCard" class="hidden"></div>
+        <!-- FIRST50 Discount Offer Card (visible only for redirectFrom=pinterest|youtube|instagram) -->
+        <div id="modalOfferCard" class="hidden"></div>
 
-        <!-- Clean Vertical Flow: License Code Input first, then Get License Code + Buy CTA below -->
+        <!-- Clean Vertical Flow: License Code Input first, then Get 1 Day Plan + Buy CTA below -->
         <div id="modalActionFlow" class="flex flex-col gap-5">
           <!-- License Input Section (Light Bluish Input Field) -->
           <div id="modalLicenseSection" class="space-y-2 pt-1">
@@ -417,16 +438,16 @@
           <!-- Subtle divider between License Input and Buy section -->
           <div id="modalActionDivider" class="border-t border-ink-200/80 my-1"></div>
 
-          <!-- Get License Code + Primary Buy Button -->
+          <!-- Get 1 Day Plan + Primary Buy Button -->
           <div id="modalBuySection" class="space-y-3">
             <p id="modalBuyHeading" class="text-xs font-bold uppercase tracking-wider text-ink-700 text-left">
-              Get License Code
+              Get 1 Day Plan
             </p>
 
             <a id="gumroadCheckoutLink" href="https://biztart.gumroad.com/l/biztarting-1-day-plan" target="_blank"
               rel="noopener"
               class="w-full py-3.5 px-5 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-sm sm:text-base font-bold transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
-              <span id="modalBuyBtnText">Buy $9 License Code</span>
+              <span id="modalBuyBtnText">Get 1 Day Plan for $39</span>
               <span>→</span>
             </a>
           </div>
@@ -446,7 +467,7 @@
         <div class="pr-4">
           <h3 class="font-display text-2xl font-bold text-ink-950 tracking-tight"><span class="biz-gradient-text">Just Last Step -</span> Groq AI API Key</h3>
           <p id="settingsModalSubtitle" class="text-xs sm:text-sm text-ink-600 mt-1 leading-relaxed">
-            Paste your free Groq key to generate hundreds of unique, untaken names quickly.
+            Paste your free Groq key to find more unique names.
           </p>
         </div>
         <button type="button" onclick="closeModal('settingsModal')"
@@ -523,13 +544,16 @@
 
   <script>
     // =========================================================================
-    // SINGLE PRICE VARIABLE — Change this one number to update price everywhere
+    // SINGLE PRICE VARIABLES
     // =========================================================================
-    const PASS_PRICE_USD = 9;
+    const PASS_PRICE_USD = 39;
     const PASS_PRICE_TEXT = `$${PASS_PRICE_USD}`;
+    const DISCOUNT_PRICE_USD = 4;
+    const DISCOUNT_PRICE_TEXT = `$${DISCOUNT_PRICE_USD}`;
+    const OFFER_CODE = "FIRST50";
 
     const BACKEND_URL = "https://biztarting-ai.biztarting.workers.dev";
-    const GUMROAD_CHECKOUT_URL = "https://biztart.gumroad.com/l/biztarting-1-day-plan";
+    const GUMROAD_CHECKOUT_BASE_URL = "https://biztart.gumroad.com/l/biztarting-1-day-plan";
 
     const ALL_EXTENSIONS = [
       'com', 'net', 'org', 'io', 'co', 'ai',
@@ -544,9 +568,9 @@
     const MAX_FREE_SEARCHES_TOTAL = 1;
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-    // Layer 1 social sources allowed to see the free coupon alert
-    const COUPON_ALLOWED_SOURCES = new Set(["pinterest", "youtube", "instagram"]);
-    let showFreeCouponOffer = false;
+    // Layer 1 social sources allowed to see the FIRST50 discount offer
+    const OFFER_ALLOWED_SOURCES = new Set(["pinterest", "youtube", "instagram"]);
+    let showDiscountOffer = false;
 
     // Two-Key License Storage + App Preferences
     const LS_LICENSE = "biztarting_license_key";
@@ -554,6 +578,7 @@
     const LS_LIMIT_LOCKED = "biztarting_limit_locked_until";
     const LS_PACKED_KEY = "biztarting_encoded_groq";
     const LS_SEEN_HIGHLIGHT = "biztarting_seen_highlight_anim";
+    const LS_SEEN_USP_HIGHLIGHT = "biztarting_seen_usp_highlight";
     const LS_SEEN_EXAMPLE_BRAND = "biztarting_seen_example_brand";
     const LS_SEEN_EXAMPLE_PRODUCT = "biztarting_seen_example_product";
     const LS_SEEN_COMPARISON = "biztarting_seen_comparison";
@@ -573,9 +598,10 @@
     const upgradeModalTitle = document.getElementById('upgradeModalTitle');
     const upgradeModalNotice = document.getElementById('upgradeModalNotice');
     const upgradeModalSubtitle = document.getElementById('upgradeModalSubtitle');
-    const modalFreeCouponCard = document.getElementById('modalFreeCouponCard');
+    const modalOfferCard = document.getElementById('modalOfferCard');
     const modalActionDivider = document.getElementById('modalActionDivider');
     const modalBuySection = document.getElementById('modalBuySection');
+    const gumroadCheckoutLink = document.getElementById('gumroadCheckoutLink');
     const modalBuyBtnText = document.getElementById('modalBuyBtnText');
     const proPlanDatesBox = document.getElementById('proPlanDatesBox');
     const planStartValue = document.getElementById('planStartValue');
@@ -607,6 +633,12 @@
       localStorage.removeItem("biztarting_seen_loadmore_tooltip");
     } catch (e) { }
 
+    function getGumroadCheckoutUrl() {
+      return showDiscountOffer
+        ? `${GUMROAD_CHECKOUT_BASE_URL}/${OFFER_CODE}`
+        : GUMROAD_CHECKOUT_BASE_URL;
+    }
+
     function hasSeenComparison() {
       try {
         return localStorage.getItem(LS_SEEN_COMPARISON) === "true";
@@ -625,22 +657,22 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const fromParam = (params.get("redirectFrom") || "").trim().toLowerCase();
-        if (COUPON_ALLOWED_SOURCES.has(fromParam)) {
-          showFreeCouponOffer = true;
+        if (OFFER_ALLOWED_SOURCES.has(fromParam)) {
+          showDiscountOffer = true;
           sessionStorage.setItem("biztarting_redirect_from", fromParam);
         } else {
-          showFreeCouponOffer = false;
+          showDiscountOffer = false;
           sessionStorage.removeItem("biztarting_redirect_from");
         }
       } catch (e) {
-        showFreeCouponOffer = false;
+        showDiscountOffer = false;
       }
     }
 
     function getComparisonTableHtml() {
       if (hasSeenComparison() && isPassActive) return "";
-      const row1RightHtml = (showFreeCouponOffer && !isPassActive)
-        ? `<span class="tilt-strike text-ink-600 font-medium mr-1.5">${PASS_PRICE_TEXT}</span><span class="text-mint-700 font-extrabold">FREE</span> for up to 100 unique names`
+      const row1RightHtml = (showDiscountOffer && !isPassActive)
+        ? `<span class="tilt-strike text-ink-500 font-medium mr-1.5">${PASS_PRICE_TEXT}</span><span class="text-mint-700 font-extrabold">${DISCOUNT_PRICE_TEXT}</span> for up to 100 unique names`
         : `${PASS_PRICE_TEXT} for up to 100 unique names`;
 
       return `
@@ -661,70 +693,71 @@
             </div>
             <div class="grid grid-cols-2">
               <div class="px-3.5 py-3 text-ink-700 border-r border-ink-200">May be taken on some domains</div>
-              <div class="px-3.5 py-3 font-semibold text-mint-700 bg-azure-50/30">Not thought by anyone &amp; untaken across all domains</div>
+              <div class="px-3.5 py-3 font-semibold text-mint-700 bg-azure-50/30">Most have zero search results &amp; aren't taken on any extension</div>
             </div>
           </div>
         </div>
       `;
     }
 
-    function getFreeCouponCardHtml() {
-      if (!showFreeCouponOffer || isPassActive) return "";
+    function getDiscountOfferCardHtml() {
+      if (!showDiscountOffer || isPassActive) return "";
+      const checkoutUrl = getGumroadCheckoutUrl();
       return `
-        <div class="relative p-4 sm:p-5 rounded-2xl bg-mint-50/70 border border-mint-200 space-y-3 text-left">
-          <span class="absolute top-3.5 right-3.5 px-2.5 py-0.5 rounded-full bg-mint-600 text-white text-[10px] font-bold uppercase tracking-wider">
-            FREE OFFER
-          </span>
+        <div class="p-6 sm:p-7 rounded-2xl border border-azure-200/80 space-y-5 text-center"
+          style="background: linear-gradient(135deg, #f4f8ff 0%, #f6fcf9 100%);">
 
-          <div class="pr-24">
-            <span class="font-display text-3xl font-extrabold text-mint-700 tracking-tight">FREE</span>
+          <div class="space-y-2">
+            <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
+              1 Day Plan
+            </h4>
+            <p class="text-sm sm:text-base font-medium text-ink-700">
+              Launch offer for the first 50 customers
+            </p>
           </div>
 
-          <p class="text-base sm:text-lg font-bold text-ink-950 leading-snug">
-            Get a free license code (worth ${PASS_PRICE_TEXT}) — just DM
-            <span class="text-mint-800">"Free License"</span> on Instagram or Facebook.
+          <div class="flex items-baseline justify-center gap-4">
+            <span class="tilt-strike font-display text-4xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${PASS_PRICE_TEXT}</span>
+            <span class="font-display text-4xl sm:text-5xl font-extrabold text-mint-700 tracking-tight">${DISCOUNT_PRICE_TEXT}</span>
+          </div>
+
+          <p class="text-sm sm:text-base font-semibold text-ink-800 leading-relaxed">
+            Up to 100 unique names with 24 hour access.
           </p>
 
-          <div class="flex flex-col gap-2.5 pt-1">
-            <a href="https://www.instagram.com/biztarting/" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3 px-4 rounded-xl bg-white hover:bg-rose-50 border border-ink-200 text-sm font-semibold text-ink-900 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-              <svg class="w-4 h-4 shrink-0" style="color: #E1306C;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-              <span>Message on Instagram</span>
-            </a>
-            <a href="https://www.facebook.com/biztarting/" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3 px-4 rounded-xl bg-white hover:bg-azure-50 border border-ink-200 text-sm font-semibold text-ink-900 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-              <svg class="w-4 h-4 shrink-0" style="color: #1877F2;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-              <span>Message on Facebook</span>
-            </a>
-          </div>
+          <a href="${checkoutUrl}" target="_blank" rel="noopener"
+            class="w-full py-3.5 px-5 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-base font-bold transition shadow-sm active:scale-[0.99] flex items-center justify-center gap-2">
+            <span>Get 1 Day Plan for ${DISCOUNT_PRICE_TEXT}</span>
+            <span>→</span>
+          </a>
         </div>
       `;
     }
 
-    function syncModalFreeCouponVisibility() {
-      const showFreeOnly = showFreeCouponOffer && !isPassActive;
+    function syncModalOfferVisibility() {
+      const showOfferOnly = showDiscountOffer && !isPassActive;
 
-      if (modalFreeCouponCard) {
-        const html = getFreeCouponCardHtml();
+      if (gumroadCheckoutLink) {
+        gumroadCheckoutLink.href = getGumroadCheckoutUrl();
+      }
+
+      if (modalOfferCard) {
+        const html = getDiscountOfferCardHtml();
         if (html) {
-          modalFreeCouponCard.innerHTML = html;
-          modalFreeCouponCard.classList.remove("hidden");
+          modalOfferCard.innerHTML = html;
+          modalOfferCard.classList.remove("hidden");
         } else {
-          modalFreeCouponCard.innerHTML = "";
-          modalFreeCouponCard.classList.add("hidden");
+          modalOfferCard.innerHTML = "";
+          modalOfferCard.classList.add("hidden");
         }
       }
 
       if (modalActionDivider) {
-        modalActionDivider.classList.toggle("hidden", showFreeOnly);
+        modalActionDivider.classList.toggle("hidden", showOfferOnly);
       }
 
       if (modalBuySection) {
-        modalBuySection.classList.toggle("hidden", showFreeOnly);
+        modalBuySection.classList.toggle("hidden", showOfferOnly);
       }
     }
 
@@ -763,7 +796,7 @@
     }
 
     function getExpiredLicenseMessage(expiryLabel) {
-      return `Your license code expired on ${expiryLabel}. Get a new license code for 24-hour access.`;
+      return `Your license code expired on ${expiryLabel}. Get a new license code for 24 hour access.`;
     }
 
     function syncActivateButtonState() {
@@ -796,18 +829,18 @@
       }
 
       if (modalBuyBtnText) {
-        modalBuyBtnText.textContent = `Buy ${PASS_PRICE_TEXT} License Code`;
+        modalBuyBtnText.textContent = `Get 1 Day Plan for ${PASS_PRICE_TEXT}`;
       }
 
       if (upgradeModalTitle) {
-        upgradeModalTitle.innerHTML = `<span class="biz-gradient-text">1-Day Plan</span>`;
+        upgradeModalTitle.innerHTML = `<span class="biz-gradient-text">1 Day Plan</span>`;
       }
 
       if (isPassActive) {
         const { startLabel, expiryLabel } = getPassScheduleInfo();
 
         if (upgradeModalSubtitle) {
-          upgradeModalSubtitle.textContent = "You have an active 1-Day Pass.";
+          upgradeModalSubtitle.textContent = "You have an active 1 Day Plan.";
           upgradeModalSubtitle.classList.remove("hidden");
         }
 
@@ -820,7 +853,7 @@
             proPlanDatesBox.classList.add("hidden");
           }
         }
-      } else if (showFreeCouponOffer) {
+      } else if (showDiscountOffer) {
         if (upgradeModalSubtitle) {
           upgradeModalSubtitle.textContent = "";
           upgradeModalSubtitle.classList.add("hidden");
@@ -830,7 +863,7 @@
         }
       } else {
         if (upgradeModalSubtitle) {
-          upgradeModalSubtitle.textContent = `${PASS_PRICE_TEXT} one-time for up to 100 unique names`;
+          upgradeModalSubtitle.textContent = `${PASS_PRICE_TEXT} for up to 100 unique names`;
           upgradeModalSubtitle.classList.remove("hidden");
         }
         if (proPlanDatesBox) {
@@ -838,13 +871,13 @@
         }
       }
 
-      syncModalFreeCouponVisibility();
+      syncModalOfferVisibility();
     }
 
     function showPassActivatedBanner() {
       if (!topSuccessAlert || !topSuccessMessage) return;
       hideErrorAlert();
-      topSuccessMessage.textContent = "Your Biztarting 1-Day Pass is activated for 24 hours.";
+      topSuccessMessage.textContent = "Your Biztarting 1 Day Plan is activated for 24 hours.";
       topSuccessAlert.classList.remove('hidden');
     }
 
@@ -1268,7 +1301,8 @@
       const container = document.getElementById(`inlineUpgradeContainer-${turnId}`);
       if (!container) return;
 
-      const showFreeOnly = showFreeCouponOffer && !isPassActive;
+      const showOfferOnly = showDiscountOffer && !isPassActive;
+      const checkoutUrl = getGumroadCheckoutUrl();
       const schedule = getPassScheduleInfo();
       const noticeHtml = schedule.isExpired
         ? `<div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700 text-center">
@@ -1298,12 +1332,12 @@
       const buySectionHtml = `
         <div class="space-y-4">
           <p class="text-base font-bold text-ink-950 leading-snug text-center">
-            For ${PASS_PRICE_TEXT} one-time payment, get up to 100 more unique names.
+            For ${PASS_PRICE_TEXT}, get up to 100 more unique names with 24 hour access.
           </p>
 
-          <a href="${GUMROAD_CHECKOUT_URL}" target="_blank" rel="noopener"
+          <a href="${checkoutUrl}" target="_blank" rel="noopener"
             class="w-full py-3.5 px-5 rounded-xl bg-azure-600 hover:bg-azure-700 text-white text-base font-bold transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
-            <span>Buy ${PASS_PRICE_TEXT} License Code</span>
+            <span>Get 1 Day Plan for ${PASS_PRICE_TEXT}</span>
             <span>→</span>
           </a>
         </div>
@@ -1326,8 +1360,8 @@
         </div>
       `;
 
-      const comparisonHtml = showFreeOnly ? "" : getComparisonTableHtml();
-      const actionFlowHtml = showFreeOnly
+      const comparisonHtml = showOfferOnly ? "" : getComparisonTableHtml();
+      const actionFlowHtml = showOfferOnly
         ? licenseSectionHtml
         : `${buySectionHtml}<div class="border-t border-ink-200/80 my-1"></div>${licenseSectionHtml}`;
 
@@ -1338,10 +1372,10 @@
             <div class="w-full max-w-md mx-auto space-y-5">
               ${noticeHtml}
               <h3 class="text-lg sm:text-xl font-bold text-ink-950 leading-snug text-center">
-                Unlock up to 100 more unique, untaken names nobody has thought of yet.
+                Unlock up to 100 more names—most have zero search results &amp; aren't taken on any extension.
               </h3>
               ${comparisonHtml}
-              ${getFreeCouponCardHtml()}
+              ${getDiscountOfferCardHtml()}
               ${actionFlowHtml}
             </div>
           </div>
@@ -2310,6 +2344,39 @@
       }, 2200);
     }
 
+    function triggerUspHighlightAnimation() {
+      const searchEl = document.getElementById('uspSearchHighlight');
+      const domainEl = document.getElementById('uspDomainHighlight');
+      if (!searchEl || !domainEl) return;
+
+      let alreadySeen = false;
+      try {
+        alreadySeen = localStorage.getItem(LS_SEEN_USP_HIGHLIGHT) === "true";
+      } catch (e) { }
+
+      if (alreadySeen) {
+        searchEl.style.transition = 'none';
+        domainEl.style.transition = 'none';
+        searchEl.classList.add('is-highlighted');
+        domainEl.classList.add('is-highlighted');
+        requestAnimationFrame(() => {
+          searchEl.style.transition = '';
+          domainEl.style.transition = '';
+        });
+        return;
+      }
+
+      setTimeout(() => {
+        searchEl.classList.add('is-highlighted');
+        setTimeout(() => {
+          domainEl.classList.add('is-highlighted');
+          try {
+            localStorage.setItem(LS_SEEN_USP_HIGHLIGHT, "true");
+          } catch (e) { }
+        }, 700);
+      }, 1500);
+    }
+
     function triggerFounderHighlightAnimation() {
       try {
         if (localStorage.getItem(LS_SEEN_HIGHLIGHT) === "true") {
@@ -2379,7 +2446,7 @@
 
       openSettingsBtn.addEventListener('click', () => {
         if (!isPassActive) return;
-        settingsModalSubtitle.textContent = "Paste your free Groq key to generate hundreds of unique, untaken names quickly.";
+        settingsModalSubtitle.textContent = "Paste your free Groq key to find more unique names.";
         openModal('settingsModal');
       });
 
@@ -2421,6 +2488,7 @@
     };
 
     init();
+    triggerUspHighlightAnimation();
     triggerFounderHighlightAnimation();
   </script>
 </body>
